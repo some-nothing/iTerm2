@@ -11,8 +11,10 @@ let package = Package(
         .executable(name: "it2", targets: ["it2"])
     ],
     dependencies: [
-        .package(url: "https://github.com/apple/swift-argument-parser.git", from: "1.3.0"),
-        .package(url: "https://github.com/jpsim/Yams.git", from: "6.2.2")
+        // Vendored (sources pinned: swift-argument-parser 1.8.2, Yams 6.2.2) so the
+        // build needs no network.
+        .package(path: "../ThirdParty/SwiftPM/swift-argument-parser"),
+        .package(path: "../ThirdParty/SwiftPM/Yams")
     ],
     targets: [
         .target(

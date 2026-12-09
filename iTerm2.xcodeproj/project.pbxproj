@@ -17366,8 +17366,8 @@
 			packageReferences = (
 				A62E3BC62E1CC674002DF8C3 /* XCLocalSwiftPackageReference "WebExtensionsFramework" */,
 				72DF701C2DF2DAABC006F100 /* XCLocalSwiftPackageReference "CompanionCore" */,
-				6AEB4F694FB62FA208F96240 /* XCRemoteSwiftPackageReference "swift-argument-parser" */,
-				8282BAE40915D8F2B8CC6B66 /* XCRemoteSwiftPackageReference "Yams" */,
+				6AEB4F694FB62FA208F96240 /* XCLocalSwiftPackageReference "swift-argument-parser" */,
+				8282BAE40915D8F2B8CC6B66 /* XCLocalSwiftPackageReference "Yams" */,
 			);
 			productRefGroup = 0464AB32006CD2EC7F000001 /* Products */;
 			projectDirPath = "";
@@ -26082,25 +26082,17 @@
 			isa = XCLocalSwiftPackageReference;
 			relativePath = WebExtensionsFramework;
 		};
+		6AEB4F694FB62FA208F96240 /* XCLocalSwiftPackageReference "swift-argument-parser" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ThirdParty/SwiftPM/swift-argument-parser;
+		};
+		8282BAE40915D8F2B8CC6B66 /* XCLocalSwiftPackageReference "Yams" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ThirdParty/SwiftPM/Yams;
+		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		6AEB4F694FB62FA208F96240 /* XCRemoteSwiftPackageReference "swift-argument-parser" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/apple/swift-argument-parser.git";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 1.3.0;
-			};
-		};
-		8282BAE40915D8F2B8CC6B66 /* XCRemoteSwiftPackageReference "Yams" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/jpsim/Yams.git";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 6.2.2;
-			};
-		};
 		A6891DCC2818621900751F40 /* XCRemoteSwiftPackageReference "SwiftyMarkdown" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/gnachman/SwiftyMarkdown";
@@ -26127,7 +26119,6 @@
 		};
 		AC1ED2504AA2D268CA4C341F /* Yams */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 8282BAE40915D8F2B8CC6B66 /* XCRemoteSwiftPackageReference "Yams" */;
 			productName = Yams;
 		};
 		B64D2673BB7E3F17D208CC22 /* CompanionTransport */ = {
@@ -26140,7 +26131,6 @@
 		};
 		EFA829AC3181DC26280758FC /* ArgumentParser */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 6AEB4F694FB62FA208F96240 /* XCRemoteSwiftPackageReference "swift-argument-parser" */;
 			productName = ArgumentParser;
 		};
 /* End XCSwiftPackageProductDependency section */
