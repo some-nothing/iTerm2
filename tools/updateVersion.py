@@ -18,8 +18,13 @@ except KeyError:
 from Foundation import NSMutableDictionary
 
 if os.environ["CONFIGURATION"] == "Development":
-    cmd = "git log -1 --format=\"%H\""
-    output = subprocess.check_output(cmd, shell=True).decode("utf-8")
+    # Pass an argument list (no shell) so nothing is ever interpreted by a shell.
+    cmd = ["git", "log", "-1", "--format=%H"]
+    try:
+        output = subprocess.check_output(cmd, stderr=subprocess.DEVNULL).decode("utf-8")
+    except (subprocess.CalledProcessError, OSError):
+        # Not a git checkout (e.g. a source snapshot with .git removed), or git is missing.
+        output = ""
 
     revision = "git.unknown"
     for line in output.split("\n"):
