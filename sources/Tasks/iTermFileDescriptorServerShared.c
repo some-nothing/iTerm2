@@ -389,9 +389,17 @@ int iTermFileDescriptorServerSocketBindListen(const char *path) {
     mode_t oldMask = umask(S_IRWXG | S_IRWXO);
 
     struct sockaddr_un local;
+    memset(&local, 0, sizeof(local));
     local.sun_family = AF_UNIX;
-    assert((uint64_t)strlen(path) + 1 < (uint64_t)sizeof(local.sun_path));
-    strcpy(local.sun_path, path);
+    // Bounded copy: fail (rather than overflow or truncate to a different path) if the socket
+    // path does not fit in sun_path.
+    if (strlcpy(local.sun_path, path, sizeof(local.sun_path)) >= sizeof(local.sun_path)) {
+        FDLog(LOG_NOTICE, "socket path is too long (%zu bytes, max %zu)",
+              strlen(path), sizeof(local.sun_path) - 1);
+        umask(oldMask);
+        close(socketFd);
+        return -1;
+    }
     unlink(local.sun_path);
     socklen_t len = SizeTToSockLenT(strlen(local.sun_path)) + SizeTToSockLenT(sizeof(local.sun_family)) + 1;
     if (bind(socketFd, (struct sockaddr *)&local, len) == -1) {

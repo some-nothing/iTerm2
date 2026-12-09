@@ -272,6 +272,9 @@ void iTermExec(const char *argpath,
     // does the job.
     extern char **environ;
     environ = newEnviron;
+    // Not command injection: execvp takes an argv vector and never invokes a shell
+    // to interpret it. Running the user's configured program is this function's job.
+    // nosemgrep
     execvp(argpath, (char* const*)argv);
 
     if (errorFd >= 0) {
@@ -574,7 +577,13 @@ static const char *iTermResolveExecutable(const char *argpath,
             // ENOEXEC -> /bin/sh fallback, so a bare-name shebang-less script that is
             // marked executable will fail here where execvp would run it under sh; that
             // is a rare enough case to leave unsupported.
+            // Not a security-relevant TOCTOU: this only picks among PATH candidates. The
+            // kernel still enforces permissions at exec, with the same uid as this process,
+            // so swapping the file crosses no privilege boundary. It cannot be replaced by
+            // trying each candidate with posix_spawn because with POSIX_SPAWN_SETEXEC the
+            // file actions have already run by the time an attempt fails.
             struct stat sb;
+            // nosemgrep
             if (access(buffer, X_OK) == 0 &&
                 stat(buffer, &sb) == 0 &&
                 S_ISREG(sb.st_mode)) {
