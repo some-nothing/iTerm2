@@ -65,6 +65,9 @@ int launch_shell(const char *customShell, int num_extra_args, const char **extra
     }
     argv[i + 1] = NULL;
 
+    // Not command injection: execvp takes an argv vector and never invokes a shell
+    // to interpret it. Launching the user's login shell is this tool's purpose.
+    // nosemgrep
     execvp(shell, argv);
     err(1, "Failed to exec %s with arg %s", shell, argv0);
 }

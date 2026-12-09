@@ -46,6 +46,9 @@ static void ExecChild(int argc, char *const *argv) {
     dup2(kPtySlaveFileDescriptor, 2);
 
     // TODO: The first arg should be just the last path component.
+    // Not command injection: execvp takes an argv vector and never invokes a shell.
+    // Running the user's configured command is the purpose of this server.
+    // nosemgrep
     execvp(argv[0], argv);
     int error = errno;
     printf("Failed to exec %s: %s\n", argv[0], strerror(errno));
