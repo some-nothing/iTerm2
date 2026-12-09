@@ -1,0 +1,6 @@
+[submodule "submodules/bash-preexec"]
+	path = submodules/bash-preexec
+	# The issue-11016 fix (preserve exit status on __bp_precmd_invoke_cmd early
+	# returns, PR #187) merged upstream, so this is back on rcaloras and pinned to
+	# upstream master.
+	url = https://github.com/rcaloras/bash-preexec
