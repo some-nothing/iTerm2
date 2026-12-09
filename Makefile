@@ -522,7 +522,7 @@ endif
 armopenssl: force
 	echo Begin building configure-armopenssl
 	cd submodules/openssl && make clean && make distclean || echo make failed
-	cd submodules/openssl && ./Configure darwin64-arm64-cc no-shared -fPIC -mmacosx-version-min=$(DEPLOYMENT_TARGET)
+	cd submodules/openssl && ./Configure darwin64-arm64-cc no-shared -fPIC -mmacosx-version-min=$(DEPLOYMENT_TARGET) no-tests
 	echo Begin building armopenssl
 	cd submodules/openssl && $(MAKE)
 	rm -rf submodules/openssl/build-arm
@@ -532,7 +532,7 @@ armopenssl: force
 x86openssl: force
 	echo Begin building configure-x86openssl
 	cd submodules/openssl && make clean && make distclean || echo make failed
-	cd submodules/openssl && ./Configure darwin64-x86_64-cc no-shared -fPIC -mmacosx-version-min=$(DEPLOYMENT_TARGET)
+	cd submodules/openssl && ./Configure darwin64-x86_64-cc no-shared -fPIC -mmacosx-version-min=$(DEPLOYMENT_TARGET) no-tests
 	echo Begin building x86openssl
 	cd submodules/openssl && $(MAKE)
 	rm -rf submodules/openssl/build-x86

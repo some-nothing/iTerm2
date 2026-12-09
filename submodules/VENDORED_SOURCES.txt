@@ -1,0 +1,28 @@
+Vendored third-party sources (plain files, no .git)
+===================================================
+These directories used to be git submodules or remote Swift packages. Their
+contents are the upstream trees at the exact commits below, minus files the
+macOS arm64 build does not use (tests, examples, docs, CI, other-platform and
+iOS variants, bundled deps unused on macOS, sample keys, prebuilt libraries).
+Use this list to map each directory to an upstream version when scanning for CVEs.
+
+path                                   upstream                                          commit                                    version
+submodules/openssl                     https://github.com/openssl/openssl                45e844fa2a14ec92d146bd8f5778ac130b6625fb  3.5.9
+submodules/libssh2                     https://github.com/libssh2/libssh2                e75fa9a539d21e82d4920c126662e36984e97d61  1.11.2_DEV (post-1.11.1 development)
+submodules/libgit2                     https://github.com/libgit2/libgit2                49e408b3208bc3093757a1c2db938d3590f3f412  1.9.7
+submodules/libsixel                    https://github.com/saitoha/libsixel               764f4e618c8bbc427fb74622e3227243fe6762fb  1.8.7-r2
+submodules/NMSSH                       https://github.com/gnachman/NMSSH                 3215a9a5fde2e047f4c0c343c18bb2de8756ce4e  fork
+submodules/CoreParse                   https://github.com/gnachman/CoreParse             55864e5e0ed6069cbd311ade781b87483d3ead58  fork
+submodules/Highlightr                  https://github.com/gnachman/Highlightr            7215c0d2d40c9aadca9b9eb6ad0381f576d412af  fork
+submodules/SwiftyMarkdown              https://github.com/gnachman/SwiftyMarkdown        b999a8202718779056de00fc42377aeaf7e2668d  fork
+submodules/Sparkle                     https://github.com/gnachman/Sparkle               0858e9bc07b5988fa54b05cd9e7e00cf760a9f31  fork of 2.x (build 2065)
+submodules/railroad_dsl                https://github.com/gnachman/railroad_dsl          adf1f3805690ed7c1bf0924cec70ffcc2c5ab163  0.2.2 (+ Cargo.lock added here; upstream has none)
+submodules/SFSymbolEnum                https://github.com/gnachman/SFSymbolEnum          a92ecf76a744e0046252c339dadd0685f7b21a93  fork
+submodules/iTerm2-shell-integration    https://github.com/gnachman/iTerm2-shell-integration 115488bfeda0cd87b61caf683eede23718d0d66b  fork (nested bash-preexec not vendored)
+Companion/CompanionCore/Sources/CNoise/vendor  https://github.com/rweather/noise-c      cfe25410979a87391bb9ac8d4d4bef64e9f268c6  (full tree)
+ThirdParty/SwiftPM/swift-argument-parser  https://github.com/apple/swift-argument-parser 6a52f3251125d74daf04fcbd5e6f08a75d074382  1.8.2 (ArgumentParser library only; manifest trimmed)
+ThirdParty/SwiftPM/Yams                https://github.com/jpsim/Yams                     a27b21e0c81c5bf42049b897a62aaf387e80f279  6.2.2 (Sources only; test target dropped from manifests)
+
+Submodules that no build step uses and were dropped: BTree, fmdb, MultiCursor,
+powerline-extra-symbols (their needed output is already in ThirdParty/),
+iterm2-companion-relay.
