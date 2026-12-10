@@ -493,13 +493,17 @@ preview:
 	cp plists/preview-iTerm2.plist plists/iTerm2.plist
 	make Deployment
 
+# iTerm2 only uses libsixel's decoder (sixel_decode_raw and the allocator it needs), so only these
+# sources are vendored and compiled. The encoder, loaders, converters and tools are not part of the build.
+SIXEL_DECODER_SRCS = fromsixel allocator status malloc_stub
+
 x86libsixel: force
 	mkdir -p submodules/libsixel/build-x86
-	cd submodules/libsixel/build-x86 && PKG_CONFIG=$(PKG_CONFIG) CC="/usr/bin/clang -target x86_64-apple-macos$(DEPLOYMENT_TARGET)" LDFLAGS="-target x86_64-apple-macos$(DEPLOYMENT_TARGET)" CFLAGS="-target x86_64-apple-macos$(DEPLOYMENT_TARGET)" LIBTOOLFLAGS="-target x86_64-apple-macos$(DEPLOYMENT_TARGET)" ac_cv_func_malloc_0_nonnull=yes ac_cv_func_realloc_0_nonnull=yes ../configure -host=x86_64-apple-darwin --prefix=${PWD}/ThirdParty/libsixel-x86 --without-libcurl --without-jpeg --without-png --disable-python --disable-shared && $(MAKE) && $(MAKE) install
+	cd submodules/libsixel/build-x86 && PKG_CONFIG=$(PKG_CONFIG) CC="/usr/bin/clang -target x86_64-apple-macos$(DEPLOYMENT_TARGET)" LDFLAGS="-target x86_64-apple-macos$(DEPLOYMENT_TARGET)" CFLAGS="-target x86_64-apple-macos$(DEPLOYMENT_TARGET)" LIBTOOLFLAGS="-target x86_64-apple-macos$(DEPLOYMENT_TARGET)" ac_cv_func_malloc_0_nonnull=yes ac_cv_func_realloc_0_nonnull=yes ../configure -host=x86_64-apple-darwin --prefix=${PWD}/ThirdParty/libsixel-x86 --without-libcurl --without-jpeg --without-png --disable-python --disable-shared && $(MAKE) -C include && for f in $(SIXEL_DECODER_SRCS); do /usr/bin/clang -target x86_64-apple-macos$(DEPLOYMENT_TARGET) -O2 -DHAVE_CONFIG_H -I. -Iinclude -I../include -I../src -c ../src/$$f.c -o $$f.o || exit 1; done && /usr/bin/ar rcs libsixel.a $(addsuffix .o,$(SIXEL_DECODER_SRCS)) && mkdir -p ${PWD}/ThirdParty/libsixel-x86/lib ${PWD}/ThirdParty/libsixel-x86/include && cp libsixel.a ${PWD}/ThirdParty/libsixel-x86/lib/ && cp include/sixel.h ${PWD}/ThirdParty/libsixel-x86/include/
 
 armsixel: force
 	mkdir -p submodules/libsixel/build-arm
-	cd submodules/libsixel/build-arm && PKG_CONFIG=$(PKG_CONFIG) CC="/usr/bin/clang -target arm64-apple-macos$(DEPLOYMENT_TARGET)" LDFLAGS="-target arm64-apple-macos$(DEPLOYMENT_TARGET)" CFLAGS="-target arm64-apple-macos$(DEPLOYMENT_TARGET)" LIBTOOLFLAGS="-target arm64-apple-macos$(DEPLOYMENT_TARGET)" ../configure --host=aarch64-apple-darwin --prefix=${PWD}/ThirdParty/libsixel-arm --without-libcurl --without-jpeg --without-png --disable-python --disable-shared && $(MAKE) && $(MAKE) install
+	cd submodules/libsixel/build-arm && PKG_CONFIG=$(PKG_CONFIG) CC="/usr/bin/clang -target arm64-apple-macos$(DEPLOYMENT_TARGET)" LDFLAGS="-target arm64-apple-macos$(DEPLOYMENT_TARGET)" CFLAGS="-target arm64-apple-macos$(DEPLOYMENT_TARGET)" LIBTOOLFLAGS="-target arm64-apple-macos$(DEPLOYMENT_TARGET)" ../configure --host=aarch64-apple-darwin --prefix=${PWD}/ThirdParty/libsixel-arm --without-libcurl --without-jpeg --without-png --disable-python --disable-shared && $(MAKE) -C include && for f in $(SIXEL_DECODER_SRCS); do /usr/bin/clang -target arm64-apple-macos$(DEPLOYMENT_TARGET) -O2 -DHAVE_CONFIG_H -I. -Iinclude -I../include -I../src -c ../src/$$f.c -o $$f.o || exit 1; done && /usr/bin/ar rcs libsixel.a $(addsuffix .o,$(SIXEL_DECODER_SRCS)) && mkdir -p ${PWD}/ThirdParty/libsixel-arm/lib ${PWD}/ThirdParty/libsixel-arm/include && cp libsixel.a ${PWD}/ThirdParty/libsixel-arm/lib/ && cp include/sixel.h ${PWD}/ThirdParty/libsixel-arm/include/
 
 ifdef UNIVERSAL
 # Usage: go to an intel mac and run make x86libsixel and commit it. Go to an arm mac and run make armsixel && make libsixel.

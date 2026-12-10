@@ -113,7 +113,12 @@ and where binaries cannot be downloaded. Read this before touching dependencies 
   mapping a directory to a CVE or when updating a dependency. Keep it in sync if you change a vendored tree.
 - **Vendored sources are trimmed** to what the macOS arm64 build uses: tests, examples, docs, CI files,
   other-platform and iOS variants, sample keys, fuzz sources and bundled deps unused on macOS were removed
-  (for example libgit2 `deps/{pcre2,zlib,chromium-zlib,winhttp}`, OpenSSL `test/`, `fuzz/*.c`, `apps/*.pem`).
+  (for example libgit2 `deps/{pcre2,zlib,chromium-zlib,winhttp}`, OpenSSL `test/`, `fuzz/*.c` and the whole `apps/` CLI (only an empty `apps/build.info` stub stays so `Configure`
+  works), libgit2 `src/cli` and `src/util/win32`). libsixel is reduced to the decoder: only
+  `src/{fromsixel,allocator,status,malloc_stub}.c` remain because iTerm2 calls just `sixel_decode_raw` and
+  the allocator API (`iTerm2SandboxedWorker/iTermImage+Sixel.m`); the `Makefile` compiles exactly those
+  files (`SIXEL_DECODER_SRCS`) instead of running the upstream `make`. Release builds use OpenSSL's
+  default `make`, which now builds only `libcrypto.a`/`libssl.a`.
   If a build fails on a missing file, restore that file from the upstream commit in `VENDORED_SOURCES.txt`
   rather than assuming the tree is complete.
 - **Dropped submodules** (no build step uses them): BTree, fmdb, MultiCursor, powerline-extra-symbols,
@@ -151,7 +156,7 @@ fail now; do not use them. OpenSSL is configured with `no-tests` (Makefile) beca
 ### Verification status (do not assume more than this)
 
 - Verified on Linux only: OpenSSL `Configure darwin64-arm64-cc` and a `make -n` with no missing rules;
-  libssh2 and libgit2 configure and compile; libsixel configure/make/install; railroad_dsl
+  libssh2 and libgit2 configure and compile; libsixel configure plus compiling the four decoder sources into a self-contained archive; railroad_dsl
   `cargo build --release --locked`.
 - **Not verified (needs macOS/Xcode):** the Xcode-project dependencies (CoreParse, Highlightr, SwiftyMarkdown,
   Sparkle, NMSSH, SFSymbolEnum) after trimming; the `iTerm2.xcodeproj` change that turned the two remote

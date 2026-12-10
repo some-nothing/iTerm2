@@ -7,10 +7,10 @@ iOS variants, bundled deps unused on macOS, sample keys, prebuilt libraries).
 Use this list to map each directory to an upstream version when scanning for CVEs.
 
 path                                   upstream                                          commit                                    version
-submodules/openssl                     https://github.com/openssl/openssl                45e844fa2a14ec92d146bd8f5778ac130b6625fb  3.5.9
+submodules/openssl                     https://github.com/openssl/openssl                45e844fa2a14ec92d146bd8f5778ac130b6625fb  3.5.9 (libcrypto/libssl only; apps/ CLI removed, apps/build.info is a stub; non-macOS crypto/dso/dso_{vms,win32,dl}.c emptied)
 submodules/libssh2                     https://github.com/libssh2/libssh2                e75fa9a539d21e82d4920c126662e36984e97d61  1.11.2_DEV (post-1.11.1 development)
-submodules/libgit2                     https://github.com/libgit2/libgit2                49e408b3208bc3093757a1c2db938d3590f3f412  1.9.7
-submodules/libsixel                    https://github.com/saitoha/libsixel               764f4e618c8bbc427fb74622e3227243fe6762fb  1.8.7-r2
+submodules/libgit2                     https://github.com/libgit2/libgit2                49e408b3208bc3093757a1c2db938d3590f3f412  1.9.7 (src/cli and src/util/win32 removed)
+submodules/libsixel                    https://github.com/saitoha/libsixel               764f4e618c8bbc427fb74622e3227243fe6762fb  1.8.7-r2 (decoder only: src/{fromsixel,allocator,status,malloc_stub}.c; encoder/loaders/converters removed)
 submodules/NMSSH                       https://github.com/gnachman/NMSSH                 3215a9a5fde2e047f4c0c343c18bb2de8756ce4e  fork
 submodules/CoreParse                   https://github.com/gnachman/CoreParse             55864e5e0ed6069cbd311ade781b87483d3ead58  fork
 submodules/Highlightr                  https://github.com/gnachman/Highlightr            7215c0d2d40c9aadca9b9eb6ad0381f576d412af  fork
