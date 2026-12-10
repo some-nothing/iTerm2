@@ -78,7 +78,7 @@ security-sensitive operation. It performs the following steps:
   Prompts before running `sudo xcode-select` and before accepting the Xcode license.
 - **Rust** -- Installs [rustup](https://rustup.rs) via the official `curl | sh`
   installer if not already present. Prompts before executing the script.
-- **Homebrew packages** -- Installs cmake, pkg-config, automake, perl, and python3 if
+- **Homebrew packages** -- Installs cmake, pkg-config, automake, openssl@3, libsixel, perl, and python3 if
   missing. If `brew link python@3` would overwrite existing symlinks, prompts for
   confirmation before proceeding.
 - **SF Symbols** -- Installs the SF Symbols cask (a `.pkg` installer that requires
@@ -93,7 +93,7 @@ To skip all confirmation prompts, use `make dangerous-setup` instead.
 After setup, compile native dependencies and build:
 
 ```bash
-make paranoid-deps   # compile OpenSSL, libsixel, libgit2, Sparkle, etc. (sandboxed)
+make paranoid-deps   # copy OpenSSL/libsixel from Homebrew, compile libgit2, Sparkle, etc. (sandboxed)
 make                 # build iTerm2
 ```
 

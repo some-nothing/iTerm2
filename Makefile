@@ -227,6 +227,9 @@ _setup-main:
 	@PATH="$(ORIG_PATH)" command -v perl >/dev/null 2>&1 || PATH="$(ORIG_PATH)" brew install perl
 	@# gettext provides envsubst, used by tools/copy_shell_integration.sh to embed it2.py.
 	@PATH="$(ORIG_PATH)" brew list gettext >/dev/null 2>&1 || PATH="$(ORIG_PATH)" brew install gettext
+	@# OpenSSL and libsixel are copied out of Homebrew by make fatopenssl / fatlibsixel.
+	@PATH="$(ORIG_PATH)" brew list openssl@3 >/dev/null 2>&1 || PATH="$(ORIG_PATH)" brew install openssl@3
+	@PATH="$(ORIG_PATH)" brew list libsixel >/dev/null 2>&1 || PATH="$(ORIG_PATH)" brew install libsixel
 	@if ! test -x "$(HOMEBREW_PREFIX)/bin/python3"; then \
 		PATH="$(ORIG_PATH)" brew install python3; \
 		if ! PATH="$(ORIG_PATH)" brew link python@3 2>/dev/null; then \
@@ -272,6 +275,8 @@ doctor:
 	@printf "  %-18s" "cmake:"; ($(CMAKE) --version 2>/dev/null | head -1) || echo "NOT FOUND"
 	@printf "  %-18s" "pkg-config:"; ($(PKG_CONFIG) --version 2>/dev/null) || echo "NOT FOUND"
 	@printf "  %-18s" "automake:"; (PATH="$(ORIG_PATH)" automake --version 2>/dev/null | grep -m1 .) || echo "NOT FOUND"
+	@printf "  %-18s" "openssl@3:"; (sed -n 's/^Version: *//p' "$(OPENSSL_PREFIX)/lib/pkgconfig/openssl.pc" 2>/dev/null | grep -m1 .) || echo "NOT FOUND — run make setup"
+	@printf "  %-18s" "libsixel:"; (sed -n 's/^Version: *//p' "$(LIBSIXEL_PREFIX)/lib/pkgconfig/libsixel.pc" 2>/dev/null | grep -m1 .) || echo "NOT FOUND — run make setup"
 	@printf "  %-18s" "perl:"; (PATH="$(ORIG_PATH)" perl -e 'print $$]."\n"' 2>/dev/null) || echo "NOT FOUND"
 	@printf "  %-18s" "python3 (brew):"; ver=$$($(HOMEBREW_PREFIX)/bin/python3 --version 2>/dev/null); \
 		if [ -z "$$ver" ]; then echo "NOT FOUND — run make setup"; \
@@ -471,7 +476,6 @@ clean:
 	rm -rf ColorPicker/ColorPicker.framework && git checkout ColorPicker/ColorPicker.framework
 	rm -rf SearchableComboListView/SearchableComboListView.framework && git checkout SearchableComboListView/SearchableComboListView.framework
 	rm -rf ThirdParty && git checkout ThirdParty
-	cd submodules/libsixel && make distclean || true
 	git checkout last-xcode-version
 
 backup-old-iterm:
@@ -493,80 +497,54 @@ preview:
 	cp plists/preview-iTerm2.plist plists/iTerm2.plist
 	make Deployment
 
-# iTerm2 only uses libsixel's decoder (sixel_decode_raw and the allocator it needs), so only these
-# sources are vendored and compiled. The encoder, loaders, converters and tools are not part of the build.
-SIXEL_DECODER_SRCS = fromsixel allocator status malloc_stub
+# OpenSSL and libsixel are not vendored: they come from Homebrew (formulae openssl@3 and libsixel).
+# The build copies their headers and static libraries out of the Homebrew prefix into the places the
+# Xcode projects and libssh2 expect. Homebrew only provides the architecture of the machine it runs on,
+# so universal builds are not supported with these dependencies.
+#   brew install openssl@3 libsixel
+# Do not use the unversioned "openssl" formula: it may point at a different major version.
+# Tested with openssl@3 3.5.x and libsixel 1.8.7-r2. A different major version (OpenSSL) or a different
+# 1.x minor version (libsixel) stops the build with a message instead of failing later at compile time.
+OPENSSL_PREFIX ?= $(HOMEBREW_PREFIX)/opt/openssl@3
+LIBSIXEL_PREFIX ?= $(HOMEBREW_PREFIX)/opt/libsixel
+OPENSSL_STAGE = ${PWD}/build/openssl-brew
 
-x86libsixel: force
-	mkdir -p submodules/libsixel/build-x86
-	cd submodules/libsixel/build-x86 && PKG_CONFIG=$(PKG_CONFIG) CC="/usr/bin/clang -target x86_64-apple-macos$(DEPLOYMENT_TARGET)" LDFLAGS="-target x86_64-apple-macos$(DEPLOYMENT_TARGET)" CFLAGS="-target x86_64-apple-macos$(DEPLOYMENT_TARGET)" LIBTOOLFLAGS="-target x86_64-apple-macos$(DEPLOYMENT_TARGET)" ac_cv_func_malloc_0_nonnull=yes ac_cv_func_realloc_0_nonnull=yes ../configure -host=x86_64-apple-darwin --prefix=${PWD}/ThirdParty/libsixel-x86 --without-libcurl --without-jpeg --without-png --disable-python --disable-shared && $(MAKE) -C include && for f in $(SIXEL_DECODER_SRCS); do /usr/bin/clang -target x86_64-apple-macos$(DEPLOYMENT_TARGET) -O2 -DHAVE_CONFIG_H -I. -Iinclude -I../include -I../src -c ../src/$$f.c -o $$f.o || exit 1; done && /usr/bin/ar rcs libsixel.a $(addsuffix .o,$(SIXEL_DECODER_SRCS)) && mkdir -p ${PWD}/ThirdParty/libsixel-x86/lib ${PWD}/ThirdParty/libsixel-x86/include && cp libsixel.a ${PWD}/ThirdParty/libsixel-x86/lib/ && cp include/sixel.h ${PWD}/ThirdParty/libsixel-x86/include/
-
-armsixel: force
-	mkdir -p submodules/libsixel/build-arm
-	cd submodules/libsixel/build-arm && PKG_CONFIG=$(PKG_CONFIG) CC="/usr/bin/clang -target arm64-apple-macos$(DEPLOYMENT_TARGET)" LDFLAGS="-target arm64-apple-macos$(DEPLOYMENT_TARGET)" CFLAGS="-target arm64-apple-macos$(DEPLOYMENT_TARGET)" LIBTOOLFLAGS="-target arm64-apple-macos$(DEPLOYMENT_TARGET)" ../configure --host=aarch64-apple-darwin --prefix=${PWD}/ThirdParty/libsixel-arm --without-libcurl --without-jpeg --without-png --disable-python --disable-shared && $(MAKE) -C include && for f in $(SIXEL_DECODER_SRCS); do /usr/bin/clang -target arm64-apple-macos$(DEPLOYMENT_TARGET) -O2 -DHAVE_CONFIG_H -I. -Iinclude -I../include -I../src -c ../src/$$f.c -o $$f.o || exit 1; done && /usr/bin/ar rcs libsixel.a $(addsuffix .o,$(SIXEL_DECODER_SRCS)) && mkdir -p ${PWD}/ThirdParty/libsixel-arm/lib ${PWD}/ThirdParty/libsixel-arm/include && cp libsixel.a ${PWD}/ThirdParty/libsixel-arm/lib/ && cp include/sixel.h ${PWD}/ThirdParty/libsixel-arm/include/
+# $(call require_brew_version,<formula>,<pc file>,<version regex>)
+define require_brew_version
+	@if [ ! -f "$(2)" ]; then echo "error: $(1) was not found ($(2) is missing). Run: brew install $(1)" >&2; exit 1; fi
+	@v=$$(sed -n 's/^Version: *//p' "$(2)" | head -n 1); \
+	if ! echo "$$v" | grep -Eq '$(3)'; then echo "error: unsupported $(1) version '$$v' (expected a version matching $(3))" >&2; exit 1; fi; \
+	echo "Using $(1) $$v from $(2)"
+endef
 
 ifdef UNIVERSAL
-# Usage: go to an intel mac and run make x86libsixel and commit it. Go to an arm mac and run make armsixel && make libsixel.
-fatlibsixel: force armsixel x86libsixel
-	lipo -create -output ThirdParty/libsixel/lib/libsixel.a ThirdParty/libsixel-arm/lib/libsixel.a ThirdParty/libsixel-x86/lib/libsixel.a
-	cp ThirdParty/libsixel-arm/include/sixel.h ThirdParty/libsixel/include/sixel.h
+fatlibsixel: force
+	@echo "error: UNIVERSAL=1 is not supported: libsixel comes from Homebrew, which provides only the native architecture" >&2; exit 1
 else
 fatlibsixel: force
-ifeq ($(NATIVE_ARCH),arm64)
-	$(MAKE) armsixel
-	cp ThirdParty/libsixel-arm/lib/libsixel.a ThirdParty/libsixel/lib/libsixel.a
-	cp ThirdParty/libsixel-arm/include/sixel.h ThirdParty/libsixel/include/sixel.h
-else
-	$(MAKE) x86libsixel
-	cp ThirdParty/libsixel-x86/lib/libsixel.a ThirdParty/libsixel/lib/libsixel.a
-	cp ThirdParty/libsixel-x86/include/sixel.h ThirdParty/libsixel/include/sixel.h
+ifneq ($(NATIVE_ARCH),arm64)
+	@echo "error: libsixel from Homebrew is only supported on arm64" >&2; exit 1
 endif
+	$(call require_brew_version,libsixel,$(LIBSIXEL_PREFIX)/lib/pkgconfig/libsixel.pc,^1\.8\.)
+	mkdir -p ThirdParty/libsixel/lib ThirdParty/libsixel/include
+	cp $(LIBSIXEL_PREFIX)/lib/libsixel.a ThirdParty/libsixel/lib/libsixel.a
+	cp $(LIBSIXEL_PREFIX)/include/sixel.h ThirdParty/libsixel/include/sixel.h
 endif
-
-armopenssl: force
-	echo Begin building configure-armopenssl
-	cd submodules/openssl && make clean && make distclean || echo make failed
-	cd submodules/openssl && ./Configure darwin64-arm64-cc no-shared -fPIC -mmacosx-version-min=$(DEPLOYMENT_TARGET) no-tests
-	echo Begin building armopenssl
-	cd submodules/openssl && $(MAKE)
-	rm -rf submodules/openssl/build-arm
-	mkdir submodules/openssl/build-arm
-	cp submodules/openssl/*.a submodules/openssl/build-arm
-
-x86openssl: force
-	echo Begin building configure-x86openssl
-	cd submodules/openssl && make clean && make distclean || echo make failed
-	cd submodules/openssl && ./Configure darwin64-x86_64-cc no-shared -fPIC -mmacosx-version-min=$(DEPLOYMENT_TARGET) no-tests
-	echo Begin building x86openssl
-	cd submodules/openssl && $(MAKE)
-	rm -rf submodules/openssl/build-x86
-	mkdir submodules/openssl/build-x86
-	cp submodules/openssl/*.a submodules/openssl/build-x86
 
 ifdef UNIVERSAL
 fatopenssl: force
-	echo Begin building fatopenssl
-	$(MAKE) armopenssl
-	$(MAKE) x86openssl
-	cd submodules/openssl/ && lipo -create -output libcrypto.a build-x86/libcrypto.a build-arm/libcrypto.a
-	cd submodules/openssl/ && lipo -create -output libssl.a build-x86/libssl.a build-arm/libssl.a
-	cd submodules/openssl; rm -rf build-fat; mkdir build-fat; mkdir build-fat/lib; cp -R include/ build-fat/include/
-	cp submodules/openssl/libcrypto.a submodules/openssl/libssl.a submodules/NMSSH/NMSSH-OSX/Libraries/lib
-	cp submodules/openssl/*.a submodules/openssl/build-fat/lib
+	@echo "error: UNIVERSAL=1 is not supported: OpenSSL comes from Homebrew, which provides only the native architecture" >&2; exit 1
 else
 fatopenssl: force
-	echo Begin building openssl for $(NATIVE_ARCH)
-ifeq ($(NATIVE_ARCH),arm64)
-	$(MAKE) armopenssl
-	cd submodules/openssl; rm -rf build-fat; mkdir -p build-fat/lib; cp -R include/ build-fat/include/
-	cp submodules/openssl/build-arm/*.a submodules/openssl/build-fat/lib
-	cp submodules/openssl/build-arm/libcrypto.a submodules/openssl/build-arm/libssl.a submodules/NMSSH/NMSSH-OSX/Libraries/lib
-else
-	$(MAKE) x86openssl
-	cd submodules/openssl; rm -rf build-fat; mkdir -p build-fat/lib; cp -R include/ build-fat/include/
-	cp submodules/openssl/build-x86/*.a submodules/openssl/build-fat/lib
-	cp submodules/openssl/build-x86/libcrypto.a submodules/openssl/build-x86/libssl.a submodules/NMSSH/NMSSH-OSX/Libraries/lib
+ifneq ($(NATIVE_ARCH),arm64)
+	@echo "error: OpenSSL from Homebrew is only supported on arm64" >&2; exit 1
 endif
+	$(call require_brew_version,openssl@3,$(OPENSSL_PREFIX)/lib/pkgconfig/openssl.pc,^3\.)
+	mkdir -p $(OPENSSL_STAGE)/include $(OPENSSL_STAGE)/lib
+	cp -R $(OPENSSL_PREFIX)/include/. $(OPENSSL_STAGE)/include/
+	cp $(OPENSSL_PREFIX)/lib/libcrypto.a $(OPENSSL_PREFIX)/lib/libssl.a $(OPENSSL_STAGE)/lib/
+	mkdir -p submodules/NMSSH/NMSSH-OSX/Libraries/lib
+	cp $(OPENSSL_STAGE)/lib/libcrypto.a $(OPENSSL_STAGE)/lib/libssl.a submodules/NMSSH/NMSSH-OSX/Libraries/lib/
 endif
 
 x86libssh2: force
@@ -574,14 +552,14 @@ x86libssh2: force
 	mkdir -p submodules/libssh2/build_x86_64
 	# Add this flag to enable tracing:
 	# -DCMAKE_C_FLAGS="-DLIBSSH2DEBUG"
-	cd submodules/libssh2/build_x86_64 && $(CMAKE) -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_IGNORE_PREFIX_PATH=/opt/homebrew -DCMAKE_OSX_SYSROOT=/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk -DOPENSSL_INCLUDE_DIR=${PWD}/submodules/openssl/build-fat/include -DOPENSSL_ROOT_DIR=${PWD}/submodules/openssl/build-fat -DBUILD_EXAMPLES=NO -DBUILD_TESTING=NO -DCMAKE_OSX_ARCHITECTURES=x86_64 -DCRYPTO_BACKEND=OpenSSL -DCMAKE_OSX_DEPLOYMENT_TARGET=$(DEPLOYMENT_TARGET) .. && $(MAKE) libssh2_static
+	cd submodules/libssh2/build_x86_64 && $(CMAKE) -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_IGNORE_PREFIX_PATH=/opt/homebrew -DCMAKE_OSX_SYSROOT=/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk -DOPENSSL_INCLUDE_DIR=$(OPENSSL_STAGE)/include -DOPENSSL_ROOT_DIR=$(OPENSSL_STAGE) -DBUILD_EXAMPLES=NO -DBUILD_TESTING=NO -DCMAKE_OSX_ARCHITECTURES=x86_64 -DCRYPTO_BACKEND=OpenSSL -DCMAKE_OSX_DEPLOYMENT_TARGET=$(DEPLOYMENT_TARGET) .. && $(MAKE) libssh2_static
 
 armlibssh2: force
 	echo Begin building armlibssh2
 	mkdir -p submodules/libssh2/build_arm64
 	# Add this flag to enable tracing:
 	# -DCMAKE_C_FLAGS="-DLIBSSH2DEBUG"
-	cd submodules/libssh2/build_arm64 && $(CMAKE) -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_IGNORE_PREFIX_PATH=/opt/homebrew -DCMAKE_OSX_SYSROOT=/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk -DOPENSSL_INCLUDE_DIR=${PWD}/submodules/openssl/include -DOPENSSL_ROOT_DIR=${PWD}/submodules/openssl -DBUILD_EXAMPLES=NO -DBUILD_TESTING=NO -DCMAKE_OSX_ARCHITECTURES=arm64 -DCRYPTO_BACKEND=OpenSSL -DCMAKE_OSX_DEPLOYMENT_TARGET=$(DEPLOYMENT_TARGET) .. && $(MAKE) libssh2_static
+	cd submodules/libssh2/build_arm64 && $(CMAKE) -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_IGNORE_PREFIX_PATH=/opt/homebrew -DCMAKE_OSX_SYSROOT=/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk -DOPENSSL_INCLUDE_DIR=$(OPENSSL_STAGE)/include -DOPENSSL_ROOT_DIR=$(OPENSSL_STAGE) -DBUILD_EXAMPLES=NO -DBUILD_TESTING=NO -DCMAKE_OSX_ARCHITECTURES=arm64 -DCRYPTO_BACKEND=OpenSSL -DCMAKE_OSX_DEPLOYMENT_TARGET=$(DEPLOYMENT_TARGET) .. && $(MAKE) libssh2_static
 
 ifdef UNIVERSAL
 fatlibssh2: force fatopenssl
@@ -779,9 +757,7 @@ cleandeps: force
 	cd submodules/CoreParse/ && git clean -f -d .
 	cd submodules/NMSSH && git restore .
 	cd submodules/SwiftyMarkdown && git restore .
-	cd submodules/libsixel && git clean -f -d .
 	cd submodules/libssh2 && git clean -f -d .
-	cd submodules/openssl && git clean -f -d .
 
 test: force
 	tools/run_tests.expect ModernTests

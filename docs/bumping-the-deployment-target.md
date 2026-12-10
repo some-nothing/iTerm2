@@ -144,7 +144,7 @@ make -j16 paranoid-deps
 different commit than the superproject index**. So before running it:
 commit the submodule edits (step 4) and stage their pointers, and clear
 transient build dirs the previous run left (e.g. `submodules/*/build*`,
-`submodules/openssl/build-fat`, `submodules/CoreParse/Build`). A rebuild
+`build/openssl-brew`, `submodules/CoreParse/Build`). A rebuild
 re-dirties NMSSH's `.a` files; fold those into its commit (amend) and
 re-stage the pointer.
 

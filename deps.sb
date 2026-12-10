@@ -17,3 +17,7 @@
 (allow file* (subpath "/usr/local/bin/pkg-config"))
 (allow file* (subpath "/opt/homebrew/Cellar/pkgconf/"))
 (allow file* (subpath "/usr/local/Cellar/pkgconf/"))
+(allow file-read* (subpath "/opt/homebrew/Cellar/openssl@3/"))
+(allow file-read* (subpath "/usr/local/Cellar/openssl@3/"))
+(allow file-read* (subpath "/opt/homebrew/Cellar/libsixel/"))
+(allow file-read* (subpath "/usr/local/Cellar/libsixel/"))

@@ -1,2 +1,0 @@
-# The openssl command-line tool (apps/) is intentionally not vendored.
-# Only libcrypto and libssl are built for iTerm2.
