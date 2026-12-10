@@ -1,0 +1,1644 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		00A1B205F395F7F00D913D1D /* classic-dark.min.css in Resources */ = {isa = PBXBuildFile; fileRef = DA3B0270E79EBAFB46C5ED6F /* classic-dark.min.css */; };
+		010A8A517AFC7F2DEB5065D1 /* sunburst.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 924F40A4B2CCC672A4EC9733 /* sunburst.min.css */; };
+		0132B008A6447BB7D5E61436 /* github-dark.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 19F95856389B29AE5CEF156C /* github-dark.min.css */; };
+		0173D0FF4B38DC7F25A9AEE5 /* stackoverflow-light.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 3EF950E52FAADDEFC5827499 /* stackoverflow-light.min.css */; };
+		01C4E436BD8C30ABFF549380 /* default-dark.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 01D220674A3C9766599EDA4C /* default-dark.min.css */; };
+		02664DEE764B470C32A6FF9B /* a11y-light.min.css in Resources */ = {isa = PBXBuildFile; fileRef = F1CF1A1BBE28B9ECD30D5F30 /* a11y-light.min.css */; };
+		031FD9BE6065F202CB643955 /* edge-light.min.css in Resources */ = {isa = PBXBuildFile; fileRef = E01E16DE8EA4530C91E67834 /* edge-light.min.css */; };
+		03EBD234FC561FD354028A24 /* zenburn.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 66FDC8D79CED0F21FA547B61 /* zenburn.min.css */; };
+		04AABFBFB0E01EF825BFB9E8 /* outrun-dark.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 8F239D3A994E24772984F001 /* outrun-dark.min.css */; };
+		05784D574A0489E5C81CF8AC /* horizon-light.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 6D82E09E5FF2A57A7CFDAF97 /* horizon-light.min.css */; };
+		06AE6565E6827798713A9E35 /* default.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 96CFC242E5A50BCBD7F6AFC5 /* default.min.css */; };
+		074FE6CCE69598BDD9CC1E02 /* mellow-purple.min.css in Resources */ = {isa = PBXBuildFile; fileRef = C2C0815AB2A138E241F7F32E /* mellow-purple.min.css */; };
+		08507F38BA529A9E612B2F77 /* solar-flare-light.min.css in Resources */ = {isa = PBXBuildFile; fileRef = F5D495978D83352C1FC5597C /* solar-flare-light.min.css */; };
+		0953119EBFEEC42741265AFD /* docco.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 9AC3C62C472BB662DA79104D /* docco.min.css */; };
+		0A3F7ABB71148F06926442BC /* panda-syntax-dark.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 583879B97950D22EC14E8CFD /* panda-syntax-dark.min.css */; };
+		0AE7D89CE6C649E49712F6FD /* gruvbox-light-medium.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 1AC66F4DA3977B5DE5832982 /* gruvbox-light-medium.min.css */; };
+		0BCADB32A780FE34EA7AA6F3 /* qualia.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 1AC767B7274F15EDC9A71600 /* qualia.min.css */; };
+		0CB77187FAE82283FA2E750F /* gruvbox-dark-medium.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 394F0DCB987B0AD0D39035FB /* gruvbox-dark-medium.min.css */; };
+		0D088E09C5D4CB2FE6123ED2 /* Shims.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8C0C2805C3D7FFF4E4766F9 /* Shims.swift */; };
+		0E0F399C16DAA51477F1E512 /* vs.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 9849796BF646E8BAF18C9E35 /* vs.min.css */; };
+		0E50439855B7B389C3170550 /* atelier-plateau.min.css in Resources */ = {isa = PBXBuildFile; fileRef = A3A57B67FF16DCAF24770468 /* atelier-plateau.min.css */; };
+		10777263E9D901BD4784F80B /* snazzy.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 1FFB8C528ECF4E546128844B /* snazzy.min.css */; };
+		132C7BA8E25EBF8263BA2AB0 /* srcery.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 26A5D05408C999379FD07BEB /* srcery.min.css */; };
+		14389E50D8F0D95F7D447D4B /* rose-pine-moon.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 0B64418FF093886C6C637231 /* rose-pine-moon.min.css */; };
+		17025206C6B4DCDDB8EED304 /* gml.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 462BCF2C57D2780DFB39A4B4 /* gml.min.css */; };
+		1939E308410D72F2C0D2D104 /* far.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 6A68C21CB0B0429C5BD7C087 /* far.min.css */; };
+		1A55F409F4CAABDB6F3EC138 /* brewer.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 1843F32F1DEB2A9A6443C830 /* brewer.min.css */; };
+		1BF1D00335108FD602D3B6BE /* black-metal-venom.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 14538064587F827A9F53CB71 /* black-metal-venom.min.css */; };
+		1C4015BCFACC8E116248293A /* isbl-editor-light.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 9B3E98D46BCE4DAE19FF3CE5 /* isbl-editor-light.min.css */; };
+		1DC7D5B997CEBE44A086247C /* atelier-sulphurpool-dark.min.css in Resources */ = {isa = PBXBuildFile; fileRef = ECA878CE311471B63BC6E281 /* atelier-sulphurpool-dark.min.css */; };
+		1DFAB664B814377D84656BCE /* qtcreator_light.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 1E2E8124A734CAE158BF7A70 /* qtcreator_light.min.css */; };
+		1E04EAE54D64E39BAA970545 /* one-light.min.css in Resources */ = {isa = PBXBuildFile; fileRef = D862FF756BAEE495EE56B6EC /* one-light.min.css */; };
+		20D740AE16EAA284A32566BF /* humanoid-light.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 7265D7BBE6123BDD0B8E3D09 /* humanoid-light.min.css */; };
+		222672CE13D052C409B9D481 /* grayscale-dark.min.css in Resources */ = {isa = PBXBuildFile; fileRef = C8E821F4198482A49C640744 /* grayscale-dark.min.css */; };
+		226250C1B0375DBB7BEB0DE9 /* cybertopia-saturated.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 62075C49EF3FE6F411386B6E /* cybertopia-saturated.min.css */; };
+		22A086F2A416250FF779E61D /* pop.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 353968C2D9C485D4DC78D211 /* pop.min.css */; };
+		2719D4D90D83765DEF16B0C9 /* dark.min.css in Resources */ = {isa = PBXBuildFile; fileRef = BE61ECF007378D9466E1EC46 /* dark.min.css */; };
+		29652855FF677F86FE952752 /* material-darker.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 5E5433999282ADBC362E32F3 /* material-darker.min.css */; };
+		297DDAE8391CB8D40E24B540 /* solarized-dark.min.css in Resources */ = {isa = PBXBuildFile; fileRef = ED8151FB6E2F14E2633F9B48 /* solarized-dark.min.css */; };
+		2A157B6809CBF5BF9198438B /* material-palenight.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 74499608034127EB534CDD69 /* material-palenight.min.css */; };
+		2A35B94645BE4DDB738886AD /* magula.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 48EBF0F0F778A141CF8FEC3C /* magula.min.css */; };
+		2AC4124506EFCFACC62FA195 /* arduino-light.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 9211E6A21C3429CD82FFA46F /* arduino-light.min.css */; };
+		2B6F102A3850D42E2ABB05F5 /* qtcreator_dark.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 400EF02458FEAC2F1DC1ABEE /* qtcreator_dark.min.css */; };
+		2B7573BE6AD75B752DFCB87E /* hardcore.min.css in Resources */ = {isa = PBXBuildFile; fileRef = C325CEFB07CAB41291602BFB /* hardcore.min.css */; };
+		2CB6FB9FD2F55519A8AB645B /* agate.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 0FD02076B23F2E94ED3C169A /* agate.min.css */; };
+		2CD068E1FB1339AD028E8114 /* school-book.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 9C10EE3D51B15ED7103E969E /* school-book.min.css */; };
+		2DDBD46951195F09B716EFC2 /* seti-ui.min.css in Resources */ = {isa = PBXBuildFile; fileRef = EAD7E989FF2C14940235508C /* seti-ui.min.css */; };
+		2E92250C3F9F34A345457814 /* lightfair.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 3335997D2612CB74A388767A /* lightfair.min.css */; };
+		2F4757C056C8A5E7B6A87517 /* heetch-light.min.css in Resources */ = {isa = PBXBuildFile; fileRef = A53AA133B86050749BD8F79D /* heetch-light.min.css */; };
+		2F9D481D63DEDF8BFDECA8FF /* circus.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 5D2C13DADD0F518C4AF5FD62 /* circus.min.css */; };
+		2FE194D0C08D72DCC1666CE7 /* isbl-editor-dark.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 4F2CD7E3DB1F3601B8C51505 /* isbl-editor-dark.min.css */; };
+		320C6894B02D12BE86A9B56F /* gruvbox-light-hard.min.css in Resources */ = {isa = PBXBuildFile; fileRef = FBBD4EB588DDC3C3F28E2AF4 /* gruvbox-light-hard.min.css */; };
+		32FD647DB8BD8DFC00B40597 /* sandcastle.min.css in Resources */ = {isa = PBXBuildFile; fileRef = A28453FE7773A1B3B5DE335C /* sandcastle.min.css */; };
+		340D0FDB3C35B158B60656FD /* pico.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 63CB1CAB555C3E887BCECD34 /* pico.min.css */; };
+		34B6673C4F0CA4EFAD24F2BE /* windows-10-light.min.css in Resources */ = {isa = PBXBuildFile; fileRef = CA93BA9AC85A02C98484C211 /* windows-10-light.min.css */; };
+		355FE1C60811C63C1EEDA276 /* idea.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 8E23A7F7088CBC1050C6C649 /* idea.min.css */; };
+		35FE95F1490E7004F82A3C27 /* paraiso.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 723E7868BCD3502E29A73D58 /* paraiso.min.css */; };
+		373A9B5F6B352227405763AD /* synth-midnight-terminal-dark.min.css in Resources */ = {isa = PBXBuildFile; fileRef = D7C07769F50792D667369BF0 /* synth-midnight-terminal-dark.min.css */; };
+		37AEE054816F664BEEA6BF5A /* icy-dark.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 14414BB78B40452352320100 /* icy-dark.min.css */; };
+		38392D7CCA1F377D26F6ACD6 /* colors.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 6651FC6896AE1B05A20B3DA5 /* colors.min.css */; };
+		395450C0D6D53E7E3F7988EA /* googlecode.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 5E95A087C64866DD32FD0DA7 /* googlecode.min.css */; };
+		39B372857943541AEC041B01 /* google-light.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 7F949B13BAE79850788BF5E9 /* google-light.min.css */; };
+		3A0F8B970B579FAB91AB90BD /* rose-pine.min.css in Resources */ = {isa = PBXBuildFile; fileRef = EEA6AE84B1FE9B6B3AC3B3F0 /* rose-pine.min.css */; };
+		3A12DE2EC878501786626D23 /* solarized-light.min.css in Resources */ = {isa = PBXBuildFile; fileRef = B7F3BC3FC1870B6901B5166B /* solarized-light.min.css */; };
+		3A293920DA20D770466D9DD5 /* black-metal-immortal.min.css in Resources */ = {isa = PBXBuildFile; fileRef = B25CF9AFD0923CA1A1232E38 /* black-metal-immortal.min.css */; };
+		3C29017EBFB2076C704BF0BB /* brush-trees.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 5550D04999AED47DE5B7883E /* brush-trees.min.css */; };
+		3C3E8736215640E81EBC874E /* vulcan.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 72BBB371FA285F9B3EDB5D9E /* vulcan.min.css */; };
+		3D0A9AC7A890ADABE6637089 /* Highlightr.swift in Sources */ = {isa = PBXBuildFile; fileRef = 541C47E866C269B95ECFA3A5 /* Highlightr.swift */; };
+		41689D9948AC85B4B00B96F4 /* framer.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 06BD059DA7E4237C15293020 /* framer.min.css */; };
+		4172E9256845914966A9DECB /* brush-trees-dark.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 00DBE36C6C62ADD08662D45D /* brush-trees-dark.min.css */; };
+		42BC0BB6A11AEFF9FCF35D60 /* woodland.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 4BF63907F4926AA81AB8F5D2 /* woodland.min.css */; };
+		430B90BB639A6D3382EFDD49 /* ros-pine.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 7E80BAF3E00FB2E7D898ED41 /* ros-pine.min.css */; };
+		4350D9018447FEE85BEE53FE /* atelier-plateau-light.min.css in Resources */ = {isa = PBXBuildFile; fileRef = DF482DD2A4748900E72E1B58 /* atelier-plateau-light.min.css */; };
+		44695C487B7EF9370601FD39 /* black-metal-bathory.min.css in Resources */ = {isa = PBXBuildFile; fileRef = C5CDBB7A82FFA450ECB8F721 /* black-metal-bathory.min.css */; };
+		4580B32B0D2945B7801C321F /* 1c-light.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 24C0EB5BF868AD39D70E2055 /* 1c-light.min.css */; };
+		47BE7CD77A91EA7DBDE9E318 /* ascetic.min.css in Resources */ = {isa = PBXBuildFile; fileRef = FB413C86914B98280246919A /* ascetic.min.css */; };
+		4AAB9BCDE5D4DF0F098F66A4 /* kimbie-dark.min.css in Resources */ = {isa = PBXBuildFile; fileRef = FEE6653B09CA7E36084B1C86 /* kimbie-dark.min.css */; };
+		4FF46F17CA81006E1AA478FD /* atelier-dune.min.css in Resources */ = {isa = PBXBuildFile; fileRef = A72875BD6A236644877FE87C /* atelier-dune.min.css */; };
+		50175324BE64FB0BBF5D5207 /* tomorrow-night-eighties.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 55D84AF574DD7FD11DB38F0B /* tomorrow-night-eighties.min.css */; };
+		5035D4A4C73FA5EC958479D7 /* unikitty-dark.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 96F668FF633AF9212970E780 /* unikitty-dark.min.css */; };
+		5151046CB06FB38C746903E6 /* an-old-hope.min.css in Resources */ = {isa = PBXBuildFile; fileRef = E0F393B09CF7CB228ABB1702 /* an-old-hope.min.css */; };
+		519E64F34FCC6F12B4229082 /* hybrid.min.css in Resources */ = {isa = PBXBuildFile; fileRef = DDE090060908EB13FBE11C89 /* hybrid.min.css */; };
+		54998C1ED7FC8F68B029EE07 /* atelier-cave.min.css in Resources */ = {isa = PBXBuildFile; fileRef = E0E87C2566A6F89ED452A9E9 /* atelier-cave.min.css */; };
+		5699A8D1AEB489ECCA668CCB /* darktooth.min.css in Resources */ = {isa = PBXBuildFile; fileRef = A2923718B84284CBB88A6008 /* darktooth.min.css */; };
+		59F4C13AD1CB691FCBB59BD5 /* atelier-estuary.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 8D103AE8D2E91B5DB7BFCFCD /* atelier-estuary.min.css */; };
+		5B9CD24AD43426B756055649 /* foundation.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 84F0209C47D4D791350B62E0 /* foundation.min.css */; };
+		5CE2027AEF61B6D2FF2F1C24 /* gruvbox-dark-hard.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 51C9B3C90FEC751CBC22E54E /* gruvbox-dark-hard.min.css */; };
+		5EBC00C4376B4F36096A861C /* apathy.min.css in Resources */ = {isa = PBXBuildFile; fileRef = FD5E7D3AE936ACAF80D24D3F /* apathy.min.css */; };
+		60A5941EA7EBBEED9F6E759E /* default-light.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 031B2FCF852D830A4F3F402C /* default-light.min.css */; };
+		61F5C6E938A8E2C731A40B81 /* cybertopia-cherry.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 4E758C92A26C876D0430DCE4 /* cybertopia-cherry.min.css */; };
+		6211F9B7F025E561C4905002 /* spacemacs.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 91C6F4BDE6F72F6A7A911F01 /* spacemacs.min.css */; };
+		62F375F1B44DE1D40E3A1920 /* solar-flare.min.css in Resources */ = {isa = PBXBuildFile; fileRef = CD9352BBFBA926A3EBACD775 /* solar-flare.min.css */; };
+		63730B7FA9060D116B18EC66 /* atelier-cave-dark.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 31E9E1CDB3DEABBD7AF49C0B /* atelier-cave-dark.min.css */; };
+		63F032A6AEA9EA3FE9DF407A /* ocean.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 66AD31271180B9F4ADD7BA0F /* ocean.min.css */; };
+		646719234129A646567B6C4F /* espresso.min.css in Resources */ = {isa = PBXBuildFile; fileRef = B55B74789E878787CDB2DA64 /* espresso.min.css */; };
+		64C16327EFA1F43BAF080314 /* black-metal-marduk.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 0B728418EB771B0B21B5906C /* black-metal-marduk.min.css */; };
+		64C9E4B24A41FC68722C8C16 /* mexico-light.min.css in Resources */ = {isa = PBXBuildFile; fileRef = B7617985EF63A8E72C5D00F0 /* mexico-light.min.css */; };
+		651BCF4089A0017DCA249600 /* silk-light.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 1A6814CC25BFCDF0EA6755F4 /* silk-light.min.css */; };
+		6574BD26D7F83253E20707F3 /* black-metal-dark-funeral.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 1AA474ECA1F7683835883259 /* black-metal-dark-funeral.min.css */; };
+		66DF644EAAC3D4F59D8DA9EE /* felipec.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 32C633215966C638B365CCAA /* felipec.min.css */; };
+		66F5EF0F06740E2B83B5EE5A /* night-owl.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 2217CCA43542045411F5A04B /* night-owl.min.css */; };
+		672988E64953071C69A802D0 /* atelier-savanna-dark.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 72CE4DD46DB960D61418A2AC /* atelier-savanna-dark.min.css */; };
+		68893AA474449122733F1428 /* papercolor-dark.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 87340466DA72053C42511A34 /* papercolor-dark.min.css */; };
+		68AE9F7D1F5E9F69EAE22E62 /* phd.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 82238BE75B04C2AFE3FDA22F /* phd.min.css */; };
+		6A7E329CC63A10FF7B36F46B /* atom-one-dark.min.css in Resources */ = {isa = PBXBuildFile; fileRef = D7E670E2FCC10A27C714CCB8 /* atom-one-dark.min.css */; };
+		6AFB34000FAF434BB0E82E13 /* qtcreator-dark.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 01C4DFB6E75F4262F2910731 /* qtcreator-dark.min.css */; };
+		6BDC77B64CD834CD8DD99A51 /* atelier-forest-dark.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 00D9CE31E5BD3F2221E8D717 /* atelier-forest-dark.min.css */; };
+		6D1D8CD380336C2B677E1D49 /* hopscotch.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 1E41470FB026EAE734718124 /* hopscotch.min.css */; };
+		6D6C18A7352E266464B7046D /* xcode.min.css in Resources */ = {isa = PBXBuildFile; fileRef = DEC064FA60729C8A8AE48D9C /* xcode.min.css */; };
+		704DA9F2EF646DE1B5978AE9 /* obsidian.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 4A2F1111A329FC32082F9269 /* obsidian.min.css */; };
+		70D937C8F944151FD0BFFFE6 /* black-metal-gorgoroth.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 90AF98A348C8175BC59A0829 /* black-metal-gorgoroth.min.css */; };
+		71DEC1DB07812C734D230585 /* windows-10.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 2EB2686A06D72262C4A117A3 /* windows-10.min.css */; };
+		736E905B701BBFB167890A7B /* gradient-dark.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 9E1BD8E17AECA585C46C31C0 /* gradient-dark.min.css */; };
+		7456E7E97F2A28AC98B81A87 /* tokyo-night-dark.min.css in Resources */ = {isa = PBXBuildFile; fileRef = B3196DA4AFEC9A86DC0D4BDE /* tokyo-night-dark.min.css */; };
+		7505D1F6F873F99D9479E8A8 /* atelier-sulphurpool.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 67D2A41B65FBD8496FC1BFC1 /* atelier-sulphurpool.min.css */; };
+		788B30D7D3D46A778D50DD99 /* kimbie.dark.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 363B89C74F85D46DA1ACB9F8 /* kimbie.dark.min.css */; };
+		78BF944B6CABC536EC7A1283 /* atelier-lakeside-dark.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 06F41573620ABFFA62FF1FED /* atelier-lakeside-dark.min.css */; };
+		78FCA5F83BDC4FA614CAB4FB /* vs2015.min.css in Resources */ = {isa = PBXBuildFile; fileRef = C57EE9D70D977CBDFA1AF36D /* vs2015.min.css */; };
+		795E7E61ECF0686EC5181A21 /* gruvbox-dark-soft.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 87FEAD7C6D481342BFA2E9B1 /* gruvbox-dark-soft.min.css */; };
+		7A2285BBD28D78BCE7087DC4 /* eighties.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 2E8A090419FE6105F4228E60 /* eighties.min.css */; };
+		7AA0FA031B835992784042EC /* atelier-forest-light.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 49DD5C12B5D15245F640CFE1 /* atelier-forest-light.min.css */; };
+		7AB76B7E219C1494AF790C2C /* atelier-heath-dark.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 9C6D133C07C3BBB48E25CE96 /* atelier-heath-dark.min.css */; };
+		7B674FA5096EB6BFFEB4D610 /* atelier-plateau-dark.min.css in Resources */ = {isa = PBXBuildFile; fileRef = C84689739EF3885D3A54641B /* atelier-plateau-dark.min.css */; };
+		7B768A9499054DD9AF9619A9 /* black-metal-mayhem.min.css in Resources */ = {isa = PBXBuildFile; fileRef = BD277A65BDB3F3A1D12895B2 /* black-metal-mayhem.min.css */; };
+		7B911F06EAFA25E8AF79F59E /* black-metal-nile.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 0FA4C65B054863116608A863 /* black-metal-nile.min.css */; };
+		7CD9FE36BBFFBE84A36010A2 /* equilibrium-light.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 73E225C17DA262D58094C0A9 /* equilibrium-light.min.css */; };
+		7D25467EF9823265C01B24B3 /* atelier-estuary-light.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 53CBD5522BFADBCD93FAE4E4 /* atelier-estuary-light.min.css */; };
+		80C117E7D85CD94DC20CAD1C /* kimber.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 0036D85DCA47578D7FCF1494 /* kimber.min.css */; };
+		80C2D880A989600EB563635A /* atom-one-dark-reasonable.min.css in Resources */ = {isa = PBXBuildFile; fileRef = F1C3716CAF4510562B1B3961 /* atom-one-dark-reasonable.min.css */; };
+		80E4BE2B9DA657C6CD5DCCA2 /* atelier-forest.min.css in Resources */ = {isa = PBXBuildFile; fileRef = C1B12C3241961FC58435F200 /* atelier-forest.min.css */; };
+		81BA825D706B4DE047BED741 /* atelier-estuary-dark.min.css in Resources */ = {isa = PBXBuildFile; fileRef = ADFD9231224BCA55ECA4DE0F /* atelier-estuary-dark.min.css */; };
+		824178861FEB9FB801DF477F /* dracula.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 4F1960652A511A8E01975D47 /* dracula.min.css */; };
+		824A68CF729FA80A375713A0 /* tango.min.css in Resources */ = {isa = PBXBuildFile; fileRef = AC7B9CFD8E4764198AC0CF13 /* tango.min.css */; };
+		82BF8D3D84ACE99CBD067135 /* mocha.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 67C8C17AC3B247A71B54B44C /* mocha.min.css */; };
+		83FF8B2667E4EDD04177FC66 /* silk-dark.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 539C6CEAED32A0B098259AED /* silk-dark.min.css */; };
+		847C169DFD0B7E2A5138227E /* tomorrow-night.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 4CC7D7E6032ED0C7A5850BFC /* tomorrow-night.min.css */; };
+		85D2E0C5BC4F3F5B69BC86E7 /* grayscale.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 08641FA0B77668F77A0B39EB /* grayscale.min.css */; };
+		881E26BF1257A1FBB6286867 /* macintosh.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 862FBD1681BE89D9C9074FB9 /* macintosh.min.css */; };
+		88340612FEB5914E0569EB38 /* tokyo-night-light.min.css in Resources */ = {isa = PBXBuildFile; fileRef = E3542E2BBCC9535429560E8A /* tokyo-night-light.min.css */; };
+		89628497FFE0943DCAAE48F7 /* atelier-sulphurpool-light.min.css in Resources */ = {isa = PBXBuildFile; fileRef = A117DB5A3BEA943A88D0DFB7 /* atelier-sulphurpool-light.min.css */; };
+		8998B150C470C64E2AD16C7E /* arta.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 6A6C49362E8E89F7BB4B5B6E /* arta.min.css */; };
+		8A0435E2D45441E18E72C7AB /* gruvbox-light.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 0B2CA2D623596C12138C7763 /* gruvbox-light.min.css */; };
+		8A4A1BA5C2D88026F69F6FF3 /* a11y-dark.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 5DD79D61EE7F592260B0A1FE /* a11y-dark.min.css */; };
+		8ABCE507B613552F49BFB5D2 /* gigavolt.min.css in Resources */ = {isa = PBXBuildFile; fileRef = DD2F94F98713CF4195BD10F5 /* gigavolt.min.css */; };
+		8BF84099A8FA76566EAE6B62 /* xcode-dusk.min.css in Resources */ = {isa = PBXBuildFile; fileRef = BB86DD6D8685A3AF1ED89532 /* xcode-dusk.min.css */; };
+		8C117148FCE5E77D38902617 /* horizon-dark.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 68DB6535E8ACDC72BEA75D29 /* horizon-dark.min.css */; };
+		8C2FB1C71F39118F00469D0D /* Highlightr.h in Headers */ = {isa = PBXBuildFile; fileRef = 8C2FB1C51F39118F00469D0D /* Highlightr.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		8CD1AE1A1F391713000FDA02 /* Highlightr-macOS.h in Headers */ = {isa = PBXBuildFile; fileRef = 8CD1AE181F391713000FDA02 /* Highlightr-macOS.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		8DF9A979D82CF2F460194408 /* codepen-embed.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 3C4958418CC49FCB51FF3B7A /* codepen-embed.min.css */; };
+		8E223FAF923357B51349B682 /* github.min.css in Resources */ = {isa = PBXBuildFile; fileRef = C073F0F40178D320146902C4 /* github.min.css */; };
+		8FB6F8C3157528B88ABAE0DE /* gruvbox-dark-pale.min.css in Resources */ = {isa = PBXBuildFile; fileRef = B20F181532349A54DAEB344C /* gruvbox-dark-pale.min.css */; };
+		911092F1731404071AC39800 /* rainbow.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 413E17EE361FF6ECFCF83857 /* rainbow.min.css */; };
+		930E5ED1182B36AB768B1BA9 /* atelier-dune-light.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 82560620260E9F7C19449462 /* atelier-dune-light.min.css */; };
+		94B1B27A0B863CBC2E4EC0DE /* bespin.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 00B36C1ED73CE4F273CE599B /* bespin.min.css */; };
+		967EB9AF3CDBE4119A8236FE /* synth-midnight-terminal-light.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 066EEEE2676EC2591918D25A /* synth-midnight-terminal-light.min.css */; };
+		969005D88D1C5791B5219F86 /* fruit-soda.min.css in Resources */ = {isa = PBXBuildFile; fileRef = FD55129702DC8069292F1AE3 /* fruit-soda.min.css */; };
+		9872B23E6993E68A0EEE7466 /* eva.min.css in Resources */ = {isa = PBXBuildFile; fileRef = C251CB69E45434E3849DB74B /* eva.min.css */; };
+		995EAE770B8740D807781020 /* ashes.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 57CDED289F130A23670B9496 /* ashes.min.css */; };
+		997B6086BFB3EC28C7103CD4 /* materia.min.css in Resources */ = {isa = PBXBuildFile; fileRef = FF852A24C79A1574C7351673 /* materia.min.css */; };
+		9A8AEEFFCEB5B0325B3AB920 /* papercolor-light.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 0BF5EB53BBA4533663B6072B /* papercolor-light.min.css */; };
+		9B19FFDA43F6F8AF4F61CD88 /* unikitty-light.min.css in Resources */ = {isa = PBXBuildFile; fileRef = F427A23EC489143BFE601DB6 /* unikitty-light.min.css */; };
+		9B7D227CA412E92CCC19D143 /* lioshi.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 0D26AE8BFB5AF2DF4AFB5FC1 /* lioshi.min.css */; };
+		9D69D7B2309C95B57879F294 /* summerfruit-dark.min.css in Resources */ = {isa = PBXBuildFile; fileRef = FB4544344FB980213EEA936B /* summerfruit-dark.min.css */; };
+		9E4B6A0ED351D5602476DAA7 /* sagelight.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 741D9205F852563765D635CE /* sagelight.min.css */; };
+		9F35B35BBD23253DC9878BEA /* cupcake.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 807753098670896AD2C130CC /* cupcake.min.css */; };
+		9F6B6CF9582ECF7E011E80F8 /* atelier-seaside.min.css in Resources */ = {isa = PBXBuildFile; fileRef = AF234C47425F5414DA33B6DE /* atelier-seaside.min.css */; };
+		9FE65BBF277A03910B764E04 /* devibeans.min.css in Resources */ = {isa = PBXBuildFile; fileRef = B019AF791F6C68BDAA632B8D /* devibeans.min.css */; };
+		A358BC255943FF391E7248A6 /* color-brewer.min.css in Resources */ = {isa = PBXBuildFile; fileRef = E199BF6F74CAF40051B4ED7A /* color-brewer.min.css */; };
+		A3B429AEDFEDECFF0FB3F0E1 /* mono-blue.min.css in Resources */ = {isa = PBXBuildFile; fileRef = BD78DE24A0465BE2AE8B6443 /* mono-blue.min.css */; };
+		A3F4AC5A6AAA8160072FB869 /* darcula.min.css in Resources */ = {isa = PBXBuildFile; fileRef = A79D5DF4B133EF617704ADD3 /* darcula.min.css */; };
+		A80A79AB7C5FA6EE02777305 /* dark-violet.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 744556FCAF2630EBB8D6E781 /* dark-violet.min.css */; };
+		A836F69E677D0630E48427A1 /* nord.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 7AC429116EF53351C7CB1634 /* nord.min.css */; };
+		A85FAF2BAD347798E8F6EC26 /* tomorrow.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 60FE8E1FBC5C23E44012E53D /* tomorrow.min.css */; };
+		A867E7ACB1EFBF6420F5440D /* cybertopia-icecap.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 5F758CD4D5AD5FF62E169B38 /* cybertopia-icecap.min.css */; };
+		A920DBDE706271AE3A77CD6B /* helios.min.css in Resources */ = {isa = PBXBuildFile; fileRef = B1C42497CEAB10F62EFB7F25 /* helios.min.css */; };
+		AA158B654E983B6CC34AC2A1 /* HTMLUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7D902F736453D1233A02350 /* HTMLUtils.swift */; };
+		AAA1312925A3FE963168A89F /* nebula.min.css in Resources */ = {isa = PBXBuildFile; fileRef = F4942396F00EAC7A4356C708 /* nebula.min.css */; };
+		AACCC56D66F1B62E7B50CA85 /* material.min.css in Resources */ = {isa = PBXBuildFile; fileRef = F17BFF4977976BDD9B1DFD03 /* material.min.css */; };
+		AAEACC110368D176C16BA58D /* marrakesh.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 8DD878B80177A395C86AD0C9 /* marrakesh.min.css */; };
+		AB0FAFB660C525C2DA352407 /* androidstudio.min.css in Resources */ = {isa = PBXBuildFile; fileRef = F110DFC0BA66EB7F73715010 /* androidstudio.min.css */; };
+		AB1AD89AAACFD8E1F6271FBD /* ros-pine-moon.min.css in Resources */ = {isa = PBXBuildFile; fileRef = BD4C97F3E3AAC040F06CC49C /* ros-pine-moon.min.css */; };
+		AD3C4045C9E92C968794236A /* harmonic16-light.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 09CDF510932093AF2B99BB37 /* harmonic16-light.min.css */; };
+		AE2832C0885A26A4998933EF /* equilibrium-gray-dark.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 4E9482A50F74F4EE5DEBE529 /* equilibrium-gray-dark.min.css */; };
+		B068192AB0161E7419C3A363 /* nnfx-dark.min.css in Resources */ = {isa = PBXBuildFile; fileRef = F965E82488E9863A28CC6CD7 /* nnfx-dark.min.css */; };
+		B39D3C118CAA251A73B7204B /* cupertino.min.css in Resources */ = {isa = PBXBuildFile; fileRef = A4C1A5105774D27744186475 /* cupertino.min.css */; };
+		B47E31C051C9417B6D74AC3A /* ia-dark.min.css in Resources */ = {isa = PBXBuildFile; fileRef = CDDCAAE7A8D5C6B172D197ED /* ia-dark.min.css */; };
+		B756334CB2BED3AA85226D9C /* routeros.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 7D68B36BEFE4D4323AA85271 /* routeros.min.css */; };
+		B8F7CD89D4E5BE3B29700108 /* gradient-light.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 53B3FD14871CD9E95A29000E /* gradient-light.min.css */; };
+		B991693E9B9EA98100070B12 /* windows-high-contrast.min.css in Resources */ = {isa = PBXBuildFile; fileRef = C0033B82547A08A7939E162B /* windows-high-contrast.min.css */; };
+		BA51D24FDFF10ABE1637A0B4 /* paraiso-dark.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 021AC358662B7DAF9A1FFA47 /* paraiso-dark.min.css */; };
+		BA5429CF0B19382541871C09 /* embers.min.css in Resources */ = {isa = PBXBuildFile; fileRef = A7454BA2844A5BE86E758035 /* embers.min.css */; };
+		BBB91CDCEC1E8179A9002382 /* equilibrium-dark.min.css in Resources */ = {isa = PBXBuildFile; fileRef = CB185D6C3AAC75245B7EAD30 /* equilibrium-dark.min.css */; };
+		BC0EBDF223DAEC8735FD2A00 /* oceanicnext.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 6FA2580F4270443A7A624CC6 /* oceanicnext.min.css */; };
+		BC6EA0E9BBE872B60EBD17D1 /* pojoaque.min.css in Resources */ = {isa = PBXBuildFile; fileRef = E466D2D99EFCBC48B7322CB2 /* pojoaque.min.css */; };
+		BCA84DDD284C15E3D9C43637 /* atelier-savanna-light.min.css in Resources */ = {isa = PBXBuildFile; fileRef = B69A5C6AA35D2703379F4D0A /* atelier-savanna-light.min.css */; };
+		BCD34D0DB866C8BA2A8DEC56 /* xcode-dark.min.css in Resources */ = {isa = PBXBuildFile; fileRef = EFAC3119F73378CD17D2125F /* xcode-dark.min.css */; };
+		BDDCAA9DADCB937E9EF462C4 /* windows-95-light.min.css in Resources */ = {isa = PBXBuildFile; fileRef = B38F677FE83A8EE0B6A12DE8 /* windows-95-light.min.css */; };
+		BE54A9FA05F3E34A5F9BD2AF /* xt256.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 02F52D8FFD576A84DFA5C684 /* xt256.min.css */; };
+		BFBE310821C8041F2C2B6710 /* intellij-light.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 080ECA3CBDB6E13D15B06844 /* intellij-light.min.css */; };
+		C01679C6B03AEE582BE49226 /* black-metal.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 577F3279A19ECCC6AA84C54A /* black-metal.min.css */; };
+		C03893F3502CF7DC83670148 /* dirtysea.min.css in Resources */ = {isa = PBXBuildFile; fileRef = D3D92CAF35B0927ACD1033EB /* dirtysea.min.css */; };
+		C06E5E29727519C4F07DB7FF /* harmonic16-dark.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 76825E990055B749CA9F0895 /* harmonic16-dark.min.css */; };
+		C0A656F3EBA85CCA4D75E351 /* qtcreator-light.min.css in Resources */ = {isa = PBXBuildFile; fileRef = C5890B3414090768E5CEF79A /* qtcreator-light.min.css */; };
+		C2F1E3B1EBC7B0CA53B6D6B5 /* monokai.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 5B19CFFB024C50C868D55F5D /* monokai.min.css */; };
+		C362F919B1524784FA34E0E3 /* material-lighter.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 749E0A1CE10B1A47680840E3 /* material-lighter.min.css */; };
+		C6B953CF958A0E263281AB19 /* atelier-seaside-light.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 4A43C0604F0153062C2F363D /* atelier-seaside-light.min.css */; };
+		C81CD2ECD54F948CB90BC6CF /* isotope.min.css in Resources */ = {isa = PBXBuildFile; fileRef = F6106100E490109F8A455F22 /* isotope.min.css */; };
+		C936460E620E5BA979E8D388 /* rebecca.min.css in Resources */ = {isa = PBXBuildFile; fileRef = E7CCDE0006CEB0A7D49B697D /* rebecca.min.css */; };
+		C9E3CFF65DD4B8086CC9615A /* atelier-savanna.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 00965BBFFEE95E54B736E5EC /* atelier-savanna.min.css */; };
+		CA746C43ECD9A2CB63487DAE /* ir-black.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 8CB98512E558A527235AA6DB /* ir-black.min.css */; };
+		CB9C8B4429BD0F9D4C4FE19C /* ia-light.min.css in Resources */ = {isa = PBXBuildFile; fileRef = FA6C0B92C3BC7AEA63AFEF90 /* ia-light.min.css */; };
+		CD2AA3413446A9136A599033 /* gruvbox-light-soft.min.css in Resources */ = {isa = PBXBuildFile; fileRef = CB1802D19F0CB0071A0949B6 /* gruvbox-light-soft.min.css */; };
+		CE3A3A3C963A867B6C59B6CE /* railscasts.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 2ACC87CBF83E97ACCCEB7E36 /* railscasts.min.css */; };
+		CE4140A8F2CAA92A4DCFC608 /* windows-95.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 31F3154BFAB4530912355EF9 /* windows-95.min.css */; };
+		CEAAED754D3A1FD597026D4F /* darkmoss.min.css in Resources */ = {isa = PBXBuildFile; fileRef = FCC1D38EC478BF39BEA2E829 /* darkmoss.min.css */; };
+		CEBA674CF7D73DC27A8525A5 /* highlight.min.js in Resources */ = {isa = PBXBuildFile; fileRef = 20664335D68CF0A4C7B306C1 /* highlight.min.js */; };
+		CEC2E2C0CE46B0169B6C44BE /* humanoid-dark.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 79B03E5DF88D5A503C39D503 /* humanoid-dark.min.css */; };
+		D01DBD2FD1123ED5B40FFE9F /* atlas.min.css in Resources */ = {isa = PBXBuildFile; fileRef = C61B2E82B8A1939D9D341224 /* atlas.min.css */; };
+		D09B049748A40BED37B5741F /* github-dark-dimmed.min.css in Resources */ = {isa = PBXBuildFile; fileRef = A06DBA08949DD2E25D2BC5BE /* github-dark-dimmed.min.css */; };
+		D0DB3DE9AFC937FC95FACF05 /* gruvbox-dark.min.css in Resources */ = {isa = PBXBuildFile; fileRef = E679406F6F1360B88B385EAF /* gruvbox-dark.min.css */; };
+		D1137F6544E7489F969B7BBC /* chalk.min.css in Resources */ = {isa = PBXBuildFile; fileRef = EDC0170A5A7C07F5C3764AAC /* chalk.min.css */; };
+		D1D0900FAB2912D8AFE6966F /* paraiso-light.min.css in Resources */ = {isa = PBXBuildFile; fileRef = E01455D54873C39AECBB7234 /* paraiso-light.min.css */; };
+		D258736BBD1AD7DB268A2CC2 /* monokai-sublime.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 24464D08EC225A433EE582E7 /* monokai-sublime.min.css */; };
+		D34D7A02B3D1914ADB5D5695 /* kimbie-light.min.css in Resources */ = {isa = PBXBuildFile; fileRef = F772A6A77E248398C30DF46C /* kimbie-light.min.css */; };
+		D41C03AE7B11739715D0244E /* heetch-dark.min.css in Resources */ = {isa = PBXBuildFile; fileRef = C752FF369C3E55615B4D030C /* heetch-dark.min.css */; };
+		D4733ECC60848B4769B323C5 /* classic-light.min.css in Resources */ = {isa = PBXBuildFile; fileRef = E655D850C9D75159397EA764 /* classic-light.min.css */; };
+		D4D37D6674DD86C0F65ABBB8 /* windows-high-contrast-light.min.css in Resources */ = {isa = PBXBuildFile; fileRef = B3D4739844E0185D96F2A85B /* windows-high-contrast-light.min.css */; };
+		D775779258702E25B24BEB30 /* github-gist.min.css in Resources */ = {isa = PBXBuildFile; fileRef = A9232B71115FAF2F31F9C8C9 /* github-gist.min.css */; };
+		D7B24FAF6DBC92B6456E0673 /* flat.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 3A3471C4E57F0F6C07305225 /* flat.min.css */; };
+		D7B785E92B7B9946C7D0D54D /* atelier-seaside-dark.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 6C412B1AB06E373C12530B22 /* atelier-seaside-dark.min.css */; };
+		D7E1863F5C6B614975D0D3DD /* summercamp.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 30ED717C67DA9761E253E96B /* summercamp.min.css */; };
+		D82C63F88134214058499413 /* material-vivid.min.css in Resources */ = {isa = PBXBuildFile; fileRef = E24B334F60FFE5807C92D6B5 /* material-vivid.min.css */; };
+		D84211C9094D007C4E132913 /* kimbie.light.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 0FA7D9B8C1000ECF8A4EF4B4 /* kimbie.light.min.css */; };
+		D9716EE758EC76B685C810F7 /* green-screen.min.css in Resources */ = {isa = PBXBuildFile; fileRef = A0A7E1B4FB872E38C16032DC /* green-screen.min.css */; };
+		D98FD5BC95F11AD1A706135C /* atom-one-light.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 019EF92090C3278A81491DB8 /* atom-one-light.min.css */; };
+		DA31D16F75035FC9912FF4A2 /* atelier-lakeside.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 5DC119C48DC57CE70B6A6E88 /* atelier-lakeside.min.css */; };
+		DC0A294E919E7B6CB3D51AA0 /* panda-syntax-light.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 65276CF1D3055CBA6F0128D0 /* panda-syntax-light.min.css */; };
+		DE26BD82FD007F4BF2F43180 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 288F22E0A56056A7187890BA /* Theme.swift */; };
+		DED631BDE5BA42F7F333709B /* stackoverflow-dark.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 8AEC52DD2C411C01D4329790 /* stackoverflow-dark.min.css */; };
+		DFECE8FE73A33C6744F7F048 /* pasque.min.css in Resources */ = {isa = PBXBuildFile; fileRef = F8AF8279A7319D7DC04C852F /* pasque.min.css */; };
+		E08A5DDEB8CEEE57B5BEBFE1 /* grayscale-light.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 5FF8FA49D27810E2591B29A4 /* grayscale-light.min.css */; };
+		E0A3C73D2CAA66535975772B /* atelier-heath-light.min.css in Resources */ = {isa = PBXBuildFile; fileRef = D4FFEBC446D964339121EC17 /* atelier-heath-light.min.css */; };
+		E115C1F298551FCDC59DEC8E /* atelier-heath.min.css in Resources */ = {isa = PBXBuildFile; fileRef = FF43748351E7BAB48E8539B3 /* atelier-heath.min.css */; };
+		E23D8D91D1CCAFF31D851229 /* summerfruit-light.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 03C568394F74E05E0F4CC909 /* summerfruit-light.min.css */; };
+		E3EA9525508EE0ADC9F514E6 /* tomorrow-night-bright.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 20B8A4E4C49EDF19F8AB4C88 /* tomorrow-night-bright.min.css */; };
+		E61E518A6384421DE0B9CEBC /* black-metal-burzum.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 614B87AD94E4B74E40CF7DF9 /* black-metal-burzum.min.css */; };
+		E8D3BDFB1B8782CC3201A225 /* decaf.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 37200C0BB277C55F78696726 /* decaf.min.css */; };
+		E8F912312155ECFF7089EEEB /* edge-dark.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 8A5150ACD0DAAB9D5CAB8D93 /* edge-dark.min.css */; };
+		E988847F9833B7CE0840CD6C /* cybertopia-dimmer.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 71891A5D0AE139E855162399 /* cybertopia-dimmer.min.css */; };
+		E9F83C6318FE4871EC145BC7 /* purebasic.min.css in Resources */ = {isa = PBXBuildFile; fileRef = A816130D50B544C91FF4F733 /* purebasic.min.css */; };
+		EB2EEEBEB693C5DED281A9EF /* shades-of-purple.min.css in Resources */ = {isa = PBXBuildFile; fileRef = F3638D9600F37E94084AC193 /* shades-of-purple.min.css */; };
+		EBD00B0A00A164D5B462882C /* black-metal-khold.min.css in Resources */ = {isa = PBXBuildFile; fileRef = D58BFD7C960C1C074391EF7E /* black-metal-khold.min.css */; };
+		EC2C2D767D6A384A13205062 /* equilibrium-gray-light.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 7DDAADF80F8D92B6487DAECE /* equilibrium-gray-light.min.css */; };
+		EEE3697737751809F7BA18AC /* windows-nt-light.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 3C8768B89FBDF9A6D4BD0243 /* windows-nt-light.min.css */; };
+		EEEF6B93E37D9544F1360E5A /* codeschool.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 0576E07602CFB8A2FC3A703C /* codeschool.min.css */; };
+		F05A09EFDB129234BD85E0A6 /* onedark.min.css in Resources */ = {isa = PBXBuildFile; fileRef = FC83A861D2AE055F9287CF1E /* onedark.min.css */; };
+		F06AE7A26E163BC6E757F60D /* google-dark.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 80AA29572B536F4222B4D2EF /* google-dark.min.css */; };
+		F15E2AF194D16C7D87334D9A /* 3024.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 44CA53EB5ED0E9586DB5210A /* 3024.min.css */; };
+		F1DF939482CD72B2F696D9CE /* danqing.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 79E8F055F140CCCCA897099A /* danqing.min.css */; };
+		F2B142F632E52B06B450B464 /* brown-paper.min.css in Resources */ = {isa = PBXBuildFile; fileRef = FE8DC0CE990B459B89BBAF7C /* brown-paper.min.css */; };
+		F2BBB20B6245168DBDBD54A6 /* atelier-dune-dark.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 23F47EDA91A6324862416CAB /* atelier-dune-dark.min.css */; };
+		F2D912A447A72D1CC562E684 /* nova.min.css in Resources */ = {isa = PBXBuildFile; fileRef = AC7202A2FB04267B5A50D69F /* nova.min.css */; };
+		F3DB4E909DBA6F26F7A26BCB /* eva-dim.min.css in Resources */ = {isa = PBXBuildFile; fileRef = AF6305B011F73D70CDF48336 /* eva-dim.min.css */; };
+		F3DCE8F7965F54E5E9E199B7 /* CodeAttributedString.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24AA2A988B0F2F2EFFBF792D /* CodeAttributedString.swift */; };
+		F4494DBE7F5DBC4746C8A3F6 /* brogrammer.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 5DEF0DB6A4E5E06E597777DF /* brogrammer.min.css */; };
+		F6F980FD2CCC1680A201F241 /* shapeshifter.min.css in Resources */ = {isa = PBXBuildFile; fileRef = FB69FDC4EC1D9FA7DF1CBE59 /* shapeshifter.min.css */; };
+		F7052934EFF10896EB8FE4C4 /* nnfx-light.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 8035F885576E30BA5BEA265B /* nnfx-light.min.css */; };
+		F71DB503CF1A7141168EC9F5 /* london-tube.min.css in Resources */ = {isa = PBXBuildFile; fileRef = D23CE290666896F74E5FB3F1 /* london-tube.min.css */; };
+		F77936DD14EB4DD74BB37B94 /* atelier-lakeside-light.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 65634BA938AB938D13E72A8E /* atelier-lakeside-light.min.css */; };
+		F79BC3243538B571E05404A9 /* apprentice.min.css in Resources */ = {isa = PBXBuildFile; fileRef = AF260CD1B73B480C3B96BDBD /* apprentice.min.css */; };
+		F8A3154297A1072F98C3EE66 /* tomorrow-night-blue.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 0D0773D4936A3AB5F96158E4 /* tomorrow-night-blue.min.css */; };
+		F944EE0134F971D517B8DE9B /* rose-pine-dawn.min.css in Resources */ = {isa = PBXBuildFile; fileRef = F76F06C5E250D6653146B1B0 /* rose-pine-dawn.min.css */; };
+		F95E745339C5CE9423A49935 /* atelier-cave-light.min.css in Resources */ = {isa = PBXBuildFile; fileRef = D50BDBCA89C5F6ACA587241A /* atelier-cave-light.min.css */; };
+		FACBE028877FBFBAD32B0F33 /* tender.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 31C04966091A85366AAD2F8E /* tender.min.css */; };
+		FC0926DB8A1EA60C014FF69D /* twilight.min.css in Resources */ = {isa = PBXBuildFile; fileRef = C99665984BA38AAEE53D901C /* twilight.min.css */; };
+		FD395ED96C26B35F0BCBF413 /* bright.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 57E0BBA623AF6362471FA227 /* bright.min.css */; };
+		FED30863F41CF5739AE8DC88 /* windows-nt.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 9FBCF06B430AE13012A1FC62 /* windows-nt.min.css */; };
+		FF1F811AB5CBB79CC1033FEA /* porple.min.css in Resources */ = {isa = PBXBuildFile; fileRef = 5486F476B09C268FAFFC8653 /* porple.min.css */; };
+		FFE0AA2437DE121E6AAAA940 /* ros-pine-dawn.min.css in Resources */ = {isa = PBXBuildFile; fileRef = F8441324BDE3AD6C45735249 /* ros-pine-dawn.min.css */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0036D85DCA47578D7FCF1494 /* kimber.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = kimber.min.css; sourceTree = "<group>"; };
+		00965BBFFEE95E54B736E5EC /* atelier-savanna.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "atelier-savanna.min.css"; sourceTree = "<group>"; };
+		00B36C1ED73CE4F273CE599B /* bespin.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = bespin.min.css; sourceTree = "<group>"; };
+		00D9CE31E5BD3F2221E8D717 /* atelier-forest-dark.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "atelier-forest-dark.min.css"; sourceTree = "<group>"; };
+		00DBE36C6C62ADD08662D45D /* brush-trees-dark.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "brush-trees-dark.min.css"; sourceTree = "<group>"; };
+		019EF92090C3278A81491DB8 /* atom-one-light.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "atom-one-light.min.css"; sourceTree = "<group>"; };
+		01C4DFB6E75F4262F2910731 /* qtcreator-dark.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "qtcreator-dark.min.css"; sourceTree = "<group>"; };
+		01D220674A3C9766599EDA4C /* default-dark.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "default-dark.min.css"; sourceTree = "<group>"; };
+		021AC358662B7DAF9A1FFA47 /* paraiso-dark.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "paraiso-dark.min.css"; sourceTree = "<group>"; };
+		02F52D8FFD576A84DFA5C684 /* xt256.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = xt256.min.css; sourceTree = "<group>"; };
+		031B2FCF852D830A4F3F402C /* default-light.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "default-light.min.css"; sourceTree = "<group>"; };
+		03C568394F74E05E0F4CC909 /* summerfruit-light.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "summerfruit-light.min.css"; sourceTree = "<group>"; };
+		0576E07602CFB8A2FC3A703C /* codeschool.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = codeschool.min.css; sourceTree = "<group>"; };
+		066EEEE2676EC2591918D25A /* synth-midnight-terminal-light.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "synth-midnight-terminal-light.min.css"; sourceTree = "<group>"; };
+		06BD059DA7E4237C15293020 /* framer.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = framer.min.css; sourceTree = "<group>"; };
+		06F41573620ABFFA62FF1FED /* atelier-lakeside-dark.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "atelier-lakeside-dark.min.css"; sourceTree = "<group>"; };
+		080ECA3CBDB6E13D15B06844 /* intellij-light.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "intellij-light.min.css"; sourceTree = "<group>"; };
+		08641FA0B77668F77A0B39EB /* grayscale.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = grayscale.min.css; sourceTree = "<group>"; };
+		09CDF510932093AF2B99BB37 /* harmonic16-light.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "harmonic16-light.min.css"; sourceTree = "<group>"; };
+		0B2CA2D623596C12138C7763 /* gruvbox-light.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "gruvbox-light.min.css"; sourceTree = "<group>"; };
+		0B64418FF093886C6C637231 /* rose-pine-moon.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "rose-pine-moon.min.css"; sourceTree = "<group>"; };
+		0B728418EB771B0B21B5906C /* black-metal-marduk.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "black-metal-marduk.min.css"; sourceTree = "<group>"; };
+		0BF5EB53BBA4533663B6072B /* papercolor-light.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "papercolor-light.min.css"; sourceTree = "<group>"; };
+		0D0773D4936A3AB5F96158E4 /* tomorrow-night-blue.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "tomorrow-night-blue.min.css"; sourceTree = "<group>"; };
+		0D26AE8BFB5AF2DF4AFB5FC1 /* lioshi.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = lioshi.min.css; sourceTree = "<group>"; };
+		0FA4C65B054863116608A863 /* black-metal-nile.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "black-metal-nile.min.css"; sourceTree = "<group>"; };
+		0FA7D9B8C1000ECF8A4EF4B4 /* kimbie.light.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = kimbie.light.min.css; sourceTree = "<group>"; };
+		0FD02076B23F2E94ED3C169A /* agate.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = agate.min.css; sourceTree = "<group>"; };
+		14414BB78B40452352320100 /* icy-dark.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "icy-dark.min.css"; sourceTree = "<group>"; };
+		14538064587F827A9F53CB71 /* black-metal-venom.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "black-metal-venom.min.css"; sourceTree = "<group>"; };
+		1843F32F1DEB2A9A6443C830 /* brewer.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = brewer.min.css; sourceTree = "<group>"; };
+		19F95856389B29AE5CEF156C /* github-dark.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "github-dark.min.css"; sourceTree = "<group>"; };
+		1A6814CC25BFCDF0EA6755F4 /* silk-light.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "silk-light.min.css"; sourceTree = "<group>"; };
+		1AA474ECA1F7683835883259 /* black-metal-dark-funeral.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "black-metal-dark-funeral.min.css"; sourceTree = "<group>"; };
+		1AC66F4DA3977B5DE5832982 /* gruvbox-light-medium.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "gruvbox-light-medium.min.css"; sourceTree = "<group>"; };
+		1AC767B7274F15EDC9A71600 /* qualia.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = qualia.min.css; sourceTree = "<group>"; };
+		1E2E8124A734CAE158BF7A70 /* qtcreator_light.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = qtcreator_light.min.css; sourceTree = "<group>"; };
+		1E41470FB026EAE734718124 /* hopscotch.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = hopscotch.min.css; sourceTree = "<group>"; };
+		1FFB8C528ECF4E546128844B /* snazzy.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = snazzy.min.css; sourceTree = "<group>"; };
+		20664335D68CF0A4C7B306C1 /* highlight.min.js */ = {isa = PBXFileReference; includeInIndex = 1; path = highlight.min.js; sourceTree = "<group>"; };
+		20B8A4E4C49EDF19F8AB4C88 /* tomorrow-night-bright.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "tomorrow-night-bright.min.css"; sourceTree = "<group>"; };
+		2217CCA43542045411F5A04B /* night-owl.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "night-owl.min.css"; sourceTree = "<group>"; };
+		23F47EDA91A6324862416CAB /* atelier-dune-dark.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "atelier-dune-dark.min.css"; sourceTree = "<group>"; };
+		24464D08EC225A433EE582E7 /* monokai-sublime.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "monokai-sublime.min.css"; sourceTree = "<group>"; };
+		24AA2A988B0F2F2EFFBF792D /* CodeAttributedString.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CodeAttributedString.swift; sourceTree = "<group>"; };
+		24C0EB5BF868AD39D70E2055 /* 1c-light.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "1c-light.min.css"; sourceTree = "<group>"; };
+		26A5D05408C999379FD07BEB /* srcery.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = srcery.min.css; sourceTree = "<group>"; };
+		288F22E0A56056A7187890BA /* Theme.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		2ACC87CBF83E97ACCCEB7E36 /* railscasts.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = railscasts.min.css; sourceTree = "<group>"; };
+		2E8A090419FE6105F4228E60 /* eighties.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = eighties.min.css; sourceTree = "<group>"; };
+		2EB2686A06D72262C4A117A3 /* windows-10.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "windows-10.min.css"; sourceTree = "<group>"; };
+		30ED717C67DA9761E253E96B /* summercamp.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = summercamp.min.css; sourceTree = "<group>"; };
+		31C04966091A85366AAD2F8E /* tender.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = tender.min.css; sourceTree = "<group>"; };
+		31E9E1CDB3DEABBD7AF49C0B /* atelier-cave-dark.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "atelier-cave-dark.min.css"; sourceTree = "<group>"; };
+		31F3154BFAB4530912355EF9 /* windows-95.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "windows-95.min.css"; sourceTree = "<group>"; };
+		32C633215966C638B365CCAA /* felipec.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = felipec.min.css; sourceTree = "<group>"; };
+		3335997D2612CB74A388767A /* lightfair.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = lightfair.min.css; sourceTree = "<group>"; };
+		353968C2D9C485D4DC78D211 /* pop.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = pop.min.css; sourceTree = "<group>"; };
+		363B89C74F85D46DA1ACB9F8 /* kimbie.dark.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = kimbie.dark.min.css; sourceTree = "<group>"; };
+		37200C0BB277C55F78696726 /* decaf.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = decaf.min.css; sourceTree = "<group>"; };
+		394F0DCB987B0AD0D39035FB /* gruvbox-dark-medium.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "gruvbox-dark-medium.min.css"; sourceTree = "<group>"; };
+		3A3471C4E57F0F6C07305225 /* flat.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = flat.min.css; sourceTree = "<group>"; };
+		3C4958418CC49FCB51FF3B7A /* codepen-embed.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "codepen-embed.min.css"; sourceTree = "<group>"; };
+		3C8768B89FBDF9A6D4BD0243 /* windows-nt-light.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "windows-nt-light.min.css"; sourceTree = "<group>"; };
+		3EF950E52FAADDEFC5827499 /* stackoverflow-light.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "stackoverflow-light.min.css"; sourceTree = "<group>"; };
+		400EF02458FEAC2F1DC1ABEE /* qtcreator_dark.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = qtcreator_dark.min.css; sourceTree = "<group>"; };
+		413E17EE361FF6ECFCF83857 /* rainbow.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = rainbow.min.css; sourceTree = "<group>"; };
+		44CA53EB5ED0E9586DB5210A /* 3024.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = 3024.min.css; sourceTree = "<group>"; };
+		462BCF2C57D2780DFB39A4B4 /* gml.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = gml.min.css; sourceTree = "<group>"; };
+		48EBF0F0F778A141CF8FEC3C /* magula.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = magula.min.css; sourceTree = "<group>"; };
+		49DD5C12B5D15245F640CFE1 /* atelier-forest-light.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "atelier-forest-light.min.css"; sourceTree = "<group>"; };
+		4A2F1111A329FC32082F9269 /* obsidian.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = obsidian.min.css; sourceTree = "<group>"; };
+		4A43C0604F0153062C2F363D /* atelier-seaside-light.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "atelier-seaside-light.min.css"; sourceTree = "<group>"; };
+		4BF63907F4926AA81AB8F5D2 /* woodland.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = woodland.min.css; sourceTree = "<group>"; };
+		4CC7D7E6032ED0C7A5850BFC /* tomorrow-night.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "tomorrow-night.min.css"; sourceTree = "<group>"; };
+		4E758C92A26C876D0430DCE4 /* cybertopia-cherry.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "cybertopia-cherry.min.css"; sourceTree = "<group>"; };
+		4E9482A50F74F4EE5DEBE529 /* equilibrium-gray-dark.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "equilibrium-gray-dark.min.css"; sourceTree = "<group>"; };
+		4F1960652A511A8E01975D47 /* dracula.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = dracula.min.css; sourceTree = "<group>"; };
+		4F2CD7E3DB1F3601B8C51505 /* isbl-editor-dark.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "isbl-editor-dark.min.css"; sourceTree = "<group>"; };
+		51C9B3C90FEC751CBC22E54E /* gruvbox-dark-hard.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "gruvbox-dark-hard.min.css"; sourceTree = "<group>"; };
+		539C6CEAED32A0B098259AED /* silk-dark.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "silk-dark.min.css"; sourceTree = "<group>"; };
+		53B3FD14871CD9E95A29000E /* gradient-light.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "gradient-light.min.css"; sourceTree = "<group>"; };
+		53CBD5522BFADBCD93FAE4E4 /* atelier-estuary-light.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "atelier-estuary-light.min.css"; sourceTree = "<group>"; };
+		541C47E866C269B95ECFA3A5 /* Highlightr.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Highlightr.swift; sourceTree = "<group>"; };
+		5486F476B09C268FAFFC8653 /* porple.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = porple.min.css; sourceTree = "<group>"; };
+		5550D04999AED47DE5B7883E /* brush-trees.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "brush-trees.min.css"; sourceTree = "<group>"; };
+		55D84AF574DD7FD11DB38F0B /* tomorrow-night-eighties.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "tomorrow-night-eighties.min.css"; sourceTree = "<group>"; };
+		577F3279A19ECCC6AA84C54A /* black-metal.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "black-metal.min.css"; sourceTree = "<group>"; };
+		57CDED289F130A23670B9496 /* ashes.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = ashes.min.css; sourceTree = "<group>"; };
+		57E0BBA623AF6362471FA227 /* bright.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = bright.min.css; sourceTree = "<group>"; };
+		583879B97950D22EC14E8CFD /* panda-syntax-dark.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "panda-syntax-dark.min.css"; sourceTree = "<group>"; };
+		5B19CFFB024C50C868D55F5D /* monokai.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = monokai.min.css; sourceTree = "<group>"; };
+		5D2C13DADD0F518C4AF5FD62 /* circus.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = circus.min.css; sourceTree = "<group>"; };
+		5DC119C48DC57CE70B6A6E88 /* atelier-lakeside.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "atelier-lakeside.min.css"; sourceTree = "<group>"; };
+		5DD79D61EE7F592260B0A1FE /* a11y-dark.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "a11y-dark.min.css"; sourceTree = "<group>"; };
+		5DEF0DB6A4E5E06E597777DF /* brogrammer.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = brogrammer.min.css; sourceTree = "<group>"; };
+		5E5433999282ADBC362E32F3 /* material-darker.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "material-darker.min.css"; sourceTree = "<group>"; };
+		5E95A087C64866DD32FD0DA7 /* googlecode.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = googlecode.min.css; sourceTree = "<group>"; };
+		5F758CD4D5AD5FF62E169B38 /* cybertopia-icecap.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "cybertopia-icecap.min.css"; sourceTree = "<group>"; };
+		5FF8FA49D27810E2591B29A4 /* grayscale-light.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "grayscale-light.min.css"; sourceTree = "<group>"; };
+		60FE8E1FBC5C23E44012E53D /* tomorrow.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = tomorrow.min.css; sourceTree = "<group>"; };
+		614B87AD94E4B74E40CF7DF9 /* black-metal-burzum.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "black-metal-burzum.min.css"; sourceTree = "<group>"; };
+		62075C49EF3FE6F411386B6E /* cybertopia-saturated.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "cybertopia-saturated.min.css"; sourceTree = "<group>"; };
+		63CB1CAB555C3E887BCECD34 /* pico.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = pico.min.css; sourceTree = "<group>"; };
+		65276CF1D3055CBA6F0128D0 /* panda-syntax-light.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "panda-syntax-light.min.css"; sourceTree = "<group>"; };
+		65634BA938AB938D13E72A8E /* atelier-lakeside-light.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "atelier-lakeside-light.min.css"; sourceTree = "<group>"; };
+		6651FC6896AE1B05A20B3DA5 /* colors.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = colors.min.css; sourceTree = "<group>"; };
+		66AD31271180B9F4ADD7BA0F /* ocean.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = ocean.min.css; sourceTree = "<group>"; };
+		66FDC8D79CED0F21FA547B61 /* zenburn.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = zenburn.min.css; sourceTree = "<group>"; };
+		67C8C17AC3B247A71B54B44C /* mocha.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = mocha.min.css; sourceTree = "<group>"; };
+		67D2A41B65FBD8496FC1BFC1 /* atelier-sulphurpool.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "atelier-sulphurpool.min.css"; sourceTree = "<group>"; };
+		68DB6535E8ACDC72BEA75D29 /* horizon-dark.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "horizon-dark.min.css"; sourceTree = "<group>"; };
+		6A68C21CB0B0429C5BD7C087 /* far.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = far.min.css; sourceTree = "<group>"; };
+		6A6C49362E8E89F7BB4B5B6E /* arta.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = arta.min.css; sourceTree = "<group>"; };
+		6C412B1AB06E373C12530B22 /* atelier-seaside-dark.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "atelier-seaside-dark.min.css"; sourceTree = "<group>"; };
+		6D82E09E5FF2A57A7CFDAF97 /* horizon-light.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "horizon-light.min.css"; sourceTree = "<group>"; };
+		6FA2580F4270443A7A624CC6 /* oceanicnext.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = oceanicnext.min.css; sourceTree = "<group>"; };
+		71891A5D0AE139E855162399 /* cybertopia-dimmer.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "cybertopia-dimmer.min.css"; sourceTree = "<group>"; };
+		723E7868BCD3502E29A73D58 /* paraiso.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = paraiso.min.css; sourceTree = "<group>"; };
+		7265D7BBE6123BDD0B8E3D09 /* humanoid-light.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "humanoid-light.min.css"; sourceTree = "<group>"; };
+		72BBB371FA285F9B3EDB5D9E /* vulcan.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = vulcan.min.css; sourceTree = "<group>"; };
+		72CE4DD46DB960D61418A2AC /* atelier-savanna-dark.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "atelier-savanna-dark.min.css"; sourceTree = "<group>"; };
+		73E225C17DA262D58094C0A9 /* equilibrium-light.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "equilibrium-light.min.css"; sourceTree = "<group>"; };
+		741D9205F852563765D635CE /* sagelight.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = sagelight.min.css; sourceTree = "<group>"; };
+		744556FCAF2630EBB8D6E781 /* dark-violet.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "dark-violet.min.css"; sourceTree = "<group>"; };
+		74499608034127EB534CDD69 /* material-palenight.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "material-palenight.min.css"; sourceTree = "<group>"; };
+		749E0A1CE10B1A47680840E3 /* material-lighter.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "material-lighter.min.css"; sourceTree = "<group>"; };
+		76825E990055B749CA9F0895 /* harmonic16-dark.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "harmonic16-dark.min.css"; sourceTree = "<group>"; };
+		79B03E5DF88D5A503C39D503 /* humanoid-dark.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "humanoid-dark.min.css"; sourceTree = "<group>"; };
+		79E8F055F140CCCCA897099A /* danqing.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = danqing.min.css; sourceTree = "<group>"; };
+		7AC429116EF53351C7CB1634 /* nord.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = nord.min.css; sourceTree = "<group>"; };
+		7D68B36BEFE4D4323AA85271 /* routeros.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = routeros.min.css; sourceTree = "<group>"; };
+		7DDAADF80F8D92B6487DAECE /* equilibrium-gray-light.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "equilibrium-gray-light.min.css"; sourceTree = "<group>"; };
+		7E80BAF3E00FB2E7D898ED41 /* ros-pine.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "ros-pine.min.css"; sourceTree = "<group>"; };
+		7F949B13BAE79850788BF5E9 /* google-light.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "google-light.min.css"; sourceTree = "<group>"; };
+		8035F885576E30BA5BEA265B /* nnfx-light.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "nnfx-light.min.css"; sourceTree = "<group>"; };
+		807753098670896AD2C130CC /* cupcake.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = cupcake.min.css; sourceTree = "<group>"; };
+		80AA29572B536F4222B4D2EF /* google-dark.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "google-dark.min.css"; sourceTree = "<group>"; };
+		82238BE75B04C2AFE3FDA22F /* phd.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = phd.min.css; sourceTree = "<group>"; };
+		82560620260E9F7C19449462 /* atelier-dune-light.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "atelier-dune-light.min.css"; sourceTree = "<group>"; };
+		84F0209C47D4D791350B62E0 /* foundation.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = foundation.min.css; sourceTree = "<group>"; };
+		862FBD1681BE89D9C9074FB9 /* macintosh.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = macintosh.min.css; sourceTree = "<group>"; };
+		87340466DA72053C42511A34 /* papercolor-dark.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "papercolor-dark.min.css"; sourceTree = "<group>"; };
+		87FEAD7C6D481342BFA2E9B1 /* gruvbox-dark-soft.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "gruvbox-dark-soft.min.css"; sourceTree = "<group>"; };
+		8A5150ACD0DAAB9D5CAB8D93 /* edge-dark.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "edge-dark.min.css"; sourceTree = "<group>"; };
+		8AEC52DD2C411C01D4329790 /* stackoverflow-dark.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "stackoverflow-dark.min.css"; sourceTree = "<group>"; };
+		8C2FB1C21F39118F00469D0D /* Highlightr.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Highlightr.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		8C2FB1C51F39118F00469D0D /* Highlightr.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Highlightr.h; sourceTree = "<group>"; };
+		8C2FB1C61F39118F00469D0D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		8CB98512E558A527235AA6DB /* ir-black.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "ir-black.min.css"; sourceTree = "<group>"; };
+		8CD1AE161F391713000FDA02 /* Highlightr.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Highlightr.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		8CD1AE181F391713000FDA02 /* Highlightr-macOS.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Highlightr-macOS.h"; sourceTree = "<group>"; };
+		8CD1AE191F391713000FDA02 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		8CD1AE261F391802000FDA02 /* AppKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppKit.framework; path = Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.12.sdk/System/Library/Frameworks/AppKit.framework; sourceTree = DEVELOPER_DIR; };
+		8D103AE8D2E91B5DB7BFCFCD /* atelier-estuary.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "atelier-estuary.min.css"; sourceTree = "<group>"; };
+		8DD878B80177A395C86AD0C9 /* marrakesh.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = marrakesh.min.css; sourceTree = "<group>"; };
+		8E23A7F7088CBC1050C6C649 /* idea.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = idea.min.css; sourceTree = "<group>"; };
+		8F239D3A994E24772984F001 /* outrun-dark.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "outrun-dark.min.css"; sourceTree = "<group>"; };
+		90AF98A348C8175BC59A0829 /* black-metal-gorgoroth.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "black-metal-gorgoroth.min.css"; sourceTree = "<group>"; };
+		91C6F4BDE6F72F6A7A911F01 /* spacemacs.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = spacemacs.min.css; sourceTree = "<group>"; };
+		9211E6A21C3429CD82FFA46F /* arduino-light.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "arduino-light.min.css"; sourceTree = "<group>"; };
+		924F40A4B2CCC672A4EC9733 /* sunburst.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = sunburst.min.css; sourceTree = "<group>"; };
+		96CFC242E5A50BCBD7F6AFC5 /* default.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = default.min.css; sourceTree = "<group>"; };
+		96F668FF633AF9212970E780 /* unikitty-dark.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "unikitty-dark.min.css"; sourceTree = "<group>"; };
+		9849796BF646E8BAF18C9E35 /* vs.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = vs.min.css; sourceTree = "<group>"; };
+		9AC3C62C472BB662DA79104D /* docco.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = docco.min.css; sourceTree = "<group>"; };
+		9B3E98D46BCE4DAE19FF3CE5 /* isbl-editor-light.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "isbl-editor-light.min.css"; sourceTree = "<group>"; };
+		9C10EE3D51B15ED7103E969E /* school-book.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "school-book.min.css"; sourceTree = "<group>"; };
+		9C6D133C07C3BBB48E25CE96 /* atelier-heath-dark.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "atelier-heath-dark.min.css"; sourceTree = "<group>"; };
+		9E1BD8E17AECA585C46C31C0 /* gradient-dark.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "gradient-dark.min.css"; sourceTree = "<group>"; };
+		9FBCF06B430AE13012A1FC62 /* windows-nt.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "windows-nt.min.css"; sourceTree = "<group>"; };
+		A06DBA08949DD2E25D2BC5BE /* github-dark-dimmed.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "github-dark-dimmed.min.css"; sourceTree = "<group>"; };
+		A0A7E1B4FB872E38C16032DC /* green-screen.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "green-screen.min.css"; sourceTree = "<group>"; };
+		A117DB5A3BEA943A88D0DFB7 /* atelier-sulphurpool-light.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "atelier-sulphurpool-light.min.css"; sourceTree = "<group>"; };
+		A28453FE7773A1B3B5DE335C /* sandcastle.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = sandcastle.min.css; sourceTree = "<group>"; };
+		A2923718B84284CBB88A6008 /* darktooth.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = darktooth.min.css; sourceTree = "<group>"; };
+		A3A57B67FF16DCAF24770468 /* atelier-plateau.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "atelier-plateau.min.css"; sourceTree = "<group>"; };
+		A4C1A5105774D27744186475 /* cupertino.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = cupertino.min.css; sourceTree = "<group>"; };
+		A53AA133B86050749BD8F79D /* heetch-light.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "heetch-light.min.css"; sourceTree = "<group>"; };
+		A72875BD6A236644877FE87C /* atelier-dune.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "atelier-dune.min.css"; sourceTree = "<group>"; };
+		A7454BA2844A5BE86E758035 /* embers.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = embers.min.css; sourceTree = "<group>"; };
+		A79D5DF4B133EF617704ADD3 /* darcula.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = darcula.min.css; sourceTree = "<group>"; };
+		A816130D50B544C91FF4F733 /* purebasic.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = purebasic.min.css; sourceTree = "<group>"; };
+		A9232B71115FAF2F31F9C8C9 /* github-gist.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "github-gist.min.css"; sourceTree = "<group>"; };
+		AC7202A2FB04267B5A50D69F /* nova.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = nova.min.css; sourceTree = "<group>"; };
+		AC7B9CFD8E4764198AC0CF13 /* tango.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = tango.min.css; sourceTree = "<group>"; };
+		ADFD9231224BCA55ECA4DE0F /* atelier-estuary-dark.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "atelier-estuary-dark.min.css"; sourceTree = "<group>"; };
+		AF234C47425F5414DA33B6DE /* atelier-seaside.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "atelier-seaside.min.css"; sourceTree = "<group>"; };
+		AF260CD1B73B480C3B96BDBD /* apprentice.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = apprentice.min.css; sourceTree = "<group>"; };
+		AF6305B011F73D70CDF48336 /* eva-dim.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "eva-dim.min.css"; sourceTree = "<group>"; };
+		B019AF791F6C68BDAA632B8D /* devibeans.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = devibeans.min.css; sourceTree = "<group>"; };
+		B1C42497CEAB10F62EFB7F25 /* helios.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = helios.min.css; sourceTree = "<group>"; };
+		B20F181532349A54DAEB344C /* gruvbox-dark-pale.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "gruvbox-dark-pale.min.css"; sourceTree = "<group>"; };
+		B25CF9AFD0923CA1A1232E38 /* black-metal-immortal.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "black-metal-immortal.min.css"; sourceTree = "<group>"; };
+		B3196DA4AFEC9A86DC0D4BDE /* tokyo-night-dark.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "tokyo-night-dark.min.css"; sourceTree = "<group>"; };
+		B38F677FE83A8EE0B6A12DE8 /* windows-95-light.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "windows-95-light.min.css"; sourceTree = "<group>"; };
+		B3D4739844E0185D96F2A85B /* windows-high-contrast-light.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "windows-high-contrast-light.min.css"; sourceTree = "<group>"; };
+		B55B74789E878787CDB2DA64 /* espresso.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = espresso.min.css; sourceTree = "<group>"; };
+		B69A5C6AA35D2703379F4D0A /* atelier-savanna-light.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "atelier-savanna-light.min.css"; sourceTree = "<group>"; };
+		B7617985EF63A8E72C5D00F0 /* mexico-light.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "mexico-light.min.css"; sourceTree = "<group>"; };
+		B7F3BC3FC1870B6901B5166B /* solarized-light.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "solarized-light.min.css"; sourceTree = "<group>"; };
+		BB86DD6D8685A3AF1ED89532 /* xcode-dusk.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "xcode-dusk.min.css"; sourceTree = "<group>"; };
+		BD277A65BDB3F3A1D12895B2 /* black-metal-mayhem.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "black-metal-mayhem.min.css"; sourceTree = "<group>"; };
+		BD4C97F3E3AAC040F06CC49C /* ros-pine-moon.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "ros-pine-moon.min.css"; sourceTree = "<group>"; };
+		BD78DE24A0465BE2AE8B6443 /* mono-blue.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "mono-blue.min.css"; sourceTree = "<group>"; };
+		BE61ECF007378D9466E1EC46 /* dark.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = dark.min.css; sourceTree = "<group>"; };
+		C0033B82547A08A7939E162B /* windows-high-contrast.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "windows-high-contrast.min.css"; sourceTree = "<group>"; };
+		C073F0F40178D320146902C4 /* github.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = github.min.css; sourceTree = "<group>"; };
+		C1B12C3241961FC58435F200 /* atelier-forest.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "atelier-forest.min.css"; sourceTree = "<group>"; };
+		C251CB69E45434E3849DB74B /* eva.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = eva.min.css; sourceTree = "<group>"; };
+		C2C0815AB2A138E241F7F32E /* mellow-purple.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "mellow-purple.min.css"; sourceTree = "<group>"; };
+		C325CEFB07CAB41291602BFB /* hardcore.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = hardcore.min.css; sourceTree = "<group>"; };
+		C57EE9D70D977CBDFA1AF36D /* vs2015.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = vs2015.min.css; sourceTree = "<group>"; };
+		C5890B3414090768E5CEF79A /* qtcreator-light.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "qtcreator-light.min.css"; sourceTree = "<group>"; };
+		C5CDBB7A82FFA450ECB8F721 /* black-metal-bathory.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "black-metal-bathory.min.css"; sourceTree = "<group>"; };
+		C61B2E82B8A1939D9D341224 /* atlas.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = atlas.min.css; sourceTree = "<group>"; };
+		C752FF369C3E55615B4D030C /* heetch-dark.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "heetch-dark.min.css"; sourceTree = "<group>"; };
+		C7D902F736453D1233A02350 /* HTMLUtils.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HTMLUtils.swift; sourceTree = "<group>"; };
+		C84689739EF3885D3A54641B /* atelier-plateau-dark.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "atelier-plateau-dark.min.css"; sourceTree = "<group>"; };
+		C8C0C2805C3D7FFF4E4766F9 /* Shims.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Shims.swift; sourceTree = "<group>"; };
+		C8E821F4198482A49C640744 /* grayscale-dark.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "grayscale-dark.min.css"; sourceTree = "<group>"; };
+		C99665984BA38AAEE53D901C /* twilight.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = twilight.min.css; sourceTree = "<group>"; };
+		CA93BA9AC85A02C98484C211 /* windows-10-light.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "windows-10-light.min.css"; sourceTree = "<group>"; };
+		CB1802D19F0CB0071A0949B6 /* gruvbox-light-soft.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "gruvbox-light-soft.min.css"; sourceTree = "<group>"; };
+		CB185D6C3AAC75245B7EAD30 /* equilibrium-dark.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "equilibrium-dark.min.css"; sourceTree = "<group>"; };
+		CD9352BBFBA926A3EBACD775 /* solar-flare.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "solar-flare.min.css"; sourceTree = "<group>"; };
+		CDDCAAE7A8D5C6B172D197ED /* ia-dark.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "ia-dark.min.css"; sourceTree = "<group>"; };
+		D23CE290666896F74E5FB3F1 /* london-tube.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "london-tube.min.css"; sourceTree = "<group>"; };
+		D3D92CAF35B0927ACD1033EB /* dirtysea.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = dirtysea.min.css; sourceTree = "<group>"; };
+		D4FFEBC446D964339121EC17 /* atelier-heath-light.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "atelier-heath-light.min.css"; sourceTree = "<group>"; };
+		D50BDBCA89C5F6ACA587241A /* atelier-cave-light.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "atelier-cave-light.min.css"; sourceTree = "<group>"; };
+		D58BFD7C960C1C074391EF7E /* black-metal-khold.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "black-metal-khold.min.css"; sourceTree = "<group>"; };
+		D7C07769F50792D667369BF0 /* synth-midnight-terminal-dark.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "synth-midnight-terminal-dark.min.css"; sourceTree = "<group>"; };
+		D7E670E2FCC10A27C714CCB8 /* atom-one-dark.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "atom-one-dark.min.css"; sourceTree = "<group>"; };
+		D862FF756BAEE495EE56B6EC /* one-light.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "one-light.min.css"; sourceTree = "<group>"; };
+		DA3B0270E79EBAFB46C5ED6F /* classic-dark.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "classic-dark.min.css"; sourceTree = "<group>"; };
+		DD2F94F98713CF4195BD10F5 /* gigavolt.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = gigavolt.min.css; sourceTree = "<group>"; };
+		DDE090060908EB13FBE11C89 /* hybrid.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = hybrid.min.css; sourceTree = "<group>"; };
+		DEC064FA60729C8A8AE48D9C /* xcode.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = xcode.min.css; sourceTree = "<group>"; };
+		DF482DD2A4748900E72E1B58 /* atelier-plateau-light.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "atelier-plateau-light.min.css"; sourceTree = "<group>"; };
+		E01455D54873C39AECBB7234 /* paraiso-light.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "paraiso-light.min.css"; sourceTree = "<group>"; };
+		E01E16DE8EA4530C91E67834 /* edge-light.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "edge-light.min.css"; sourceTree = "<group>"; };
+		E0E87C2566A6F89ED452A9E9 /* atelier-cave.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "atelier-cave.min.css"; sourceTree = "<group>"; };
+		E0F393B09CF7CB228ABB1702 /* an-old-hope.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "an-old-hope.min.css"; sourceTree = "<group>"; };
+		E199BF6F74CAF40051B4ED7A /* color-brewer.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "color-brewer.min.css"; sourceTree = "<group>"; };
+		E24B334F60FFE5807C92D6B5 /* material-vivid.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "material-vivid.min.css"; sourceTree = "<group>"; };
+		E3542E2BBCC9535429560E8A /* tokyo-night-light.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "tokyo-night-light.min.css"; sourceTree = "<group>"; };
+		E466D2D99EFCBC48B7322CB2 /* pojoaque.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = pojoaque.min.css; sourceTree = "<group>"; };
+		E655D850C9D75159397EA764 /* classic-light.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "classic-light.min.css"; sourceTree = "<group>"; };
+		E679406F6F1360B88B385EAF /* gruvbox-dark.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "gruvbox-dark.min.css"; sourceTree = "<group>"; };
+		E7CCDE0006CEB0A7D49B697D /* rebecca.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = rebecca.min.css; sourceTree = "<group>"; };
+		EAD7E989FF2C14940235508C /* seti-ui.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "seti-ui.min.css"; sourceTree = "<group>"; };
+		ECA878CE311471B63BC6E281 /* atelier-sulphurpool-dark.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "atelier-sulphurpool-dark.min.css"; sourceTree = "<group>"; };
+		ED8151FB6E2F14E2633F9B48 /* solarized-dark.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "solarized-dark.min.css"; sourceTree = "<group>"; };
+		EDC0170A5A7C07F5C3764AAC /* chalk.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = chalk.min.css; sourceTree = "<group>"; };
+		EEA6AE84B1FE9B6B3AC3B3F0 /* rose-pine.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "rose-pine.min.css"; sourceTree = "<group>"; };
+		EFAC3119F73378CD17D2125F /* xcode-dark.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "xcode-dark.min.css"; sourceTree = "<group>"; };
+		F110DFC0BA66EB7F73715010 /* androidstudio.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = androidstudio.min.css; sourceTree = "<group>"; };
+		F17BFF4977976BDD9B1DFD03 /* material.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = material.min.css; sourceTree = "<group>"; };
+		F1C3716CAF4510562B1B3961 /* atom-one-dark-reasonable.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "atom-one-dark-reasonable.min.css"; sourceTree = "<group>"; };
+		F1CF1A1BBE28B9ECD30D5F30 /* a11y-light.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "a11y-light.min.css"; sourceTree = "<group>"; };
+		F3638D9600F37E94084AC193 /* shades-of-purple.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "shades-of-purple.min.css"; sourceTree = "<group>"; };
+		F427A23EC489143BFE601DB6 /* unikitty-light.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "unikitty-light.min.css"; sourceTree = "<group>"; };
+		F4942396F00EAC7A4356C708 /* nebula.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = nebula.min.css; sourceTree = "<group>"; };
+		F5D495978D83352C1FC5597C /* solar-flare-light.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "solar-flare-light.min.css"; sourceTree = "<group>"; };
+		F6106100E490109F8A455F22 /* isotope.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = isotope.min.css; sourceTree = "<group>"; };
+		F76F06C5E250D6653146B1B0 /* rose-pine-dawn.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "rose-pine-dawn.min.css"; sourceTree = "<group>"; };
+		F772A6A77E248398C30DF46C /* kimbie-light.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "kimbie-light.min.css"; sourceTree = "<group>"; };
+		F8441324BDE3AD6C45735249 /* ros-pine-dawn.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "ros-pine-dawn.min.css"; sourceTree = "<group>"; };
+		F8AF8279A7319D7DC04C852F /* pasque.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = pasque.min.css; sourceTree = "<group>"; };
+		F965E82488E9863A28CC6CD7 /* nnfx-dark.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "nnfx-dark.min.css"; sourceTree = "<group>"; };
+		FA6C0B92C3BC7AEA63AFEF90 /* ia-light.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "ia-light.min.css"; sourceTree = "<group>"; };
+		FB413C86914B98280246919A /* ascetic.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = ascetic.min.css; sourceTree = "<group>"; };
+		FB4544344FB980213EEA936B /* summerfruit-dark.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "summerfruit-dark.min.css"; sourceTree = "<group>"; };
+		FB69FDC4EC1D9FA7DF1CBE59 /* shapeshifter.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = shapeshifter.min.css; sourceTree = "<group>"; };
+		FBBD4EB588DDC3C3F28E2AF4 /* gruvbox-light-hard.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "gruvbox-light-hard.min.css"; sourceTree = "<group>"; };
+		FC83A861D2AE055F9287CF1E /* onedark.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = onedark.min.css; sourceTree = "<group>"; };
+		FCC1D38EC478BF39BEA2E829 /* darkmoss.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = darkmoss.min.css; sourceTree = "<group>"; };
+		FD55129702DC8069292F1AE3 /* fruit-soda.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "fruit-soda.min.css"; sourceTree = "<group>"; };
+		FD5E7D3AE936ACAF80D24D3F /* apathy.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = apathy.min.css; sourceTree = "<group>"; };
+		FE8DC0CE990B459B89BBAF7C /* brown-paper.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "brown-paper.min.css"; sourceTree = "<group>"; };
+		FEE6653B09CA7E36084B1C86 /* kimbie-dark.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "kimbie-dark.min.css"; sourceTree = "<group>"; };
+		FF43748351E7BAB48E8539B3 /* atelier-heath.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = "atelier-heath.min.css"; sourceTree = "<group>"; };
+		FF852A24C79A1574C7351673 /* materia.min.css */ = {isa = PBXFileReference; includeInIndex = 1; path = materia.min.css; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		8C2FB1BE1F39118F00469D0D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8CD1AE121F391713000FDA02 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0691FC8D55AB85F4C2DE6C0D /* highlighter */ = {
+			isa = PBXGroup;
+			children = (
+				20664335D68CF0A4C7B306C1 /* highlight.min.js */,
+			);
+			name = highlighter;
+			path = highlighter;
+			sourceTree = "<group>";
+		};
+		36B748044D50E41F71E5E28D /* classes */ = {
+			isa = PBXGroup;
+			children = (
+				24AA2A988B0F2F2EFFBF792D /* CodeAttributedString.swift */,
+				C7D902F736453D1233A02350 /* HTMLUtils.swift */,
+				541C47E866C269B95ECFA3A5 /* Highlightr.swift */,
+				C8C0C2805C3D7FFF4E4766F9 /* Shims.swift */,
+				288F22E0A56056A7187890BA /* Theme.swift */,
+			);
+			name = classes;
+			path = classes;
+			sourceTree = "<group>";
+		};
+		477F55D49FE43E8ADC07372C /* styles */ = {
+			isa = PBXGroup;
+			children = (
+				24C0EB5BF868AD39D70E2055 /* 1c-light.min.css */,
+				44CA53EB5ED0E9586DB5210A /* 3024.min.css */,
+				5DD79D61EE7F592260B0A1FE /* a11y-dark.min.css */,
+				F1CF1A1BBE28B9ECD30D5F30 /* a11y-light.min.css */,
+				0FD02076B23F2E94ED3C169A /* agate.min.css */,
+				E0F393B09CF7CB228ABB1702 /* an-old-hope.min.css */,
+				F110DFC0BA66EB7F73715010 /* androidstudio.min.css */,
+				FD5E7D3AE936ACAF80D24D3F /* apathy.min.css */,
+				AF260CD1B73B480C3B96BDBD /* apprentice.min.css */,
+				9211E6A21C3429CD82FFA46F /* arduino-light.min.css */,
+				6A6C49362E8E89F7BB4B5B6E /* arta.min.css */,
+				FB413C86914B98280246919A /* ascetic.min.css */,
+				57CDED289F130A23670B9496 /* ashes.min.css */,
+				31E9E1CDB3DEABBD7AF49C0B /* atelier-cave-dark.min.css */,
+				D50BDBCA89C5F6ACA587241A /* atelier-cave-light.min.css */,
+				E0E87C2566A6F89ED452A9E9 /* atelier-cave.min.css */,
+				23F47EDA91A6324862416CAB /* atelier-dune-dark.min.css */,
+				82560620260E9F7C19449462 /* atelier-dune-light.min.css */,
+				A72875BD6A236644877FE87C /* atelier-dune.min.css */,
+				ADFD9231224BCA55ECA4DE0F /* atelier-estuary-dark.min.css */,
+				53CBD5522BFADBCD93FAE4E4 /* atelier-estuary-light.min.css */,
+				8D103AE8D2E91B5DB7BFCFCD /* atelier-estuary.min.css */,
+				00D9CE31E5BD3F2221E8D717 /* atelier-forest-dark.min.css */,
+				49DD5C12B5D15245F640CFE1 /* atelier-forest-light.min.css */,
+				C1B12C3241961FC58435F200 /* atelier-forest.min.css */,
+				9C6D133C07C3BBB48E25CE96 /* atelier-heath-dark.min.css */,
+				D4FFEBC446D964339121EC17 /* atelier-heath-light.min.css */,
+				FF43748351E7BAB48E8539B3 /* atelier-heath.min.css */,
+				06F41573620ABFFA62FF1FED /* atelier-lakeside-dark.min.css */,
+				65634BA938AB938D13E72A8E /* atelier-lakeside-light.min.css */,
+				5DC119C48DC57CE70B6A6E88 /* atelier-lakeside.min.css */,
+				C84689739EF3885D3A54641B /* atelier-plateau-dark.min.css */,
+				DF482DD2A4748900E72E1B58 /* atelier-plateau-light.min.css */,
+				A3A57B67FF16DCAF24770468 /* atelier-plateau.min.css */,
+				72CE4DD46DB960D61418A2AC /* atelier-savanna-dark.min.css */,
+				B69A5C6AA35D2703379F4D0A /* atelier-savanna-light.min.css */,
+				00965BBFFEE95E54B736E5EC /* atelier-savanna.min.css */,
+				6C412B1AB06E373C12530B22 /* atelier-seaside-dark.min.css */,
+				4A43C0604F0153062C2F363D /* atelier-seaside-light.min.css */,
+				AF234C47425F5414DA33B6DE /* atelier-seaside.min.css */,
+				ECA878CE311471B63BC6E281 /* atelier-sulphurpool-dark.min.css */,
+				A117DB5A3BEA943A88D0DFB7 /* atelier-sulphurpool-light.min.css */,
+				67D2A41B65FBD8496FC1BFC1 /* atelier-sulphurpool.min.css */,
+				C61B2E82B8A1939D9D341224 /* atlas.min.css */,
+				F1C3716CAF4510562B1B3961 /* atom-one-dark-reasonable.min.css */,
+				D7E670E2FCC10A27C714CCB8 /* atom-one-dark.min.css */,
+				019EF92090C3278A81491DB8 /* atom-one-light.min.css */,
+				00B36C1ED73CE4F273CE599B /* bespin.min.css */,
+				C5CDBB7A82FFA450ECB8F721 /* black-metal-bathory.min.css */,
+				614B87AD94E4B74E40CF7DF9 /* black-metal-burzum.min.css */,
+				1AA474ECA1F7683835883259 /* black-metal-dark-funeral.min.css */,
+				90AF98A348C8175BC59A0829 /* black-metal-gorgoroth.min.css */,
+				B25CF9AFD0923CA1A1232E38 /* black-metal-immortal.min.css */,
+				D58BFD7C960C1C074391EF7E /* black-metal-khold.min.css */,
+				0B728418EB771B0B21B5906C /* black-metal-marduk.min.css */,
+				BD277A65BDB3F3A1D12895B2 /* black-metal-mayhem.min.css */,
+				0FA4C65B054863116608A863 /* black-metal-nile.min.css */,
+				14538064587F827A9F53CB71 /* black-metal-venom.min.css */,
+				577F3279A19ECCC6AA84C54A /* black-metal.min.css */,
+				1843F32F1DEB2A9A6443C830 /* brewer.min.css */,
+				57E0BBA623AF6362471FA227 /* bright.min.css */,
+				5DEF0DB6A4E5E06E597777DF /* brogrammer.min.css */,
+				FE8DC0CE990B459B89BBAF7C /* brown-paper.min.css */,
+				00DBE36C6C62ADD08662D45D /* brush-trees-dark.min.css */,
+				5550D04999AED47DE5B7883E /* brush-trees.min.css */,
+				EDC0170A5A7C07F5C3764AAC /* chalk.min.css */,
+				5D2C13DADD0F518C4AF5FD62 /* circus.min.css */,
+				DA3B0270E79EBAFB46C5ED6F /* classic-dark.min.css */,
+				E655D850C9D75159397EA764 /* classic-light.min.css */,
+				3C4958418CC49FCB51FF3B7A /* codepen-embed.min.css */,
+				0576E07602CFB8A2FC3A703C /* codeschool.min.css */,
+				E199BF6F74CAF40051B4ED7A /* color-brewer.min.css */,
+				6651FC6896AE1B05A20B3DA5 /* colors.min.css */,
+				807753098670896AD2C130CC /* cupcake.min.css */,
+				A4C1A5105774D27744186475 /* cupertino.min.css */,
+				4E758C92A26C876D0430DCE4 /* cybertopia-cherry.min.css */,
+				71891A5D0AE139E855162399 /* cybertopia-dimmer.min.css */,
+				5F758CD4D5AD5FF62E169B38 /* cybertopia-icecap.min.css */,
+				62075C49EF3FE6F411386B6E /* cybertopia-saturated.min.css */,
+				79E8F055F140CCCCA897099A /* danqing.min.css */,
+				A79D5DF4B133EF617704ADD3 /* darcula.min.css */,
+				744556FCAF2630EBB8D6E781 /* dark-violet.min.css */,
+				BE61ECF007378D9466E1EC46 /* dark.min.css */,
+				FCC1D38EC478BF39BEA2E829 /* darkmoss.min.css */,
+				A2923718B84284CBB88A6008 /* darktooth.min.css */,
+				37200C0BB277C55F78696726 /* decaf.min.css */,
+				01D220674A3C9766599EDA4C /* default-dark.min.css */,
+				031B2FCF852D830A4F3F402C /* default-light.min.css */,
+				96CFC242E5A50BCBD7F6AFC5 /* default.min.css */,
+				B019AF791F6C68BDAA632B8D /* devibeans.min.css */,
+				D3D92CAF35B0927ACD1033EB /* dirtysea.min.css */,
+				9AC3C62C472BB662DA79104D /* docco.min.css */,
+				4F1960652A511A8E01975D47 /* dracula.min.css */,
+				8A5150ACD0DAAB9D5CAB8D93 /* edge-dark.min.css */,
+				E01E16DE8EA4530C91E67834 /* edge-light.min.css */,
+				2E8A090419FE6105F4228E60 /* eighties.min.css */,
+				A7454BA2844A5BE86E758035 /* embers.min.css */,
+				CB185D6C3AAC75245B7EAD30 /* equilibrium-dark.min.css */,
+				4E9482A50F74F4EE5DEBE529 /* equilibrium-gray-dark.min.css */,
+				7DDAADF80F8D92B6487DAECE /* equilibrium-gray-light.min.css */,
+				73E225C17DA262D58094C0A9 /* equilibrium-light.min.css */,
+				B55B74789E878787CDB2DA64 /* espresso.min.css */,
+				AF6305B011F73D70CDF48336 /* eva-dim.min.css */,
+				C251CB69E45434E3849DB74B /* eva.min.css */,
+				6A68C21CB0B0429C5BD7C087 /* far.min.css */,
+				32C633215966C638B365CCAA /* felipec.min.css */,
+				3A3471C4E57F0F6C07305225 /* flat.min.css */,
+				84F0209C47D4D791350B62E0 /* foundation.min.css */,
+				06BD059DA7E4237C15293020 /* framer.min.css */,
+				FD55129702DC8069292F1AE3 /* fruit-soda.min.css */,
+				DD2F94F98713CF4195BD10F5 /* gigavolt.min.css */,
+				A06DBA08949DD2E25D2BC5BE /* github-dark-dimmed.min.css */,
+				19F95856389B29AE5CEF156C /* github-dark.min.css */,
+				A9232B71115FAF2F31F9C8C9 /* github-gist.min.css */,
+				C073F0F40178D320146902C4 /* github.min.css */,
+				462BCF2C57D2780DFB39A4B4 /* gml.min.css */,
+				80AA29572B536F4222B4D2EF /* google-dark.min.css */,
+				7F949B13BAE79850788BF5E9 /* google-light.min.css */,
+				5E95A087C64866DD32FD0DA7 /* googlecode.min.css */,
+				9E1BD8E17AECA585C46C31C0 /* gradient-dark.min.css */,
+				53B3FD14871CD9E95A29000E /* gradient-light.min.css */,
+				C8E821F4198482A49C640744 /* grayscale-dark.min.css */,
+				5FF8FA49D27810E2591B29A4 /* grayscale-light.min.css */,
+				08641FA0B77668F77A0B39EB /* grayscale.min.css */,
+				A0A7E1B4FB872E38C16032DC /* green-screen.min.css */,
+				51C9B3C90FEC751CBC22E54E /* gruvbox-dark-hard.min.css */,
+				394F0DCB987B0AD0D39035FB /* gruvbox-dark-medium.min.css */,
+				B20F181532349A54DAEB344C /* gruvbox-dark-pale.min.css */,
+				87FEAD7C6D481342BFA2E9B1 /* gruvbox-dark-soft.min.css */,
+				E679406F6F1360B88B385EAF /* gruvbox-dark.min.css */,
+				FBBD4EB588DDC3C3F28E2AF4 /* gruvbox-light-hard.min.css */,
+				1AC66F4DA3977B5DE5832982 /* gruvbox-light-medium.min.css */,
+				CB1802D19F0CB0071A0949B6 /* gruvbox-light-soft.min.css */,
+				0B2CA2D623596C12138C7763 /* gruvbox-light.min.css */,
+				C325CEFB07CAB41291602BFB /* hardcore.min.css */,
+				76825E990055B749CA9F0895 /* harmonic16-dark.min.css */,
+				09CDF510932093AF2B99BB37 /* harmonic16-light.min.css */,
+				C752FF369C3E55615B4D030C /* heetch-dark.min.css */,
+				A53AA133B86050749BD8F79D /* heetch-light.min.css */,
+				B1C42497CEAB10F62EFB7F25 /* helios.min.css */,
+				1E41470FB026EAE734718124 /* hopscotch.min.css */,
+				68DB6535E8ACDC72BEA75D29 /* horizon-dark.min.css */,
+				6D82E09E5FF2A57A7CFDAF97 /* horizon-light.min.css */,
+				79B03E5DF88D5A503C39D503 /* humanoid-dark.min.css */,
+				7265D7BBE6123BDD0B8E3D09 /* humanoid-light.min.css */,
+				DDE090060908EB13FBE11C89 /* hybrid.min.css */,
+				CDDCAAE7A8D5C6B172D197ED /* ia-dark.min.css */,
+				FA6C0B92C3BC7AEA63AFEF90 /* ia-light.min.css */,
+				14414BB78B40452352320100 /* icy-dark.min.css */,
+				8E23A7F7088CBC1050C6C649 /* idea.min.css */,
+				080ECA3CBDB6E13D15B06844 /* intellij-light.min.css */,
+				8CB98512E558A527235AA6DB /* ir-black.min.css */,
+				4F2CD7E3DB1F3601B8C51505 /* isbl-editor-dark.min.css */,
+				9B3E98D46BCE4DAE19FF3CE5 /* isbl-editor-light.min.css */,
+				F6106100E490109F8A455F22 /* isotope.min.css */,
+				0036D85DCA47578D7FCF1494 /* kimber.min.css */,
+				FEE6653B09CA7E36084B1C86 /* kimbie-dark.min.css */,
+				F772A6A77E248398C30DF46C /* kimbie-light.min.css */,
+				363B89C74F85D46DA1ACB9F8 /* kimbie.dark.min.css */,
+				0FA7D9B8C1000ECF8A4EF4B4 /* kimbie.light.min.css */,
+				3335997D2612CB74A388767A /* lightfair.min.css */,
+				0D26AE8BFB5AF2DF4AFB5FC1 /* lioshi.min.css */,
+				D23CE290666896F74E5FB3F1 /* london-tube.min.css */,
+				862FBD1681BE89D9C9074FB9 /* macintosh.min.css */,
+				48EBF0F0F778A141CF8FEC3C /* magula.min.css */,
+				8DD878B80177A395C86AD0C9 /* marrakesh.min.css */,
+				FF852A24C79A1574C7351673 /* materia.min.css */,
+				5E5433999282ADBC362E32F3 /* material-darker.min.css */,
+				749E0A1CE10B1A47680840E3 /* material-lighter.min.css */,
+				74499608034127EB534CDD69 /* material-palenight.min.css */,
+				E24B334F60FFE5807C92D6B5 /* material-vivid.min.css */,
+				F17BFF4977976BDD9B1DFD03 /* material.min.css */,
+				C2C0815AB2A138E241F7F32E /* mellow-purple.min.css */,
+				B7617985EF63A8E72C5D00F0 /* mexico-light.min.css */,
+				67C8C17AC3B247A71B54B44C /* mocha.min.css */,
+				BD78DE24A0465BE2AE8B6443 /* mono-blue.min.css */,
+				24464D08EC225A433EE582E7 /* monokai-sublime.min.css */,
+				5B19CFFB024C50C868D55F5D /* monokai.min.css */,
+				F4942396F00EAC7A4356C708 /* nebula.min.css */,
+				2217CCA43542045411F5A04B /* night-owl.min.css */,
+				F965E82488E9863A28CC6CD7 /* nnfx-dark.min.css */,
+				8035F885576E30BA5BEA265B /* nnfx-light.min.css */,
+				7AC429116EF53351C7CB1634 /* nord.min.css */,
+				AC7202A2FB04267B5A50D69F /* nova.min.css */,
+				4A2F1111A329FC32082F9269 /* obsidian.min.css */,
+				66AD31271180B9F4ADD7BA0F /* ocean.min.css */,
+				6FA2580F4270443A7A624CC6 /* oceanicnext.min.css */,
+				D862FF756BAEE495EE56B6EC /* one-light.min.css */,
+				FC83A861D2AE055F9287CF1E /* onedark.min.css */,
+				8F239D3A994E24772984F001 /* outrun-dark.min.css */,
+				583879B97950D22EC14E8CFD /* panda-syntax-dark.min.css */,
+				65276CF1D3055CBA6F0128D0 /* panda-syntax-light.min.css */,
+				87340466DA72053C42511A34 /* papercolor-dark.min.css */,
+				0BF5EB53BBA4533663B6072B /* papercolor-light.min.css */,
+				021AC358662B7DAF9A1FFA47 /* paraiso-dark.min.css */,
+				E01455D54873C39AECBB7234 /* paraiso-light.min.css */,
+				723E7868BCD3502E29A73D58 /* paraiso.min.css */,
+				F8AF8279A7319D7DC04C852F /* pasque.min.css */,
+				82238BE75B04C2AFE3FDA22F /* phd.min.css */,
+				63CB1CAB555C3E887BCECD34 /* pico.min.css */,
+				E466D2D99EFCBC48B7322CB2 /* pojoaque.min.css */,
+				353968C2D9C485D4DC78D211 /* pop.min.css */,
+				5486F476B09C268FAFFC8653 /* porple.min.css */,
+				A816130D50B544C91FF4F733 /* purebasic.min.css */,
+				01C4DFB6E75F4262F2910731 /* qtcreator-dark.min.css */,
+				C5890B3414090768E5CEF79A /* qtcreator-light.min.css */,
+				400EF02458FEAC2F1DC1ABEE /* qtcreator_dark.min.css */,
+				1E2E8124A734CAE158BF7A70 /* qtcreator_light.min.css */,
+				1AC767B7274F15EDC9A71600 /* qualia.min.css */,
+				2ACC87CBF83E97ACCCEB7E36 /* railscasts.min.css */,
+				413E17EE361FF6ECFCF83857 /* rainbow.min.css */,
+				E7CCDE0006CEB0A7D49B697D /* rebecca.min.css */,
+				F8441324BDE3AD6C45735249 /* ros-pine-dawn.min.css */,
+				BD4C97F3E3AAC040F06CC49C /* ros-pine-moon.min.css */,
+				7E80BAF3E00FB2E7D898ED41 /* ros-pine.min.css */,
+				F76F06C5E250D6653146B1B0 /* rose-pine-dawn.min.css */,
+				0B64418FF093886C6C637231 /* rose-pine-moon.min.css */,
+				EEA6AE84B1FE9B6B3AC3B3F0 /* rose-pine.min.css */,
+				7D68B36BEFE4D4323AA85271 /* routeros.min.css */,
+				741D9205F852563765D635CE /* sagelight.min.css */,
+				A28453FE7773A1B3B5DE335C /* sandcastle.min.css */,
+				9C10EE3D51B15ED7103E969E /* school-book.min.css */,
+				EAD7E989FF2C14940235508C /* seti-ui.min.css */,
+				F3638D9600F37E94084AC193 /* shades-of-purple.min.css */,
+				FB69FDC4EC1D9FA7DF1CBE59 /* shapeshifter.min.css */,
+				539C6CEAED32A0B098259AED /* silk-dark.min.css */,
+				1A6814CC25BFCDF0EA6755F4 /* silk-light.min.css */,
+				1FFB8C528ECF4E546128844B /* snazzy.min.css */,
+				F5D495978D83352C1FC5597C /* solar-flare-light.min.css */,
+				CD9352BBFBA926A3EBACD775 /* solar-flare.min.css */,
+				ED8151FB6E2F14E2633F9B48 /* solarized-dark.min.css */,
+				B7F3BC3FC1870B6901B5166B /* solarized-light.min.css */,
+				91C6F4BDE6F72F6A7A911F01 /* spacemacs.min.css */,
+				26A5D05408C999379FD07BEB /* srcery.min.css */,
+				8AEC52DD2C411C01D4329790 /* stackoverflow-dark.min.css */,
+				3EF950E52FAADDEFC5827499 /* stackoverflow-light.min.css */,
+				30ED717C67DA9761E253E96B /* summercamp.min.css */,
+				FB4544344FB980213EEA936B /* summerfruit-dark.min.css */,
+				03C568394F74E05E0F4CC909 /* summerfruit-light.min.css */,
+				924F40A4B2CCC672A4EC9733 /* sunburst.min.css */,
+				D7C07769F50792D667369BF0 /* synth-midnight-terminal-dark.min.css */,
+				066EEEE2676EC2591918D25A /* synth-midnight-terminal-light.min.css */,
+				AC7B9CFD8E4764198AC0CF13 /* tango.min.css */,
+				31C04966091A85366AAD2F8E /* tender.min.css */,
+				B3196DA4AFEC9A86DC0D4BDE /* tokyo-night-dark.min.css */,
+				E3542E2BBCC9535429560E8A /* tokyo-night-light.min.css */,
+				0D0773D4936A3AB5F96158E4 /* tomorrow-night-blue.min.css */,
+				20B8A4E4C49EDF19F8AB4C88 /* tomorrow-night-bright.min.css */,
+				55D84AF574DD7FD11DB38F0B /* tomorrow-night-eighties.min.css */,
+				4CC7D7E6032ED0C7A5850BFC /* tomorrow-night.min.css */,
+				60FE8E1FBC5C23E44012E53D /* tomorrow.min.css */,
+				C99665984BA38AAEE53D901C /* twilight.min.css */,
+				96F668FF633AF9212970E780 /* unikitty-dark.min.css */,
+				F427A23EC489143BFE601DB6 /* unikitty-light.min.css */,
+				9849796BF646E8BAF18C9E35 /* vs.min.css */,
+				C57EE9D70D977CBDFA1AF36D /* vs2015.min.css */,
+				72BBB371FA285F9B3EDB5D9E /* vulcan.min.css */,
+				CA93BA9AC85A02C98484C211 /* windows-10-light.min.css */,
+				2EB2686A06D72262C4A117A3 /* windows-10.min.css */,
+				B38F677FE83A8EE0B6A12DE8 /* windows-95-light.min.css */,
+				31F3154BFAB4530912355EF9 /* windows-95.min.css */,
+				B3D4739844E0185D96F2A85B /* windows-high-contrast-light.min.css */,
+				C0033B82547A08A7939E162B /* windows-high-contrast.min.css */,
+				3C8768B89FBDF9A6D4BD0243 /* windows-nt-light.min.css */,
+				9FBCF06B430AE13012A1FC62 /* windows-nt.min.css */,
+				4BF63907F4926AA81AB8F5D2 /* woodland.min.css */,
+				EFAC3119F73378CD17D2125F /* xcode-dark.min.css */,
+				BB86DD6D8685A3AF1ED89532 /* xcode-dusk.min.css */,
+				DEC064FA60729C8A8AE48D9C /* xcode.min.css */,
+				02F52D8FFD576A84DFA5C684 /* xt256.min.css */,
+				66FDC8D79CED0F21FA547B61 /* zenburn.min.css */,
+			);
+			name = styles;
+			path = styles;
+			sourceTree = "<group>";
+		};
+		8C2FB1B81F39118F00469D0D = {
+			isa = PBXGroup;
+			children = (
+				8C2FB1C41F39118F00469D0D /* Highlightr */,
+				8CD1AE171F391713000FDA02 /* Highlightr-macOS */,
+				8C2FB1C31F39118F00469D0D /* Products */,
+				8CD1AE251F391801000FDA02 /* Frameworks */,
+				ED052111DE8A664E21354F10 /* src */,
+			);
+			sourceTree = "<group>";
+		};
+		8C2FB1C31F39118F00469D0D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				8C2FB1C21F39118F00469D0D /* Highlightr.framework */,
+				8CD1AE161F391713000FDA02 /* Highlightr.framework */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		8C2FB1C41F39118F00469D0D /* Highlightr */ = {
+			isa = PBXGroup;
+			children = (
+				8CD1ADD51F391290000FDA02 /* Assets */,
+				8C2FB1C61F39118F00469D0D /* Info.plist */,
+				8C2FB1C51F39118F00469D0D /* Highlightr.h */,
+			);
+			path = Highlightr;
+			sourceTree = "<group>";
+		};
+		8CC1C4841F3A631E0093293D /* Styles */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Styles;
+			sourceTree = "<group>";
+		};
+		8CD1ADD51F391290000FDA02 /* Assets */ = {
+			isa = PBXGroup;
+			children = (
+				8CC1C4841F3A631E0093293D /* Styles */,
+			);
+			name = Assets;
+			sourceTree = "<group>";
+		};
+		8CD1AE171F391713000FDA02 /* Highlightr-macOS */ = {
+			isa = PBXGroup;
+			children = (
+				8CD1AE181F391713000FDA02 /* Highlightr-macOS.h */,
+				8CD1AE191F391713000FDA02 /* Info.plist */,
+			);
+			path = "Highlightr-macOS";
+			sourceTree = "<group>";
+		};
+		8CD1AE251F391801000FDA02 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				8CD1AE261F391802000FDA02 /* AppKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		ED052111DE8A664E21354F10 /* src */ = {
+			isa = PBXGroup;
+			children = (
+				36B748044D50E41F71E5E28D /* classes */,
+				F794B465D083C26D92F77BCC /* assets */,
+			);
+			name = src;
+			path = src;
+			sourceTree = "<group>";
+		};
+		F794B465D083C26D92F77BCC /* assets */ = {
+			isa = PBXGroup;
+			children = (
+				0691FC8D55AB85F4C2DE6C0D /* highlighter */,
+				477F55D49FE43E8ADC07372C /* styles */,
+			);
+			name = assets;
+			path = assets;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXHeadersBuildPhase section */
+		8C2FB1BF1F39118F00469D0D /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8C2FB1C71F39118F00469D0D /* Highlightr.h in Headers */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8CD1AE131F391713000FDA02 /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8CD1AE1A1F391713000FDA02 /* Highlightr-macOS.h in Headers */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXHeadersBuildPhase section */
+
+/* Begin PBXNativeTarget section */
+		8C2FB1C11F39118F00469D0D /* Highlightr-iOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8C2FB1CA1F39118F00469D0D /* Build configuration list for PBXNativeTarget "Highlightr-iOS" */;
+			buildPhases = (
+				8C2FB1BD1F39118F00469D0D /* Sources */,
+				8C2FB1BE1F39118F00469D0D /* Frameworks */,
+				8C2FB1BF1F39118F00469D0D /* Headers */,
+				8C2FB1C01F39118F00469D0D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "Highlightr-iOS";
+			productName = Highlightr;
+			productReference = 8C2FB1C21F39118F00469D0D /* Highlightr.framework */;
+			productType = "com.apple.product-type.framework";
+		};
+		8CD1AE151F391713000FDA02 /* Highlightr-macOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8CD1AE1B1F391713000FDA02 /* Build configuration list for PBXNativeTarget "Highlightr-macOS" */;
+			buildPhases = (
+				8CD1AE111F391713000FDA02 /* Sources */,
+				8CD1AE121F391713000FDA02 /* Frameworks */,
+				8CD1AE131F391713000FDA02 /* Headers */,
+				8CD1AE141F391713000FDA02 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "Highlightr-macOS";
+			productName = "Highlightr-macOS";
+			productReference = 8CD1AE161F391713000FDA02 /* Highlightr.framework */;
+			productType = "com.apple.product-type.framework";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		8C2FB1B91F39118F00469D0D /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 1200;
+				ORGANIZATIONNAME = "Illanes, Juan Pablo";
+				TargetAttributes = {
+					8C2FB1C11F39118F00469D0D = {
+						CreatedOnToolsVersion = 8.3.3;
+						LastSwiftMigration = 1030;
+						ProvisioningStyle = Manual;
+					};
+					8CD1AE151F391713000FDA02 = {
+						CreatedOnToolsVersion = 8.3.3;
+						LastSwiftMigration = 1030;
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = 8C2FB1BC1F39118F00469D0D /* Build configuration list for PBXProject "Highlightr" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 8C2FB1B81F39118F00469D0D;
+			productRefGroup = 8C2FB1C31F39118F00469D0D /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				8C2FB1C11F39118F00469D0D /* Highlightr-iOS */,
+				8CD1AE151F391713000FDA02 /* Highlightr-macOS */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		8C2FB1C01F39118F00469D0D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8CD1AE141F391713000FDA02 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CEBA674CF7D73DC27A8525A5 /* highlight.min.js in Resources */,
+				4580B32B0D2945B7801C321F /* 1c-light.min.css in Resources */,
+				F15E2AF194D16C7D87334D9A /* 3024.min.css in Resources */,
+				8A4A1BA5C2D88026F69F6FF3 /* a11y-dark.min.css in Resources */,
+				02664DEE764B470C32A6FF9B /* a11y-light.min.css in Resources */,
+				2CB6FB9FD2F55519A8AB645B /* agate.min.css in Resources */,
+				5151046CB06FB38C746903E6 /* an-old-hope.min.css in Resources */,
+				AB0FAFB660C525C2DA352407 /* androidstudio.min.css in Resources */,
+				5EBC00C4376B4F36096A861C /* apathy.min.css in Resources */,
+				F79BC3243538B571E05404A9 /* apprentice.min.css in Resources */,
+				2AC4124506EFCFACC62FA195 /* arduino-light.min.css in Resources */,
+				8998B150C470C64E2AD16C7E /* arta.min.css in Resources */,
+				47BE7CD77A91EA7DBDE9E318 /* ascetic.min.css in Resources */,
+				995EAE770B8740D807781020 /* ashes.min.css in Resources */,
+				63730B7FA9060D116B18EC66 /* atelier-cave-dark.min.css in Resources */,
+				F95E745339C5CE9423A49935 /* atelier-cave-light.min.css in Resources */,
+				54998C1ED7FC8F68B029EE07 /* atelier-cave.min.css in Resources */,
+				F2BBB20B6245168DBDBD54A6 /* atelier-dune-dark.min.css in Resources */,
+				930E5ED1182B36AB768B1BA9 /* atelier-dune-light.min.css in Resources */,
+				4FF46F17CA81006E1AA478FD /* atelier-dune.min.css in Resources */,
+				81BA825D706B4DE047BED741 /* atelier-estuary-dark.min.css in Resources */,
+				7D25467EF9823265C01B24B3 /* atelier-estuary-light.min.css in Resources */,
+				59F4C13AD1CB691FCBB59BD5 /* atelier-estuary.min.css in Resources */,
+				6BDC77B64CD834CD8DD99A51 /* atelier-forest-dark.min.css in Resources */,
+				7AA0FA031B835992784042EC /* atelier-forest-light.min.css in Resources */,
+				80E4BE2B9DA657C6CD5DCCA2 /* atelier-forest.min.css in Resources */,
+				7AB76B7E219C1494AF790C2C /* atelier-heath-dark.min.css in Resources */,
+				E0A3C73D2CAA66535975772B /* atelier-heath-light.min.css in Resources */,
+				E115C1F298551FCDC59DEC8E /* atelier-heath.min.css in Resources */,
+				78BF944B6CABC536EC7A1283 /* atelier-lakeside-dark.min.css in Resources */,
+				F77936DD14EB4DD74BB37B94 /* atelier-lakeside-light.min.css in Resources */,
+				DA31D16F75035FC9912FF4A2 /* atelier-lakeside.min.css in Resources */,
+				7B674FA5096EB6BFFEB4D610 /* atelier-plateau-dark.min.css in Resources */,
+				4350D9018447FEE85BEE53FE /* atelier-plateau-light.min.css in Resources */,
+				0E50439855B7B389C3170550 /* atelier-plateau.min.css in Resources */,
+				672988E64953071C69A802D0 /* atelier-savanna-dark.min.css in Resources */,
+				BCA84DDD284C15E3D9C43637 /* atelier-savanna-light.min.css in Resources */,
+				C9E3CFF65DD4B8086CC9615A /* atelier-savanna.min.css in Resources */,
+				D7B785E92B7B9946C7D0D54D /* atelier-seaside-dark.min.css in Resources */,
+				C6B953CF958A0E263281AB19 /* atelier-seaside-light.min.css in Resources */,
+				9F6B6CF9582ECF7E011E80F8 /* atelier-seaside.min.css in Resources */,
+				1DC7D5B997CEBE44A086247C /* atelier-sulphurpool-dark.min.css in Resources */,
+				89628497FFE0943DCAAE48F7 /* atelier-sulphurpool-light.min.css in Resources */,
+				7505D1F6F873F99D9479E8A8 /* atelier-sulphurpool.min.css in Resources */,
+				D01DBD2FD1123ED5B40FFE9F /* atlas.min.css in Resources */,
+				80C2D880A989600EB563635A /* atom-one-dark-reasonable.min.css in Resources */,
+				6A7E329CC63A10FF7B36F46B /* atom-one-dark.min.css in Resources */,
+				D98FD5BC95F11AD1A706135C /* atom-one-light.min.css in Resources */,
+				94B1B27A0B863CBC2E4EC0DE /* bespin.min.css in Resources */,
+				44695C487B7EF9370601FD39 /* black-metal-bathory.min.css in Resources */,
+				E61E518A6384421DE0B9CEBC /* black-metal-burzum.min.css in Resources */,
+				6574BD26D7F83253E20707F3 /* black-metal-dark-funeral.min.css in Resources */,
+				70D937C8F944151FD0BFFFE6 /* black-metal-gorgoroth.min.css in Resources */,
+				3A293920DA20D770466D9DD5 /* black-metal-immortal.min.css in Resources */,
+				EBD00B0A00A164D5B462882C /* black-metal-khold.min.css in Resources */,
+				64C16327EFA1F43BAF080314 /* black-metal-marduk.min.css in Resources */,
+				7B768A9499054DD9AF9619A9 /* black-metal-mayhem.min.css in Resources */,
+				7B911F06EAFA25E8AF79F59E /* black-metal-nile.min.css in Resources */,
+				1BF1D00335108FD602D3B6BE /* black-metal-venom.min.css in Resources */,
+				C01679C6B03AEE582BE49226 /* black-metal.min.css in Resources */,
+				1A55F409F4CAABDB6F3EC138 /* brewer.min.css in Resources */,
+				FD395ED96C26B35F0BCBF413 /* bright.min.css in Resources */,
+				F4494DBE7F5DBC4746C8A3F6 /* brogrammer.min.css in Resources */,
+				F2B142F632E52B06B450B464 /* brown-paper.min.css in Resources */,
+				4172E9256845914966A9DECB /* brush-trees-dark.min.css in Resources */,
+				3C29017EBFB2076C704BF0BB /* brush-trees.min.css in Resources */,
+				D1137F6544E7489F969B7BBC /* chalk.min.css in Resources */,
+				2F9D481D63DEDF8BFDECA8FF /* circus.min.css in Resources */,
+				00A1B205F395F7F00D913D1D /* classic-dark.min.css in Resources */,
+				D4733ECC60848B4769B323C5 /* classic-light.min.css in Resources */,
+				8DF9A979D82CF2F460194408 /* codepen-embed.min.css in Resources */,
+				EEEF6B93E37D9544F1360E5A /* codeschool.min.css in Resources */,
+				A358BC255943FF391E7248A6 /* color-brewer.min.css in Resources */,
+				38392D7CCA1F377D26F6ACD6 /* colors.min.css in Resources */,
+				9F35B35BBD23253DC9878BEA /* cupcake.min.css in Resources */,
+				B39D3C118CAA251A73B7204B /* cupertino.min.css in Resources */,
+				61F5C6E938A8E2C731A40B81 /* cybertopia-cherry.min.css in Resources */,
+				E988847F9833B7CE0840CD6C /* cybertopia-dimmer.min.css in Resources */,
+				A867E7ACB1EFBF6420F5440D /* cybertopia-icecap.min.css in Resources */,
+				226250C1B0375DBB7BEB0DE9 /* cybertopia-saturated.min.css in Resources */,
+				F1DF939482CD72B2F696D9CE /* danqing.min.css in Resources */,
+				A3F4AC5A6AAA8160072FB869 /* darcula.min.css in Resources */,
+				A80A79AB7C5FA6EE02777305 /* dark-violet.min.css in Resources */,
+				2719D4D90D83765DEF16B0C9 /* dark.min.css in Resources */,
+				CEAAED754D3A1FD597026D4F /* darkmoss.min.css in Resources */,
+				5699A8D1AEB489ECCA668CCB /* darktooth.min.css in Resources */,
+				E8D3BDFB1B8782CC3201A225 /* decaf.min.css in Resources */,
+				01C4E436BD8C30ABFF549380 /* default-dark.min.css in Resources */,
+				60A5941EA7EBBEED9F6E759E /* default-light.min.css in Resources */,
+				06AE6565E6827798713A9E35 /* default.min.css in Resources */,
+				9FE65BBF277A03910B764E04 /* devibeans.min.css in Resources */,
+				C03893F3502CF7DC83670148 /* dirtysea.min.css in Resources */,
+				0953119EBFEEC42741265AFD /* docco.min.css in Resources */,
+				824178861FEB9FB801DF477F /* dracula.min.css in Resources */,
+				E8F912312155ECFF7089EEEB /* edge-dark.min.css in Resources */,
+				031FD9BE6065F202CB643955 /* edge-light.min.css in Resources */,
+				7A2285BBD28D78BCE7087DC4 /* eighties.min.css in Resources */,
+				BA5429CF0B19382541871C09 /* embers.min.css in Resources */,
+				BBB91CDCEC1E8179A9002382 /* equilibrium-dark.min.css in Resources */,
+				AE2832C0885A26A4998933EF /* equilibrium-gray-dark.min.css in Resources */,
+				EC2C2D767D6A384A13205062 /* equilibrium-gray-light.min.css in Resources */,
+				7CD9FE36BBFFBE84A36010A2 /* equilibrium-light.min.css in Resources */,
+				646719234129A646567B6C4F /* espresso.min.css in Resources */,
+				F3DB4E909DBA6F26F7A26BCB /* eva-dim.min.css in Resources */,
+				9872B23E6993E68A0EEE7466 /* eva.min.css in Resources */,
+				1939E308410D72F2C0D2D104 /* far.min.css in Resources */,
+				66DF644EAAC3D4F59D8DA9EE /* felipec.min.css in Resources */,
+				D7B24FAF6DBC92B6456E0673 /* flat.min.css in Resources */,
+				5B9CD24AD43426B756055649 /* foundation.min.css in Resources */,
+				41689D9948AC85B4B00B96F4 /* framer.min.css in Resources */,
+				969005D88D1C5791B5219F86 /* fruit-soda.min.css in Resources */,
+				8ABCE507B613552F49BFB5D2 /* gigavolt.min.css in Resources */,
+				D09B049748A40BED37B5741F /* github-dark-dimmed.min.css in Resources */,
+				0132B008A6447BB7D5E61436 /* github-dark.min.css in Resources */,
+				D775779258702E25B24BEB30 /* github-gist.min.css in Resources */,
+				8E223FAF923357B51349B682 /* github.min.css in Resources */,
+				17025206C6B4DCDDB8EED304 /* gml.min.css in Resources */,
+				F06AE7A26E163BC6E757F60D /* google-dark.min.css in Resources */,
+				39B372857943541AEC041B01 /* google-light.min.css in Resources */,
+				395450C0D6D53E7E3F7988EA /* googlecode.min.css in Resources */,
+				736E905B701BBFB167890A7B /* gradient-dark.min.css in Resources */,
+				B8F7CD89D4E5BE3B29700108 /* gradient-light.min.css in Resources */,
+				222672CE13D052C409B9D481 /* grayscale-dark.min.css in Resources */,
+				E08A5DDEB8CEEE57B5BEBFE1 /* grayscale-light.min.css in Resources */,
+				85D2E0C5BC4F3F5B69BC86E7 /* grayscale.min.css in Resources */,
+				D9716EE758EC76B685C810F7 /* green-screen.min.css in Resources */,
+				5CE2027AEF61B6D2FF2F1C24 /* gruvbox-dark-hard.min.css in Resources */,
+				0CB77187FAE82283FA2E750F /* gruvbox-dark-medium.min.css in Resources */,
+				8FB6F8C3157528B88ABAE0DE /* gruvbox-dark-pale.min.css in Resources */,
+				795E7E61ECF0686EC5181A21 /* gruvbox-dark-soft.min.css in Resources */,
+				D0DB3DE9AFC937FC95FACF05 /* gruvbox-dark.min.css in Resources */,
+				320C6894B02D12BE86A9B56F /* gruvbox-light-hard.min.css in Resources */,
+				0AE7D89CE6C649E49712F6FD /* gruvbox-light-medium.min.css in Resources */,
+				CD2AA3413446A9136A599033 /* gruvbox-light-soft.min.css in Resources */,
+				8A0435E2D45441E18E72C7AB /* gruvbox-light.min.css in Resources */,
+				2B7573BE6AD75B752DFCB87E /* hardcore.min.css in Resources */,
+				C06E5E29727519C4F07DB7FF /* harmonic16-dark.min.css in Resources */,
+				AD3C4045C9E92C968794236A /* harmonic16-light.min.css in Resources */,
+				D41C03AE7B11739715D0244E /* heetch-dark.min.css in Resources */,
+				2F4757C056C8A5E7B6A87517 /* heetch-light.min.css in Resources */,
+				A920DBDE706271AE3A77CD6B /* helios.min.css in Resources */,
+				6D1D8CD380336C2B677E1D49 /* hopscotch.min.css in Resources */,
+				8C117148FCE5E77D38902617 /* horizon-dark.min.css in Resources */,
+				05784D574A0489E5C81CF8AC /* horizon-light.min.css in Resources */,
+				CEC2E2C0CE46B0169B6C44BE /* humanoid-dark.min.css in Resources */,
+				20D740AE16EAA284A32566BF /* humanoid-light.min.css in Resources */,
+				519E64F34FCC6F12B4229082 /* hybrid.min.css in Resources */,
+				B47E31C051C9417B6D74AC3A /* ia-dark.min.css in Resources */,
+				CB9C8B4429BD0F9D4C4FE19C /* ia-light.min.css in Resources */,
+				37AEE054816F664BEEA6BF5A /* icy-dark.min.css in Resources */,
+				355FE1C60811C63C1EEDA276 /* idea.min.css in Resources */,
+				BFBE310821C8041F2C2B6710 /* intellij-light.min.css in Resources */,
+				CA746C43ECD9A2CB63487DAE /* ir-black.min.css in Resources */,
+				2FE194D0C08D72DCC1666CE7 /* isbl-editor-dark.min.css in Resources */,
+				1C4015BCFACC8E116248293A /* isbl-editor-light.min.css in Resources */,
+				C81CD2ECD54F948CB90BC6CF /* isotope.min.css in Resources */,
+				80C117E7D85CD94DC20CAD1C /* kimber.min.css in Resources */,
+				4AAB9BCDE5D4DF0F098F66A4 /* kimbie-dark.min.css in Resources */,
+				D34D7A02B3D1914ADB5D5695 /* kimbie-light.min.css in Resources */,
+				788B30D7D3D46A778D50DD99 /* kimbie.dark.min.css in Resources */,
+				D84211C9094D007C4E132913 /* kimbie.light.min.css in Resources */,
+				2E92250C3F9F34A345457814 /* lightfair.min.css in Resources */,
+				9B7D227CA412E92CCC19D143 /* lioshi.min.css in Resources */,
+				F71DB503CF1A7141168EC9F5 /* london-tube.min.css in Resources */,
+				881E26BF1257A1FBB6286867 /* macintosh.min.css in Resources */,
+				2A35B94645BE4DDB738886AD /* magula.min.css in Resources */,
+				AAEACC110368D176C16BA58D /* marrakesh.min.css in Resources */,
+				997B6086BFB3EC28C7103CD4 /* materia.min.css in Resources */,
+				29652855FF677F86FE952752 /* material-darker.min.css in Resources */,
+				C362F919B1524784FA34E0E3 /* material-lighter.min.css in Resources */,
+				2A157B6809CBF5BF9198438B /* material-palenight.min.css in Resources */,
+				D82C63F88134214058499413 /* material-vivid.min.css in Resources */,
+				AACCC56D66F1B62E7B50CA85 /* material.min.css in Resources */,
+				074FE6CCE69598BDD9CC1E02 /* mellow-purple.min.css in Resources */,
+				64C9E4B24A41FC68722C8C16 /* mexico-light.min.css in Resources */,
+				82BF8D3D84ACE99CBD067135 /* mocha.min.css in Resources */,
+				A3B429AEDFEDECFF0FB3F0E1 /* mono-blue.min.css in Resources */,
+				D258736BBD1AD7DB268A2CC2 /* monokai-sublime.min.css in Resources */,
+				C2F1E3B1EBC7B0CA53B6D6B5 /* monokai.min.css in Resources */,
+				AAA1312925A3FE963168A89F /* nebula.min.css in Resources */,
+				66F5EF0F06740E2B83B5EE5A /* night-owl.min.css in Resources */,
+				B068192AB0161E7419C3A363 /* nnfx-dark.min.css in Resources */,
+				F7052934EFF10896EB8FE4C4 /* nnfx-light.min.css in Resources */,
+				A836F69E677D0630E48427A1 /* nord.min.css in Resources */,
+				F2D912A447A72D1CC562E684 /* nova.min.css in Resources */,
+				704DA9F2EF646DE1B5978AE9 /* obsidian.min.css in Resources */,
+				63F032A6AEA9EA3FE9DF407A /* ocean.min.css in Resources */,
+				BC0EBDF223DAEC8735FD2A00 /* oceanicnext.min.css in Resources */,
+				1E04EAE54D64E39BAA970545 /* one-light.min.css in Resources */,
+				F05A09EFDB129234BD85E0A6 /* onedark.min.css in Resources */,
+				04AABFBFB0E01EF825BFB9E8 /* outrun-dark.min.css in Resources */,
+				0A3F7ABB71148F06926442BC /* panda-syntax-dark.min.css in Resources */,
+				DC0A294E919E7B6CB3D51AA0 /* panda-syntax-light.min.css in Resources */,
+				68893AA474449122733F1428 /* papercolor-dark.min.css in Resources */,
+				9A8AEEFFCEB5B0325B3AB920 /* papercolor-light.min.css in Resources */,
+				BA51D24FDFF10ABE1637A0B4 /* paraiso-dark.min.css in Resources */,
+				D1D0900FAB2912D8AFE6966F /* paraiso-light.min.css in Resources */,
+				35FE95F1490E7004F82A3C27 /* paraiso.min.css in Resources */,
+				DFECE8FE73A33C6744F7F048 /* pasque.min.css in Resources */,
+				68AE9F7D1F5E9F69EAE22E62 /* phd.min.css in Resources */,
+				340D0FDB3C35B158B60656FD /* pico.min.css in Resources */,
+				BC6EA0E9BBE872B60EBD17D1 /* pojoaque.min.css in Resources */,
+				22A086F2A416250FF779E61D /* pop.min.css in Resources */,
+				FF1F811AB5CBB79CC1033FEA /* porple.min.css in Resources */,
+				E9F83C6318FE4871EC145BC7 /* purebasic.min.css in Resources */,
+				6AFB34000FAF434BB0E82E13 /* qtcreator-dark.min.css in Resources */,
+				C0A656F3EBA85CCA4D75E351 /* qtcreator-light.min.css in Resources */,
+				2B6F102A3850D42E2ABB05F5 /* qtcreator_dark.min.css in Resources */,
+				1DFAB664B814377D84656BCE /* qtcreator_light.min.css in Resources */,
+				0BCADB32A780FE34EA7AA6F3 /* qualia.min.css in Resources */,
+				CE3A3A3C963A867B6C59B6CE /* railscasts.min.css in Resources */,
+				911092F1731404071AC39800 /* rainbow.min.css in Resources */,
+				C936460E620E5BA979E8D388 /* rebecca.min.css in Resources */,
+				FFE0AA2437DE121E6AAAA940 /* ros-pine-dawn.min.css in Resources */,
+				AB1AD89AAACFD8E1F6271FBD /* ros-pine-moon.min.css in Resources */,
+				430B90BB639A6D3382EFDD49 /* ros-pine.min.css in Resources */,
+				F944EE0134F971D517B8DE9B /* rose-pine-dawn.min.css in Resources */,
+				14389E50D8F0D95F7D447D4B /* rose-pine-moon.min.css in Resources */,
+				3A0F8B970B579FAB91AB90BD /* rose-pine.min.css in Resources */,
+				B756334CB2BED3AA85226D9C /* routeros.min.css in Resources */,
+				9E4B6A0ED351D5602476DAA7 /* sagelight.min.css in Resources */,
+				32FD647DB8BD8DFC00B40597 /* sandcastle.min.css in Resources */,
+				2CD068E1FB1339AD028E8114 /* school-book.min.css in Resources */,
+				2DDBD46951195F09B716EFC2 /* seti-ui.min.css in Resources */,
+				EB2EEEBEB693C5DED281A9EF /* shades-of-purple.min.css in Resources */,
+				F6F980FD2CCC1680A201F241 /* shapeshifter.min.css in Resources */,
+				83FF8B2667E4EDD04177FC66 /* silk-dark.min.css in Resources */,
+				651BCF4089A0017DCA249600 /* silk-light.min.css in Resources */,
+				10777263E9D901BD4784F80B /* snazzy.min.css in Resources */,
+				08507F38BA529A9E612B2F77 /* solar-flare-light.min.css in Resources */,
+				62F375F1B44DE1D40E3A1920 /* solar-flare.min.css in Resources */,
+				297DDAE8391CB8D40E24B540 /* solarized-dark.min.css in Resources */,
+				3A12DE2EC878501786626D23 /* solarized-light.min.css in Resources */,
+				6211F9B7F025E561C4905002 /* spacemacs.min.css in Resources */,
+				132C7BA8E25EBF8263BA2AB0 /* srcery.min.css in Resources */,
+				DED631BDE5BA42F7F333709B /* stackoverflow-dark.min.css in Resources */,
+				0173D0FF4B38DC7F25A9AEE5 /* stackoverflow-light.min.css in Resources */,
+				D7E1863F5C6B614975D0D3DD /* summercamp.min.css in Resources */,
+				9D69D7B2309C95B57879F294 /* summerfruit-dark.min.css in Resources */,
+				E23D8D91D1CCAFF31D851229 /* summerfruit-light.min.css in Resources */,
+				010A8A517AFC7F2DEB5065D1 /* sunburst.min.css in Resources */,
+				373A9B5F6B352227405763AD /* synth-midnight-terminal-dark.min.css in Resources */,
+				967EB9AF3CDBE4119A8236FE /* synth-midnight-terminal-light.min.css in Resources */,
+				824A68CF729FA80A375713A0 /* tango.min.css in Resources */,
+				FACBE028877FBFBAD32B0F33 /* tender.min.css in Resources */,
+				7456E7E97F2A28AC98B81A87 /* tokyo-night-dark.min.css in Resources */,
+				88340612FEB5914E0569EB38 /* tokyo-night-light.min.css in Resources */,
+				F8A3154297A1072F98C3EE66 /* tomorrow-night-blue.min.css in Resources */,
+				E3EA9525508EE0ADC9F514E6 /* tomorrow-night-bright.min.css in Resources */,
+				50175324BE64FB0BBF5D5207 /* tomorrow-night-eighties.min.css in Resources */,
+				847C169DFD0B7E2A5138227E /* tomorrow-night.min.css in Resources */,
+				A85FAF2BAD347798E8F6EC26 /* tomorrow.min.css in Resources */,
+				FC0926DB8A1EA60C014FF69D /* twilight.min.css in Resources */,
+				5035D4A4C73FA5EC958479D7 /* unikitty-dark.min.css in Resources */,
+				9B19FFDA43F6F8AF4F61CD88 /* unikitty-light.min.css in Resources */,
+				0E0F399C16DAA51477F1E512 /* vs.min.css in Resources */,
+				78FCA5F83BDC4FA614CAB4FB /* vs2015.min.css in Resources */,
+				3C3E8736215640E81EBC874E /* vulcan.min.css in Resources */,
+				34B6673C4F0CA4EFAD24F2BE /* windows-10-light.min.css in Resources */,
+				71DEC1DB07812C734D230585 /* windows-10.min.css in Resources */,
+				BDDCAA9DADCB937E9EF462C4 /* windows-95-light.min.css in Resources */,
+				CE4140A8F2CAA92A4DCFC608 /* windows-95.min.css in Resources */,
+				D4D37D6674DD86C0F65ABBB8 /* windows-high-contrast-light.min.css in Resources */,
+				B991693E9B9EA98100070B12 /* windows-high-contrast.min.css in Resources */,
+				EEE3697737751809F7BA18AC /* windows-nt-light.min.css in Resources */,
+				FED30863F41CF5739AE8DC88 /* windows-nt.min.css in Resources */,
+				42BC0BB6A11AEFF9FCF35D60 /* woodland.min.css in Resources */,
+				BCD34D0DB866C8BA2A8DEC56 /* xcode-dark.min.css in Resources */,
+				8BF84099A8FA76566EAE6B62 /* xcode-dusk.min.css in Resources */,
+				6D6C18A7352E266464B7046D /* xcode.min.css in Resources */,
+				BE54A9FA05F3E34A5F9BD2AF /* xt256.min.css in Resources */,
+				03EBD234FC561FD354028A24 /* zenburn.min.css in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		8C2FB1BD1F39118F00469D0D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8CD1AE111F391713000FDA02 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F3DCE8F7965F54E5E9E199B7 /* CodeAttributedString.swift in Sources */,
+				AA158B654E983B6CC34AC2A1 /* HTMLUtils.swift in Sources */,
+				3D0A9AC7A890ADABE6637089 /* Highlightr.swift in Sources */,
+				0D088E09C5D4CB2FE6123ED2 /* Shims.swift in Sources */,
+				DE26BD82FD007F4BF2F43180 /* Theme.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		8C2FB1C81F39118F00469D0D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				MTL_ENABLE_DEBUG_INFO = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Debug;
+		};
+		8C2FB1C91F39118F00469D0D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_OPTIMIZATION_LEVEL = "-Owholemodule";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Release;
+		};
+		8C2FB1CB1F39118F00469D0D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_IDENTITY = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				CODE_SIGN_STYLE = Manual;
+				DEFINES_MODULE = YES;
+				DEVELOPMENT_TEAM = "";
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				INFOPLIST_FILE = Highlightr/Info.plist;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 13.3;
+				PRODUCT_BUNDLE_IDENTIFIER = com.raspu.Highlightr;
+				PRODUCT_NAME = Highlightr;
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SKIP_INSTALL = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		8C2FB1CC1F39118F00469D0D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_IDENTITY = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				CODE_SIGN_STYLE = Manual;
+				DEFINES_MODULE = YES;
+				DEVELOPMENT_TEAM = "";
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				INFOPLIST_FILE = Highlightr/Info.plist;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 13.3;
+				PRODUCT_BUNDLE_IDENTIFIER = com.raspu.Highlightr;
+				PRODUCT_NAME = Highlightr;
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		8CD1AE1C1F391713000FDA02 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEFINES_MODULE = YES;
+				DEVELOPMENT_TEAM = "";
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				FRAMEWORK_VERSION = A;
+				INFOPLIST_FILE = "Highlightr-macOS/Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks @loader_path/Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.raspu.Highlightr-macOS";
+				PRODUCT_NAME = Highlightr;
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		8CD1AE1D1F391713000FDA02 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEFINES_MODULE = YES;
+				DEVELOPMENT_TEAM = "";
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				FRAMEWORK_VERSION = A;
+				INFOPLIST_FILE = "Highlightr-macOS/Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks @loader_path/Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.raspu.Highlightr-macOS";
+				PRODUCT_NAME = Highlightr;
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		8C2FB1BC1F39118F00469D0D /* Build configuration list for PBXProject "Highlightr" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8C2FB1C81F39118F00469D0D /* Debug */,
+				8C2FB1C91F39118F00469D0D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		8C2FB1CA1F39118F00469D0D /* Build configuration list for PBXNativeTarget "Highlightr-iOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8C2FB1CB1F39118F00469D0D /* Debug */,
+				8C2FB1CC1F39118F00469D0D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		8CD1AE1B1F391713000FDA02 /* Build configuration list for PBXNativeTarget "Highlightr-macOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8CD1AE1C1F391713000FDA02 /* Debug */,
+				8CD1AE1D1F391713000FDA02 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 8C2FB1B91F39118F00469D0D /* Project object */;
+}
