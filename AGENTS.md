@@ -184,6 +184,12 @@ fail now; do not use them.
   check in `iTermPosixTTYReplacements.c` carry `// nosemgrep` with a reason: argv is passed as a vector with
   no shell, and the PATH-candidate check crosses no privilege boundary and cannot be replaced by trying each
   candidate with `posix_spawn` under `POSIX_SPAWN_SETEXEC`. Do not "fix" these by removing the check.
+- libgit2 (macOS-only, patched): the Windows `#ifdef` branches, `strcpy` in `blame_git.c`/`merge_driver.c`,
+  the unused `git__hexdump` and the OpenBSD `access()` branch in `unix/realpath.c` are gone (see "libgit2 is
+  patched" above). With the GitLab semgrep C rules the whole tree has 0 ERROR findings; the remaining
+  WARNINGs are `getenv` (app code, libgit2, libssh2) and `realpath` (libgit2), which were left alone.
+- OpenSSL and libsixel are not in the tree, so scanners no longer see them. Their CVE status is decided by the
+  Homebrew version the proxy lets through.
 - Keep scan-noise out of vendored trees: do not re-add tests, sample keys or PoC files.
 
 ### Left as-is on purpose

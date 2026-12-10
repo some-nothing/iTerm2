@@ -24,9 +24,12 @@ macOS 13, so crossing 13 also lets uv become an unconditional default
 DEPLOYMENT_TARGET=13.0
 ```
 
-Every native recipe (openssl, libssh2, libgit2, libsixel) references
-`$(DEPLOYMENT_TARGET)`, so this one line covers them. Confirm nothing else
-hardcodes a version:
+Every native recipe that compiles code (libssh2, libgit2) references
+`$(DEPLOYMENT_TARGET)`, so this one line covers them. OpenSSL and libsixel are
+not compiled here any more: they are copied from Homebrew (`openssl@3`,
+`libsixel`) and are built for the macOS version of the machine that made the
+bottle, so a newer-than-target linker warning is expected and harmless.
+Confirm nothing else hardcodes a version:
 
 ```
 grep -nE "macos1[0-9]|version-min=1[0-9]|OSX_DEPLOYMENT_TARGET" Makefile | grep -v '\$(DEPLOYMENT_TARGET)'
@@ -99,7 +102,8 @@ MultiCursor, NMSSH, Sparkle, SwiftyMarkdown**. For each:
    "main" config: a partial bump leaves the framework building at the old
    min (this is exactly why NMSSH kept building at 10.15 through the 11->12
    bump). NMSSH also carries prebuilt `NMSSH-OSX/Libraries/lib/*.a`
-   (openssl/libssh2) that get rebuilt at the new floor by the deps build.
+   (openssl copied from Homebrew, libssh2 rebuilt at the new floor) that the deps
+   build refreshes.
 2. Commit inside the submodule: `git -C submodules/X commit -m "Bump
    deployment target to macOS 13"`. These land on a detached HEAD.
 3. Bump the superproject pointer: `git add submodules/X`.
@@ -108,8 +112,8 @@ MultiCursor, NMSSH, Sparkle, SwiftyMarkdown**. For each:
 
 Not bumped, and why:
 
-- openssl (gnachman fork) builds via the Makefile `DEPLOYMENT_TARGET`,
-  no pbxproj target to touch.
+- openssl comes from Homebrew (`make fatopenssl`), so there is no
+  deployment target to bump for it.
 - railroad_dsl (Rust) and iTerm2-shell-integration (shell)
   have no Apple deployment target and emit no Apple deprecation warnings.
 - SFSymbolEnum is a codegen package (its output compiles under the app's
