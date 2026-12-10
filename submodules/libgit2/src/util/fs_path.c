@@ -10,15 +10,7 @@
 #include "git2_util.h"
 #include "futils.h"
 #include "posix.h"
-#ifdef GIT_WIN32
-#include "win32/posix.h"
-#include "win32/w32_buffer.h"
-#include "win32/w32_util.h"
-#include "win32/version.h"
-#include <aclapi.h>
-#else
 #include <dirent.h>
-#endif
 #include <stdio.h>
 #include <ctype.h>
 
@@ -53,23 +45,6 @@ static int dos_drive_prefix_length(const char *path)
 	return path[i] == ':' ? i + 1 : 0;
 }
 
-#ifdef GIT_WIN32
-static bool looks_like_network_computer_name(const char *path, int pos)
-{
-	if (pos < 3)
-		return false;
-
-	if (path[0] != '/' || path[1] != '/')
-		return false;
-
-	while (pos-- > 2) {
-		if (path[pos] == '/')
-			return false;
-	}
-
-	return true;
-}
-#endif
 
 /*
  * Based on the Android implementation, BSD licensed.
@@ -148,24 +123,8 @@ Exit:
  */
 static int win32_prefix_length(const char *path, int len)
 {
-#ifndef GIT_WIN32
 	GIT_UNUSED(path);
 	GIT_UNUSED(len);
-#else
-	/*
-	 * Mimic unix behavior where '/.git' returns '/': 'C:/.git'
-	 * will return 'C:/' here
-	 */
-	if (dos_drive_prefix_length(path) == len)
-		return len;
-
-	/*
-	 * Similarly checks if we're dealing with a network computer name
-	 * '//computername/.git' will return '//computername/'
-	 */
-	if (looks_like_network_computer_name(path, len))
-		return len;
-#endif
 
 	return -1;
 }
@@ -288,21 +247,6 @@ int git_fs_path_root(const char *path)
 	if ((prefix_len = dos_drive_prefix_length(path)))
 		offset += prefix_len;
 
-#ifdef GIT_WIN32
-	/* Are we dealing with a windows network path? */
-	else if ((path[0] == '/' && path[1] == '/' && path[2] != '/') ||
-		(path[0] == '\\' && path[1] == '\\' && path[2] != '\\'))
-	{
-		offset += 2;
-
-		/* Skip the computer name segment */
-		while (path[offset] && path[offset] != '/' && path[offset] != '\\')
-			offset++;
-	}
-
-	if (path[offset] == '\\')
-		return offset;
-#endif
 
 	if (path[offset] == '/')
 		return offset;
@@ -512,9 +456,7 @@ int git_fs_path_fromurl(git_str *local_path_out, const char *file_url)
 		file_url[offset] == '\0' || file_url[offset] == '/')
 		return error_invalid_local_file_uri(file_url);
 
-#ifndef GIT_WIN32
 	offset--;	/* A *nix absolute path starts with a forward slash */
-#endif
 
 	git_str_clear(local_path_out);
 	return git__percent_decode(local_path_out, file_url + offset);
@@ -611,22 +553,6 @@ bool git_fs_path_isfile(const char *path)
 	return S_ISREG(st.st_mode) != 0;
 }
 
-#ifdef GIT_WIN32
-
-bool git_fs_path_isexecutable(const char *path)
-{
-	struct stat st;
-
-	GIT_ASSERT_ARG_WITH_RETVAL(path, false);
-
-	if (git__suffixcmp_icase(path, ".exe") != 0 &&
-	    git__suffixcmp_icase(path, ".cmd") != 0)
-		return false;
-
-	return (p_stat(path, &st) == 0);
-}
-
-#else
 
 bool git_fs_path_isexecutable(const char *path)
 {
@@ -640,7 +566,6 @@ bool git_fs_path_isexecutable(const char *path)
 	       ((st.st_mode & S_IXUSR) != 0);
 }
 
-#endif
 
 bool git_fs_path_islink(const char *path)
 {
@@ -653,50 +578,6 @@ bool git_fs_path_islink(const char *path)
 	return S_ISLNK(st.st_mode) != 0;
 }
 
-#ifdef GIT_WIN32
-
-bool git_fs_path_is_empty_dir(const char *path)
-{
-	git_win32_path filter_w;
-	bool empty = false;
-
-	if (git_win32__findfirstfile_filter(filter_w, path)) {
-		WIN32_FIND_DATAW findData;
-		HANDLE hFind = FindFirstFileW(filter_w, &findData);
-
-		/* FindFirstFile will fail if there are no children to the given
-		 * path, which can happen if the given path is a file (and obviously
-		 * has no children) or if the given path is an empty mount point.
-		 * (Most directories have at least directory entries '.' and '..',
-		 * but ridiculously another volume mounted in another drive letter's
-		 * path space do not, and thus have nothing to enumerate.)  If
-		 * FindFirstFile fails, check if this is a directory-like thing
-		 * (a mount point).
-		 */
-		if (hFind == INVALID_HANDLE_VALUE)
-			return git_fs_path_isdir(path);
-
-		/* If the find handle was created successfully, then it's a directory */
-		empty = true;
-
-		do {
-			/* Allow the enumeration to return . and .. and still be considered
-			 * empty. In the special case of drive roots (i.e. C:\) where . and
-			 * .. do not occur, we can still consider the path to be an empty
-			 * directory if there's nothing there. */
-			if (!git_fs_path_is_dot_or_dotdotW(findData.cFileName)) {
-				empty = false;
-				break;
-			}
-		} while (FindNextFileW(hFind, &findData));
-
-		FindClose(hFind);
-	}
-
-	return empty;
-}
-
-#else
 
 static int path_found_entry(void *payload, git_str *path)
 {
@@ -722,7 +603,6 @@ bool git_fs_path_is_empty_dir(const char *path)
 	return !error;
 }
 
-#endif
 
 int git_fs_path_set_error(int errno_value, const char *path, const char *action)
 {
@@ -1229,175 +1109,6 @@ int git_fs_path_direach(
 	return error;
 }
 
-#if defined(GIT_WIN32) && !defined(__MINGW32__)
-
-/* Using _FIND_FIRST_EX_LARGE_FETCH may increase performance in Windows 7
- * and better.
- */
-#ifndef FIND_FIRST_EX_LARGE_FETCH
-# define FIND_FIRST_EX_LARGE_FETCH 2
-#endif
-
-int git_fs_path_diriter_init(
-	git_fs_path_diriter *diriter,
-	const char *path,
-	unsigned int flags)
-{
-	git_win32_path path_filter;
-
-	static int is_win7_or_later = -1;
-	if (is_win7_or_later < 0)
-		is_win7_or_later = git_has_win32_version(6, 1, 0);
-
-	GIT_ASSERT_ARG(diriter);
-	GIT_ASSERT_ARG(path);
-
-	memset(diriter, 0, sizeof(git_fs_path_diriter));
-	diriter->handle = INVALID_HANDLE_VALUE;
-
-	if (git_str_puts(&diriter->path_utf8, path) < 0)
-		return -1;
-
-	path_trim_slashes(&diriter->path_utf8);
-
-	if (diriter->path_utf8.size == 0) {
-		git_error_set(GIT_ERROR_FILESYSTEM, "could not open directory '%s'", path);
-		return -1;
-	}
-
-	if ((diriter->parent_len = git_win32_path_from_utf8(diriter->path, diriter->path_utf8.ptr)) < 0 ||
-			!git_win32__findfirstfile_filter(path_filter, diriter->path_utf8.ptr)) {
-		git_error_set(GIT_ERROR_OS, "could not parse the directory path '%s'", path);
-		return -1;
-	}
-
-	diriter->handle = FindFirstFileExW(
-		path_filter,
-		is_win7_or_later ? FindExInfoBasic : FindExInfoStandard,
-		&diriter->current,
-		FindExSearchNameMatch,
-		NULL,
-		is_win7_or_later ? FIND_FIRST_EX_LARGE_FETCH : 0);
-
-	if (diriter->handle == INVALID_HANDLE_VALUE) {
-		git_error_set(GIT_ERROR_OS, "could not open directory '%s'", path);
-		return -1;
-	}
-
-	diriter->parent_utf8_len = diriter->path_utf8.size;
-	diriter->flags = flags;
-	return 0;
-}
-
-static int diriter_update_paths(git_fs_path_diriter *diriter)
-{
-	size_t filename_len, path_len;
-
-	filename_len = wcslen(diriter->current.cFileName);
-
-	if (GIT_ADD_SIZET_OVERFLOW(&path_len, diriter->parent_len, filename_len) ||
-		GIT_ADD_SIZET_OVERFLOW(&path_len, path_len, 2))
-		return -1;
-
-	if (path_len > GIT_WIN_PATH_UTF16) {
-		git_error_set(GIT_ERROR_FILESYSTEM,
-			"invalid path '%.*ls\\%ls' (path too long)",
-			diriter->parent_len, diriter->path, diriter->current.cFileName);
-		return -1;
-	}
-
-	diriter->path[diriter->parent_len] = L'\\';
-	memcpy(&diriter->path[diriter->parent_len+1],
-		diriter->current.cFileName, filename_len * sizeof(wchar_t));
-	diriter->path[path_len-1] = L'\0';
-
-	git_str_truncate(&diriter->path_utf8, diriter->parent_utf8_len);
-
-	if (diriter->parent_utf8_len > 0 &&
-		diriter->path_utf8.ptr[diriter->parent_utf8_len-1] != '/')
-		git_str_putc(&diriter->path_utf8, '/');
-
-	git_str_put_w(&diriter->path_utf8, diriter->current.cFileName, filename_len);
-
-	if (git_str_oom(&diriter->path_utf8))
-		return -1;
-
-	return 0;
-}
-
-int git_fs_path_diriter_next(git_fs_path_diriter *diriter)
-{
-	bool skip_dot = !(diriter->flags & GIT_FS_PATH_DIR_INCLUDE_DOT_AND_DOTDOT);
-
-	do {
-		/* Our first time through, we already have the data from
-		 * FindFirstFileW.  Use it, otherwise get the next file.
-		 */
-		if (!diriter->needs_next)
-			diriter->needs_next = 1;
-		else if (!FindNextFileW(diriter->handle, &diriter->current))
-			return GIT_ITEROVER;
-	} while (skip_dot && git_fs_path_is_dot_or_dotdotW(diriter->current.cFileName));
-
-	if (diriter_update_paths(diriter) < 0)
-		return -1;
-
-	return 0;
-}
-
-int git_fs_path_diriter_filename(
-	const char **out,
-	size_t *out_len,
-	git_fs_path_diriter *diriter)
-{
-	GIT_ASSERT_ARG(out);
-	GIT_ASSERT_ARG(out_len);
-	GIT_ASSERT_ARG(diriter);
-	GIT_ASSERT(diriter->path_utf8.size > diriter->parent_utf8_len);
-
-	*out = &diriter->path_utf8.ptr[diriter->parent_utf8_len+1];
-	*out_len = diriter->path_utf8.size - diriter->parent_utf8_len - 1;
-	return 0;
-}
-
-int git_fs_path_diriter_fullpath(
-	const char **out,
-	size_t *out_len,
-	git_fs_path_diriter *diriter)
-{
-	GIT_ASSERT_ARG(out);
-	GIT_ASSERT_ARG(out_len);
-	GIT_ASSERT_ARG(diriter);
-
-	*out = diriter->path_utf8.ptr;
-	*out_len = diriter->path_utf8.size;
-	return 0;
-}
-
-int git_fs_path_diriter_stat(struct stat *out, git_fs_path_diriter *diriter)
-{
-	GIT_ASSERT_ARG(out);
-	GIT_ASSERT_ARG(diriter);
-
-	return git_win32__file_attribute_to_stat(out,
-		(WIN32_FILE_ATTRIBUTE_DATA *)&diriter->current,
-		diriter->path);
-}
-
-void git_fs_path_diriter_free(git_fs_path_diriter *diriter)
-{
-	if (diriter == NULL)
-		return;
-
-	git_str_dispose(&diriter->path_utf8);
-
-	if (diriter->handle != INVALID_HANDLE_VALUE) {
-		FindClose(diriter->handle);
-		diriter->handle = INVALID_HANDLE_VALUE;
-	}
-}
-
-#else
 
 int git_fs_path_diriter_init(
 	git_fs_path_diriter *diriter,
@@ -1537,7 +1248,6 @@ void git_fs_path_diriter_free(git_fs_path_diriter *diriter)
 	git_str_dispose(&diriter->path);
 }
 
-#endif
 
 int git_fs_path_dirload(
 	git_vector *contents,
@@ -1684,18 +1394,6 @@ static bool validate_component(
 	return true;
 }
 
-#ifdef GIT_WIN32
-GIT_INLINE(bool) validate_length(
-	const char *path,
-	size_t len,
-	size_t utf8_char_len)
-{
-	GIT_UNUSED(path);
-	GIT_UNUSED(len);
-
-	return (utf8_char_len <= MAX_PATH);
-}
-#endif
 
 bool git_fs_path_str_is_valid_ext(
 	const git_str *path,
@@ -1747,20 +1445,7 @@ bool git_fs_path_str_is_valid_ext(
 	    !validate_component_cb(start, (c - start), payload))
 		return false;
 
-#ifdef GIT_WIN32
-	if ((flags & GIT_FS_PATH_REJECT_LONG_PATHS) != 0) {
-		size_t utf8_len = git_utf8_char_length(path->ptr, len);
-
-		if (!validate_length(path->ptr, len, utf8_len))
-			return false;
-
-		if (validate_length_cb &&
-		    !validate_length_cb(path->ptr, len, utf8_len))
-			return false;
-	}
-#else
 	GIT_UNUSED(validate_length_cb);
-#endif
 
 	return true;
 }
@@ -1769,21 +1454,8 @@ int git_fs_path_validate_str_length_with_suffix(
 	git_str *path,
 	size_t suffix_len)
 {
-#ifdef GIT_WIN32
-	size_t utf8_len = git_utf8_char_length(path->ptr, path->size);
-	size_t total_len;
-
-	if (GIT_ADD_SIZET_OVERFLOW(&total_len, utf8_len, suffix_len) ||
-	    total_len > MAX_PATH) {
-
-		git_error_set(GIT_ERROR_FILESYSTEM, "path too long: '%.*s'",
-			(int)path->size, path->ptr);
-		return -1;
-	}
-#else
 	GIT_UNUSED(path);
 	GIT_UNUSED(suffix_len);
-#endif
 
 	return 0;
 }
@@ -1833,147 +1505,6 @@ void git_fs_path__set_owner(git_fs_path_owner_t owner)
 	mock_owner = owner;
 }
 
-#ifdef GIT_WIN32
-static PSID *sid_dup(PSID sid)
-{
-	DWORD len;
-	PSID dup;
-
-	len = GetLengthSid(sid);
-
-	if ((dup = git__malloc(len)) == NULL)
-		return NULL;
-
-	if (!CopySid(len, dup, sid)) {
-		git_error_set(GIT_ERROR_OS, "could not duplicate sid");
-		git__free(dup);
-		return NULL;
-	}
-
-	return dup;
-}
-
-static int current_user_sid(PSID *out)
-{
-	TOKEN_USER *info = NULL;
-	HANDLE token = NULL;
-	DWORD len = 0;
-	int error = -1;
-
-	if (!OpenProcessToken(GetCurrentProcess(), TOKEN_QUERY, &token)) {
-		git_error_set(GIT_ERROR_OS, "could not lookup process information");
-		goto done;
-	}
-
-	if (GetTokenInformation(token, TokenUser, NULL, 0, &len) ||
-		GetLastError() != ERROR_INSUFFICIENT_BUFFER) {
-		git_error_set(GIT_ERROR_OS, "could not lookup token metadata");
-		goto done;
-	}
-
-	info = git__malloc(len);
-	GIT_ERROR_CHECK_ALLOC(info);
-
-	if (!GetTokenInformation(token, TokenUser, info, len, &len)) {
-		git_error_set(GIT_ERROR_OS, "could not lookup current user");
-		goto done;
-	}
-
-	if ((*out = sid_dup(info->User.Sid)))
-		error = 0;
-
-done:
-	if (token)
-		CloseHandle(token);
-
-	git__free(info);
-	return error;
-}
-
-static int file_owner_sid(PSID *out, const char *path)
-{
-	git_win32_path path_w32;
-	PSECURITY_DESCRIPTOR descriptor = NULL;
-	PSID owner_sid;
-	DWORD ret;
-	int error = GIT_EINVALID;
-
-	if (git_win32_path_from_utf8(path_w32, path) < 0)
-		return -1;
-
-	ret = GetNamedSecurityInfoW(path_w32, SE_FILE_OBJECT,
-		OWNER_SECURITY_INFORMATION | DACL_SECURITY_INFORMATION,
-		&owner_sid, NULL, NULL, NULL, &descriptor);
-
-	if (ret == ERROR_FILE_NOT_FOUND || ret == ERROR_PATH_NOT_FOUND)
-		error = GIT_ENOTFOUND;
-	else if (ret != ERROR_SUCCESS)
-		git_error_set(GIT_ERROR_OS, "failed to get security information");
-	else if (!IsValidSid(owner_sid))
-		git_error_set(GIT_ERROR_OS, "file owner is not valid");
-	else if ((*out = sid_dup(owner_sid)))
-		error = 0;
-
-	if (descriptor)
-		LocalFree(descriptor);
-
-	return error;
-}
-
-int git_fs_path_owner_is(
-	bool *out,
-	const char *path,
-	git_fs_path_owner_t owner_type)
-{
-	PSID owner_sid = NULL, user_sid = NULL;
-	BOOL is_admin, admin_owned;
-	int error;
-
-	if (mock_owner) {
-		*out = ((mock_owner & owner_type) != 0);
-		return 0;
-	}
-
-	if ((error = file_owner_sid(&owner_sid, path)) < 0)
-		goto done;
-
-	if ((owner_type & GIT_FS_PATH_OWNER_CURRENT_USER) != 0) {
-		if ((error = current_user_sid(&user_sid)) < 0)
-			goto done;
-
-		if (EqualSid(owner_sid, user_sid)) {
-			*out = true;
-			goto done;
-		}
-	}
-
-	admin_owned =
-		IsWellKnownSid(owner_sid, WinBuiltinAdministratorsSid) ||
-		IsWellKnownSid(owner_sid, WinLocalSystemSid);
-
-	if (admin_owned &&
-	    (owner_type & GIT_FS_PATH_OWNER_ADMINISTRATOR) != 0) {
-		*out = true;
-		goto done;
-	}
-
-	if (admin_owned &&
-	    (owner_type & GIT_FS_PATH_USER_IS_ADMINISTRATOR) != 0 &&
-	    CheckTokenMembership(NULL, owner_sid, &is_admin) &&
-	    is_admin) {
-		*out = true;
-		goto done;
-	}
-
-	*out = false;
-
-done:
-	git__free(owner_sid);
-	git__free(user_sid);
-	return error;
-}
-
-#else
 
 static int sudo_uid_lookup(uid_t *out)
 {
@@ -2039,7 +1570,6 @@ int git_fs_path_owner_is(
 	return 0;
 }
 
-#endif
 
 int git_fs_path_owner_is_current_user(bool *out, const char *path)
 {
@@ -2051,25 +1581,6 @@ int git_fs_path_owner_is_system(bool *out, const char *path)
 	return git_fs_path_owner_is(out, path, GIT_FS_PATH_OWNER_ADMINISTRATOR);
 }
 
-#ifdef GIT_WIN32
-
-static int find_executable(git_str *fullpath, const char *executable)
-{
-	git_win32_path fullpath_w, executable_w;
-	int error;
-
-	if (git_utf8_to_16(executable_w, GIT_WIN_PATH_MAX, executable) < 0)
-		return -1;
-
-	error = git_win32_path_find_executable(fullpath_w, executable_w);
-
-	if (error == 0)
-		error = git_str_put_w(fullpath, fullpath_w, wcslen(fullpath_w));
-
-	return error;
-}
-
-#else
 
 static int find_executable(git_str *fullpath, const char *executable)
 {
@@ -2121,7 +1632,6 @@ static int find_executable(git_str *fullpath, const char *executable)
 	return GIT_ENOTFOUND;
 }
 
-#endif
 
 int git_fs_path_find_executable(git_str *fullpath, const char *executable)
 {

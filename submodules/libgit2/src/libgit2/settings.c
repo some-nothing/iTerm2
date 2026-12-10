@@ -35,9 +35,6 @@
 #include "transports/http.h"
 #include "transports/ssh_libssh2.h"
 
-#ifdef GIT_WIN32
-# include "win32/w32_leakcheck.h"
-#endif
 
 /* Declarations for tuneable settings */
 extern size_t git_mwindow__window_size;
@@ -328,15 +325,9 @@ int git_libgit2_opts(int key, ...)
 		break;
 
 	case GIT_OPT_GET_WINDOWS_SHAREMODE:
-#ifdef GIT_WIN32
-		*(va_arg(ap, unsigned long *)) = git_win32__createfile_sharemode;
-#endif
 		break;
 
 	case GIT_OPT_SET_WINDOWS_SHAREMODE:
-#ifdef GIT_WIN32
-		git_win32__createfile_sharemode = va_arg(ap, unsigned long);
-#endif
 		break;
 
 	case GIT_OPT_ENABLE_STRICT_HASH_VERIFICATION:

@@ -70,40 +70,6 @@ int git_tlsdata_dispose(git_tlsdata_key key)
 	return 0;
 }
 
-#elif defined(GIT_WIN32)
-
-int git_tlsdata_init(git_tlsdata_key *key, void (GIT_SYSTEM_CALL *destroy_fn)(void *))
-{
-	DWORD fls_index = FlsAlloc(destroy_fn);
-
-	if (fls_index == FLS_OUT_OF_INDEXES)
-		return -1;
-
-	*key = fls_index;
-	return 0;
-}
-
-int git_tlsdata_set(git_tlsdata_key key, void *value)
-{
-	if (!FlsSetValue(key, value))
-		return -1;
-
-	return 0;
-}
-
-void *git_tlsdata_get(git_tlsdata_key key)
-{
-	return FlsGetValue(key);
-}
-
-int git_tlsdata_dispose(git_tlsdata_key key)
-{
-	if (!FlsFree(key))
-		return -1;
-
-	return 0;
-}
-
 #elif defined(_POSIX_THREADS)
 
 int git_tlsdata_init(git_tlsdata_key *key, void (GIT_SYSTEM_CALL *destroy_fn)(void *))

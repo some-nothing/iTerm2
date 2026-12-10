@@ -1394,19 +1394,6 @@ int git_indexer_commit(git_indexer *idx, git_indexer_progress *stats)
 	if (git_mwindow_free_all(&idx->pack->mwf) < 0)
 		goto on_error;
 
-#if !defined(NO_MMAP) && defined(GIT_WIN32)
-	/*
-	 * Some non-Windows remote filesystems fail when truncating files if the
-	 * file permissions change after opening the file (done by p_mkstemp).
-	 *
-	 * Truncation is only needed when mmap is used to undo rounding up to next
-	 * page_size in append_to_pack.
-	 */
-	if (p_ftruncate(idx->pack->mwf.fd, idx->pack->mwf.size) < 0) {
-		git_error_set(GIT_ERROR_OS, "failed to truncate pack file '%s'", idx->pack->pack_name);
-		return -1;
-	}
-#endif
 
 	if (idx->do_fsync && p_fsync(idx->pack->mwf.fd) < 0) {
 		git_error_set(GIT_ERROR_OS, "failed to fsync packfile");

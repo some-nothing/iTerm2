@@ -35,9 +35,6 @@
 #include "worktree.h"
 #include "path.h"
 
-#ifdef GIT_WIN32
-# include "win32/w32_util.h"
-#endif
 
 bool git_repository__validate_ownership = true;
 bool git_repository__fsync_gitdir = false;
@@ -1731,91 +1728,6 @@ const char *git_repository_get_namespace(git_repository *repo)
 	return repo->namespace;
 }
 
-#ifdef GIT_WIN32
-static int reserved_names_add8dot3(git_repository *repo, const char *path)
-{
-	char *name = git_win32_path_8dot3_name(path);
-	const char *def = GIT_DIR_SHORTNAME;
-	const char *def_dot_git = DOT_GIT;
-	size_t name_len, def_len = CONST_STRLEN(GIT_DIR_SHORTNAME);
-	size_t def_dot_git_len = CONST_STRLEN(DOT_GIT);
-	git_str *buf;
-
-	if (!name)
-		return 0;
-
-	name_len = strlen(name);
-
-	if ((name_len == def_len && memcmp(name, def, def_len) == 0) ||
-		(name_len == def_dot_git_len && memcmp(name, def_dot_git, def_dot_git_len) == 0)) {
-		git__free(name);
-		return 0;
-	}
-
-	if ((buf = git_array_alloc(repo->reserved_names)) == NULL)
-		return -1;
-
-	git_str_attach(buf, name, name_len);
-	return true;
-}
-
-bool git_repository__reserved_names(
-	git_str **out, size_t *outlen, git_repository *repo, bool include_ntfs)
-{
-	GIT_UNUSED(include_ntfs);
-
-	if (repo->reserved_names.size == 0) {
-		git_str *buf;
-		size_t i;
-
-		/* Add the static defaults */
-		for (i = 0; i < git_repository__reserved_names_win32_len; i++) {
-			if ((buf = git_array_alloc(repo->reserved_names)) == NULL)
-				goto on_error;
-
-			buf->ptr = git_repository__reserved_names_win32[i].ptr;
-			buf->size = git_repository__reserved_names_win32[i].size;
-		}
-
-		/* Try to add any repo-specific reserved names - the gitlink file
-		 * within a submodule or the repository (if the repository directory
-		 * is beneath the workdir).  These are typically `.git`, but should
-		 * be protected in case they are not.  Note, repo and workdir paths
-		 * are always prettified to end in `/`, so a prefixcmp is safe.
-		 */
-		if (!repo->is_bare) {
-			int (*prefixcmp)(const char *, const char *);
-			int error, ignorecase;
-
-			error = git_repository__configmap_lookup(
-				&ignorecase, repo, GIT_CONFIGMAP_IGNORECASE);
-			prefixcmp = (error || ignorecase) ? git__prefixcmp_icase :
-				git__prefixcmp;
-
-			if (repo->gitlink &&
-				reserved_names_add8dot3(repo, repo->gitlink) < 0)
-				goto on_error;
-
-			if (repo->gitdir &&
-				prefixcmp(repo->gitdir, repo->workdir) == 0 &&
-				reserved_names_add8dot3(repo, repo->gitdir) < 0)
-				goto on_error;
-		}
-	}
-
-	*out = repo->reserved_names.ptr;
-	*outlen = repo->reserved_names.size;
-
-	return true;
-
-	/* Always give good defaults, even on OOM */
-on_error:
-	*out = git_repository__reserved_names_win32;
-	*outlen = git_repository__reserved_names_win32_len;
-
-	return false;
-}
-#else
 bool git_repository__reserved_names(
 	git_str **out, size_t *outlen, git_repository *repo, bool include_ntfs)
 {
@@ -1831,7 +1743,6 @@ bool git_repository__reserved_names(
 
 	return true;
 }
-#endif
 
 static int check_repositoryformatversion(int *version, git_config *config)
 {
@@ -2193,14 +2104,7 @@ static bool are_symlinks_supported(const char *wd_path, bool use_env)
 	 * symlinks are _actually_ supported by the current user.  If that is
 	 * _not_ set, then we do not test or enable symlink support.
 	 */
-#ifdef GIT_WIN32
-	if (load_global_config(&config, use_env) < 0 ||
-	    git_config_get_bool(&symlinks, config, "core.symlinks") < 0 ||
-	    !symlinks)
-		goto done;
-#else
 	GIT_UNUSED(use_env);
-#endif
 
 	if (!(symlinks = git_fs_path_supports_symlinks(wd_path)))
 		goto done;
@@ -2450,14 +2354,7 @@ static int repo_write_template(
 	else if (errno != EEXIST)
 		error = fd;
 
-#ifdef GIT_WIN32
-	if (!error && hidden) {
-		if (git_win32__set_hidden(path.ptr, true) < 0)
-			error = -1;
-	}
-#else
 	GIT_UNUSED(hidden);
-#endif
 
 	git_str_dispose(&path);
 
@@ -2545,15 +2442,6 @@ static int repo_init_structure(
 	bool chmod = opts->mode != GIT_REPOSITORY_INIT_SHARED_UMASK;
 
 	/* Hide the ".git" directory */
-#ifdef GIT_WIN32
-	if ((opts->flags & GIT_REPOSITORY_INIT__HAS_DOTGIT) != 0) {
-		if (git_win32__set_hidden(repo_dir, true) < 0) {
-			git_error_set(GIT_ERROR_OS,
-				"failed to mark Git repository folder as hidden");
-			return -1;
-		}
-	}
-#endif
 
 	/* Create the .git gitlink if appropriate */
 	if ((opts->flags & GIT_REPOSITORY_INIT_BARE) == 0 &&

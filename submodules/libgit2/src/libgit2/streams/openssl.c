@@ -23,11 +23,9 @@
 #include "git2/transport.h"
 #include "git2/sys/openssl.h"
 
-#ifndef GIT_WIN32
 # include <sys/types.h>
 # include <sys/socket.h>
 # include <netinet/in.h>
-#endif
 
 #ifndef GIT_OPENSSL_DYNAMIC
 # include <openssl/ssl.h>

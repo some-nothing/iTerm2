@@ -184,11 +184,13 @@ static int merge_driver_registry_insert(
 	const char *name, git_merge_driver *driver)
 {
 	git_merge_driver_entry *entry;
+	size_t name_len = strlen(name);
 
-	entry = git__calloc(1, sizeof(git_merge_driver_entry) + strlen(name) + 1);
+
+	entry = git__calloc(1, sizeof(git_merge_driver_entry) + name_len + 1);
 	GIT_ERROR_CHECK_ALLOC(entry);
 
-	strcpy(entry->name, name);
+	memcpy(entry->name, name, name_len + 1);
 	entry->driver = driver;
 
 	return git_vector_insert_sorted(

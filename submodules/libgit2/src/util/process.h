@@ -36,11 +36,7 @@ typedef struct {
 
 #define GIT_PROCESS_OPTIONS_INIT { 0 }
 
-#ifdef GIT_WIN32
-# define p_pid_t DWORD
-#else
 # define p_pid_t pid_t
-#endif
 
 /**
  * Create a new process.  The command to run should be specified as the
@@ -93,19 +89,6 @@ extern int git_process_new_from_cmdline(
 	size_t env_len,
 	git_process_options *opts);
 
-#ifdef GIT_WIN32
-
-extern int git_process__appname(
-	git_str *out,
-	const char *cmdline);
-
-/* Windows path parsing is tricky; this helper function is for testing. */
-extern int git_process__cmdline(
-	git_str *out,
-	const char **in,
-	size_t in_len);
-
-#endif
 
 /*
  * Whether the given string looks like a command line option (starts

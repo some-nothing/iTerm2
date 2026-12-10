@@ -10,9 +10,6 @@ See <http://creativecommons.org/publicdomain/zero/1.0/>. */
 #include "rand.h"
 #include "runtime.h"
 
-#if defined(GIT_WIN32)
-# include <wincrypt.h>
-#endif
 
 static uint64_t state[4];
 static git_mutex state_lock;
@@ -22,56 +19,6 @@ typedef union {
 	uint64_t d;
 } bits;
 
-#if defined(GIT_WIN32)
-GIT_INLINE(int) getseed(uint64_t *seed)
-{
-	HCRYPTPROV provider;
-	SYSTEMTIME systemtime;
-	FILETIME filetime, idletime, kerneltime, usertime;
-
-	if (CryptAcquireContext(&provider, 0, 0, PROV_RSA_FULL,
-	                        CRYPT_VERIFYCONTEXT|CRYPT_SILENT)) {
-		BOOL success = CryptGenRandom(provider, sizeof(uint64_t), (void *)seed);
-		CryptReleaseContext(provider, 0);
-
-		if (success)
-			return 0;
-	}
-
-	GetSystemTime(&systemtime);
-	if (!SystemTimeToFileTime(&systemtime, &filetime)) {
-		git_error_set(GIT_ERROR_OS, "could not get time for random seed");
-		return -1;
-	}
-
-	/* Fall-through: generate a seed from the time and system state */
-	*seed = 0;
-	*seed |= ((uint64_t)filetime.dwLowDateTime << 32);
-	*seed |= ((uint64_t)filetime.dwHighDateTime);
-
-	GetSystemTimes(&idletime, &kerneltime, &usertime);
-
-	*seed ^= ((uint64_t)idletime.dwLowDateTime << 32);
-	*seed ^= ((uint64_t)kerneltime.dwLowDateTime);
-	*seed ^= ((uint64_t)usertime.dwLowDateTime << 32);
-
-	*seed ^= ((uint64_t)idletime.dwHighDateTime);
-	*seed ^= ((uint64_t)kerneltime.dwHighDateTime << 12);
-	*seed ^= ((uint64_t)usertime.dwHighDateTime << 24);
-
-	*seed ^= ((uint64_t)GetCurrentProcessId() << 32);
-	*seed ^= ((uint64_t)GetCurrentThreadId() << 48);
-
-	*seed ^= git_time_monotonic();
-
-	/* Mix in the addresses of some functions and variables */
-	*seed ^= (((uint64_t)((uintptr_t)seed) << 32));
-	*seed ^= (((uint64_t)((uintptr_t)&errno)));
-
-	return 0;
-}
-
-#else
 
 GIT_INLINE(int) getseed(uint64_t *seed)
 {
@@ -135,7 +82,6 @@ GIT_INLINE(int) getseed(uint64_t *seed)
 
 	return 0;
 }
-#endif
 
 static void git_rand_global_shutdown(void)
 {

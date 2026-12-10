@@ -7,7 +7,6 @@
 
 #include "git2_util.h"
 
-#ifndef GIT_WIN32
 
 #include <limits.h>
 #include <stdlib.h>
@@ -20,17 +19,6 @@ char *p_realpath(const char *pathname, char *resolved)
 
 	if ((result = realpath(pathname, resolved)) == NULL)
 		return NULL;
-
-#ifdef __OpenBSD__
-	/* The OpenBSD realpath function behaves differently,
-	 * figure out if the file exists */
-	if (access(result, F_OK) < 0) {
-		if (!resolved)
-			free(result);
-
-		return NULL;
-	}
-#endif
 
 	/*
 	 * If resolved == NULL, the system has allocated the result
@@ -47,4 +35,3 @@ char *p_realpath(const char *pathname, char *resolved)
 	return result;
 }
 
-#endif

@@ -60,27 +60,7 @@ int git_runtime_shutdown_register(git_runtime_shutdown_fn callback)
 	return 0;
 }
 
-#if defined(GIT_THREADS) && defined(GIT_WIN32)
-
-/*
- * On Win32, we use a spinlock to provide locking semantics.  This is
- * lighter-weight than a proper critical section.
- */
-static volatile LONG init_spinlock = 0;
-
-GIT_INLINE(int) init_lock(void)
-{
-	while (InterlockedCompareExchange(&init_spinlock, 1, 0)) { Sleep(0); }
-	return 0;
-}
-
-GIT_INLINE(int) init_unlock(void)
-{
-	InterlockedExchange(&init_spinlock, 0);
-	return 0;
-}
-
-#elif defined(GIT_THREADS) && defined(_POSIX_THREADS)
+#if defined(GIT_THREADS) && defined(_POSIX_THREADS)
 
 /*
  * On POSIX, we need to use a proper mutex for locking.  We might prefer

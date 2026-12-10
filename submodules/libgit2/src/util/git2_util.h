@@ -63,24 +63,6 @@ typedef struct git_str git_str;
 #include <sys/types.h>
 #include <sys/stat.h>
 
-#ifdef GIT_WIN32
-
-# include <io.h>
-# include <direct.h>
-# include <winsock2.h>
-# include <windows.h>
-# include <ws2tcpip.h>
-# include "win32/msvc-compat.h"
-# include "win32/mingw-compat.h"
-# include "win32/win32-compat.h"
-# include "win32/w32_common.h"
-# include "win32/version.h"
-# include "win32/error.h"
-# ifdef GIT_THREADS
-#  include "win32/thread.h"
-# endif
-
-#else
 
 # include <unistd.h>
 # include <strings.h>
@@ -100,7 +82,6 @@ typedef struct git_str git_str;
 
 # include <arpa/inet.h>
 
-#endif
 
 #include "git2/types.h"
 #include "git2/errors.h"
