@@ -1,0 +1,23 @@
+[package]
+name = "railroad_dsl"
+version = "0.2.2"
+authors = ["Lukas Lueg <lukas.lueg@gmail.com>"]
+license = "MIT"
+description = "A small DSL to generate syntax-diagrams"
+exclude = ["examples/*.html", "examples/*.jpeg", "examples/*.png", "examples/*.svg"]
+repository = "https://github.com/lukaslueg/railroad_dsl"
+readme = "README.md"
+edition = "2021"
+
+[dependencies]
+pest = "2.6"
+pest_derive = "2.6"
+clap = { version = "4.3", features = ["derive"]}
+railroad = { version="0.3.2", features = [ "resvg" ]}
+
+[lib]
+name = "railroad_dsl"
+crate-type = ["cdylib", "rlib", "staticlib"]
+
+[build-dependencies]
+cbindgen = "0.29.0"
