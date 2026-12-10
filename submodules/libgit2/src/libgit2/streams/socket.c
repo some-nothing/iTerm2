@@ -35,54 +35,22 @@
 int git_socket_stream__connect_timeout = 0;
 int git_socket_stream__timeout = 0;
 
-#ifdef GIT_WIN32
-static void net_set_error(const char *str)
-{
-	int error = WSAGetLastError();
-	char * win32_error = git_win32_get_error_message(error);
-
-	if (win32_error) {
-		git_error_set(GIT_ERROR_NET, "%s: %s", str, win32_error);
-		git__free(win32_error);
-	} else {
-		git_error_set(GIT_ERROR_NET, "%s", str);
-	}
-}
-#else
 static void net_set_error(const char *str)
 {
 	git_error_set(GIT_ERROR_NET, "%s: %s", str, strerror(errno));
 }
-#endif
 
 static int close_socket(GIT_SOCKET s)
 {
 	if (s == INVALID_SOCKET)
 		return 0;
 
-#ifdef GIT_WIN32
-	if (closesocket(s) != 0) {
-		net_set_error("could not close socket");
-		return -1;
-	}
-
-	return 0;
-#else
 	return close(s);
-#endif
 
 }
 
 static int set_nonblocking(GIT_SOCKET s)
 {
-#ifdef GIT_WIN32
-	unsigned long nonblocking = 1;
-
-	if (ioctlsocket(s, FIONBIO, &nonblocking) != 0) {
-		net_set_error("could not set socket non-blocking");
-		return -1;
-	}
-#else
 	int flags;
 
 	if ((flags = fcntl(s, F_GETFL, 0)) == -1) {
@@ -96,7 +64,6 @@ static int set_nonblocking(GIT_SOCKET s)
 		net_set_error("could not set socket non-blocking");
 		return -1;
 	}
-#endif
 
 	return 0;
 }
@@ -120,10 +87,6 @@ static int handle_sockerr(GIT_SOCKET socket)
 
 GIT_INLINE(bool) connect_would_block(int error)
 {
-#ifdef GIT_WIN32
-	if (error == SOCKET_ERROR && WSAGetLastError() == WSAEWOULDBLOCK)
-		return true;
-#endif
 
 	if (error == -1 && errno == EINPROGRESS)
 		return true;
@@ -418,35 +381,6 @@ int git_socket_stream_new(
 	return init(out, host, port);
 }
 
-#ifdef GIT_WIN32
-
-static void socket_stream_global_shutdown(void)
-{
-	WSACleanup();
-}
-
-int git_socket_stream_global_init(void)
-{
-	WORD winsock_version;
-	WSADATA wsa_data;
-
-	winsock_version = MAKEWORD(2, 2);
-
-	if (WSAStartup(winsock_version, &wsa_data) != 0) {
-		git_error_set(GIT_ERROR_OS, "could not initialize Windows Socket Library");
-		return -1;
-	}
-
-	if (LOBYTE(wsa_data.wVersion) != 2 ||
-	    HIBYTE(wsa_data.wVersion) != 2) {
-		git_error_set(GIT_ERROR_SSL, "Windows Socket Library does not support Winsock 2.2");
-		return -1;
-	}
-
-	return git_runtime_shutdown_register(socket_stream_global_shutdown);
-}
-
-#else
 
 #include "stream.h"
 
@@ -455,4 +389,3 @@ int git_socket_stream_global_init(void)
 	return 0;
 }
 
- #endif

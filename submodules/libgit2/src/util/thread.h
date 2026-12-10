@@ -33,21 +33,13 @@
 
 /* Common operations even if threading has been disabled */
 typedef struct {
-#if defined(GIT_WIN32)
-	volatile long val;
-#else
 	volatile int val;
-#endif
 } git_atomic32;
 
 #ifdef GIT_ARCH_64
 
 typedef struct {
-#if defined(GIT_WIN32)
-	volatile __int64 val;
-#else
 	volatile int64_t val;
-#endif
 } git_atomic64;
 
 typedef git_atomic64 git_atomic_ssize;
@@ -68,20 +60,14 @@ typedef git_atomic32 git_atomic_ssize;
 
 #ifdef GIT_THREADS
 
-#ifdef GIT_WIN32
-#   include "win32/thread.h"
-#else
 #   include "unix/pthread.h"
-#endif
 
 /*
  * Atomically sets the contents of *a to be val.
  */
 GIT_INLINE(void) git_atomic32_set(git_atomic32 *a, int val)
 {
-#if defined(GIT_WIN32)
-	InterlockedExchange(&a->val, (LONG)val);
-#elif defined(GIT_BUILTIN_ATOMIC)
+#if defined(GIT_BUILTIN_ATOMIC)
 	__atomic_store_n(&a->val, val, __ATOMIC_SEQ_CST);
 #elif defined(GIT_BUILTIN_SYNC)
 	__sync_lock_test_and_set(&a->val, val);
@@ -96,9 +82,7 @@ GIT_INLINE(void) git_atomic32_set(git_atomic32 *a, int val)
  */
 GIT_INLINE(int) git_atomic32_inc(git_atomic32 *a)
 {
-#if defined(GIT_WIN32)
-	return InterlockedIncrement(&a->val);
-#elif defined(GIT_BUILTIN_ATOMIC)
+#if defined(GIT_BUILTIN_ATOMIC)
 	return __atomic_add_fetch(&a->val, 1, __ATOMIC_SEQ_CST);
 #elif defined(GIT_BUILTIN_SYNC)
 	return __sync_add_and_fetch(&a->val, 1);
@@ -113,9 +97,7 @@ GIT_INLINE(int) git_atomic32_inc(git_atomic32 *a)
  */
 GIT_INLINE(int) git_atomic32_add(git_atomic32 *a, int32_t addend)
 {
-#if defined(GIT_WIN32)
-	return InterlockedAdd(&a->val, addend);
-#elif defined(GIT_BUILTIN_ATOMIC)
+#if defined(GIT_BUILTIN_ATOMIC)
 	return __atomic_add_fetch(&a->val, addend, __ATOMIC_SEQ_CST);
 #elif defined(GIT_BUILTIN_SYNC)
 	return __sync_add_and_fetch(&a->val, addend);
@@ -130,9 +112,7 @@ GIT_INLINE(int) git_atomic32_add(git_atomic32 *a, int32_t addend)
  */
 GIT_INLINE(int) git_atomic32_dec(git_atomic32 *a)
 {
-#if defined(GIT_WIN32)
-	return InterlockedDecrement(&a->val);
-#elif defined(GIT_BUILTIN_ATOMIC)
+#if defined(GIT_BUILTIN_ATOMIC)
 	return __atomic_sub_fetch(&a->val, 1, __ATOMIC_SEQ_CST);
 #elif defined(GIT_BUILTIN_SYNC)
 	return __sync_sub_and_fetch(&a->val, 1);
@@ -147,9 +127,7 @@ GIT_INLINE(int) git_atomic32_dec(git_atomic32 *a)
  */
 GIT_INLINE(int) git_atomic32_get(git_atomic32 *a)
 {
-#if defined(GIT_WIN32)
-	return (int)InterlockedCompareExchange(&a->val, 0, 0);
-#elif defined(GIT_BUILTIN_ATOMIC)
+#if defined(GIT_BUILTIN_ATOMIC)
 	return __atomic_load_n(&a->val, __ATOMIC_SEQ_CST);
 #elif defined(GIT_BUILTIN_SYNC)
 	return __sync_val_compare_and_swap(&a->val, 0, 0);
@@ -161,9 +139,7 @@ GIT_INLINE(int) git_atomic32_get(git_atomic32 *a)
 GIT_INLINE(void *) git_atomic__compare_and_swap(
 	void * volatile *ptr, void *oldval, void *newval)
 {
-#if defined(GIT_WIN32)
-	return InterlockedCompareExchangePointer((volatile PVOID *)ptr, newval, oldval);
-#elif defined(GIT_BUILTIN_ATOMIC)
+#if defined(GIT_BUILTIN_ATOMIC)
 	void *foundval = oldval;
 	__atomic_compare_exchange(ptr, &foundval, &newval, false, __ATOMIC_SEQ_CST, __ATOMIC_SEQ_CST);
 	return foundval;
@@ -177,9 +153,7 @@ GIT_INLINE(void *) git_atomic__compare_and_swap(
 GIT_INLINE(volatile void *) git_atomic__swap(
 	void * volatile *ptr, void *newval)
 {
-#if defined(GIT_WIN32)
-	return InterlockedExchangePointer(ptr, newval);
-#elif defined(GIT_BUILTIN_ATOMIC)
+#if defined(GIT_BUILTIN_ATOMIC)
 	void * foundval = NULL;
 	__atomic_exchange(ptr, &newval, &foundval, __ATOMIC_SEQ_CST);
 	return foundval;
@@ -192,10 +166,7 @@ GIT_INLINE(volatile void *) git_atomic__swap(
 
 GIT_INLINE(volatile void *) git_atomic__load(void * volatile *ptr)
 {
-#if defined(GIT_WIN32)
-	void *newval = NULL, *oldval = NULL;
-	return (volatile void *)InterlockedCompareExchangePointer((volatile PVOID *)ptr, newval, oldval);
-#elif defined(GIT_BUILTIN_ATOMIC)
+#if defined(GIT_BUILTIN_ATOMIC)
 	return (volatile void *)__atomic_load_n(ptr, __ATOMIC_SEQ_CST);
 #elif defined(GIT_BUILTIN_SYNC)
 	return (volatile void *)__sync_val_compare_and_swap(ptr, 0, 0);
@@ -212,9 +183,7 @@ GIT_INLINE(volatile void *) git_atomic__load(void * volatile *ptr)
  */
 GIT_INLINE(int64_t) git_atomic64_add(git_atomic64 *a, int64_t addend)
 {
-#if defined(GIT_WIN32)
-	return InterlockedAdd64(&a->val, addend);
-#elif defined(GIT_BUILTIN_ATOMIC)
+#if defined(GIT_BUILTIN_ATOMIC)
 	return __atomic_add_fetch(&a->val, addend, __ATOMIC_SEQ_CST);
 #elif defined(GIT_BUILTIN_SYNC)
 	return __sync_add_and_fetch(&a->val, addend);
@@ -228,9 +197,7 @@ GIT_INLINE(int64_t) git_atomic64_add(git_atomic64 *a, int64_t addend)
  */
 GIT_INLINE(void) git_atomic64_set(git_atomic64 *a, int64_t val)
 {
-#if defined(GIT_WIN32)
-	InterlockedExchange64(&a->val, val);
-#elif defined(GIT_BUILTIN_ATOMIC)
+#if defined(GIT_BUILTIN_ATOMIC)
 	__atomic_store_n(&a->val, val, __ATOMIC_SEQ_CST);
 #elif defined(GIT_BUILTIN_SYNC)
 	__sync_lock_test_and_set(&a->val, val);
@@ -245,9 +212,7 @@ GIT_INLINE(void) git_atomic64_set(git_atomic64 *a, int64_t val)
  */
 GIT_INLINE(int64_t) git_atomic64_get(git_atomic64 *a)
 {
-#if defined(GIT_WIN32)
-	return (int64_t)InterlockedCompareExchange64(&a->val, 0, 0);
-#elif defined(GIT_BUILTIN_ATOMIC)
+#if defined(GIT_BUILTIN_ATOMIC)
 	return __atomic_load_n(&a->val, __ATOMIC_SEQ_CST);
 #elif defined(GIT_BUILTIN_SYNC)
 	return __sync_val_compare_and_swap(&a->val, 0, 0);
@@ -411,9 +376,7 @@ GIT_INLINE(int64_t) git_atomic64_get(git_atomic64 *a)
 
 #if defined(GIT_THREADS)
 
-# if defined(GIT_WIN32)
-#  define GIT_MEMORY_BARRIER MemoryBarrier()
-# elif defined(GIT_BUILTIN_ATOMIC)
+# if defined(GIT_BUILTIN_ATOMIC)
 #  define GIT_MEMORY_BARRIER __atomic_thread_fence(__ATOMIC_SEQ_CST)
 # elif defined(GIT_BUILTIN_SYNC)
 #  define GIT_MEMORY_BARRIER __sync_synchronize()
@@ -429,8 +392,6 @@ GIT_INLINE(int64_t) git_atomic64_get(git_atomic64 *a)
 
 #if !defined(GIT_THREADS)
 # define git_tlsdata_key int
-#elif defined(GIT_WIN32)
-# define git_tlsdata_key DWORD
 #elif defined(_POSIX_THREADS)
 # define git_tlsdata_key pthread_key_t
 #else

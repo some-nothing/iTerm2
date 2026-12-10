@@ -9,19 +9,6 @@
 
 #include "git2_util.h"
 
-#ifdef GIT_WIN32
-# include "win32/utf-conv.h"
-# include "win32/w32_buffer.h"
-
-# ifndef WIN32_LEAN_AND_MEAN
-#  define WIN32_LEAN_AND_MEAN
-# endif
-# include <windows.h>
-
-# ifdef GIT_QSORT_MSC
-#  include <search.h>
-# endif
-#endif
 
 #ifdef _MSC_VER
 # include <Shlwapi.h>
@@ -381,64 +368,6 @@ const void * git__memmem(const void *haystack, size_t haystacklen,
 	return NULL;
 }
 
-void git__hexdump(const char *buffer, size_t len)
-{
-	static const size_t LINE_WIDTH = 16;
-
-	size_t line_count, last_line, i, j;
-	const char *line;
-
-	line_count = (len / LINE_WIDTH);
-	last_line = (len % LINE_WIDTH);
-
-	for (i = 0; i < line_count; ++i) {
-		printf("%08" PRIxZ "  ", (i * LINE_WIDTH));
-
-		line = buffer + (i * LINE_WIDTH);
-		for (j = 0; j < LINE_WIDTH; ++j, ++line) {
-			printf("%02x ", (unsigned char)*line & 0xFF);
-
-			if (j == (LINE_WIDTH / 2))
-				printf(" ");
-		}
-
-		printf(" |");
-
-		line = buffer + (i * LINE_WIDTH);
-		for (j = 0; j < LINE_WIDTH; ++j, ++line)
-			printf("%c", (*line >= 32 && *line <= 126) ? *line : '.');
-
-		printf("|\n");
-	}
-
-	if (last_line > 0) {
-		printf("%08" PRIxZ "  ", (line_count * LINE_WIDTH));
-
-		line = buffer + (line_count * LINE_WIDTH);
-		for (j = 0; j < last_line; ++j, ++line) {
-			printf("%02x ", (unsigned char)*line & 0xFF);
-
-			if (j == (LINE_WIDTH / 2))
-				printf(" ");
-		}
-
-		if (j < (LINE_WIDTH / 2))
-			printf(" ");
-		for (j = 0; j < (LINE_WIDTH - last_line); ++j)
-			printf("   ");
-
-		printf(" |");
-
-		line = buffer + (line_count * LINE_WIDTH);
-		for (j = 0; j < last_line; ++j, ++line)
-			printf("%c", (*line >= 32 && *line <= 126) ? *line : '.');
-
-		printf("|\n");
-	}
-
-	printf("\n");
-}
-
 #ifdef GIT_LEGACY_HASH
 uint32_t git__hash(const void *key, int len, unsigned int seed)
 {
@@ -752,37 +681,6 @@ void git__qsort_r(
 #endif
 }
 
-#ifdef GIT_WIN32
-int git__getenv(git_str *out, const char *name)
-{
-	wchar_t *wide_name = NULL, *wide_value = NULL;
-	DWORD value_len;
-	int error = -1;
-
-	git_str_clear(out);
-
-	if (git_utf8_to_16_alloc(&wide_name, name) < 0)
-		return -1;
-
-	if ((value_len = GetEnvironmentVariableW(wide_name, NULL, 0)) > 0) {
-		wide_value = git__malloc(value_len * sizeof(wchar_t));
-		GIT_ERROR_CHECK_ALLOC(wide_value);
-
-		value_len = GetEnvironmentVariableW(wide_name, wide_value, value_len);
-	}
-
-	if (value_len)
-		error = git_str_put_w(out, wide_value, value_len);
-	else if (GetLastError() == ERROR_SUCCESS || GetLastError() == ERROR_ENVVAR_NOT_FOUND)
-		error = GIT_ENOTFOUND;
-	else
-		git_error_set(GIT_ERROR_OS, "could not read environment variable '%s'", name);
-
-	git__free(wide_name);
-	git__free(wide_value);
-	return error;
-}
-#else
 int git__getenv(git_str *out, const char *name)
 {
 	const char *val = getenv(name);
@@ -794,7 +692,6 @@ int git__getenv(git_str *out, const char *name)
 
 	return git_str_puts(out, val);
 }
-#endif
 
 /*
  * By doing this in two steps we can at least get

@@ -8,9 +8,7 @@
 #include "pool.h"
 
 #include "posix.h"
-#ifndef GIT_WIN32
 #include <unistd.h>
-#endif
 
 struct git_pool_page {
 	git_pool_page *next;

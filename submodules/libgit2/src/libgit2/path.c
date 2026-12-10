@@ -290,20 +290,8 @@ GIT_INLINE(unsigned int) length_flags(
 	git_repository *repo,
 	unsigned int flags)
 {
-#ifdef GIT_WIN32
-	int allow = 0;
-
-	if (repo &&
-	    git_repository__configmap_lookup(&allow, repo, GIT_CONFIGMAP_LONGPATHS) < 0)
-		allow = 0;
-
-	if (allow)
-		flags &= ~GIT_FS_PATH_REJECT_LONG_PATHS;
-
-#else
 	GIT_UNUSED(repo);
 	flags &= ~GIT_FS_PATH_REJECT_LONG_PATHS;
-#endif
 
 	return flags;
 }

@@ -27,16 +27,10 @@
 #include "streams/socket.h"
 #include "transports/ssh_libssh2.h"
 
-#ifdef GIT_WIN32
-# include "win32/w32_leakcheck.h"
-#endif
 
 int git_libgit2_init(void)
 {
 	static git_runtime_init_fn init_fns[] = {
-#ifdef GIT_WIN32
-		git_win32_leakcheck_global_init,
-#endif
 		git_allocator_global_init,
 		git_error_global_init,
 		git_threads_global_init,
@@ -116,9 +110,7 @@ const char *git_libgit2_feature_backend(git_feature_t feature)
 {
 	switch (feature) {
 	case GIT_FEATURE_THREADS:
-#if defined(GIT_THREADS) && defined(GIT_WIN32)
-		return "win32";
-#elif defined(GIT_THREADS)
+#if defined(GIT_THREADS)
 		return "pthread";
 #endif
 		break;
@@ -158,8 +150,6 @@ const char *git_libgit2_feature_backend(git_feature_t feature)
 		return "mtim";
 #elif defined(GIT_USE_NSEC) && defined(GIT_USE_STAT_MTIME_NSEC)
 		return "mtime";
-#elif defined(GIT_USE_NSEC) && defined(GIT_WIN32)
-		return "win32";
 #elif defined(GIT_USE_NSEC)
 		GIT_ASSERT_WITH_RETVAL(!"Unknown high-resolution time backend", NULL);
 #endif
@@ -200,16 +190,12 @@ const char *git_libgit2_feature_backend(git_feature_t feature)
 	case GIT_FEATURE_AUTH_NTLM:
 #if defined(GIT_NTLM)
 		return "ntlmclient";
-#elif defined(GIT_WIN32)
-		return "sspi";
 #endif
 		break;
 
 	case GIT_FEATURE_AUTH_NEGOTIATE:
 #if defined(GIT_GSSAPI)
 		return "gssapi";
-#elif defined(GIT_WIN32)
-		return "sspi";
 #endif
 		break;
 

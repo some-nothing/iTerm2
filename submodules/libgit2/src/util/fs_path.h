@@ -98,13 +98,6 @@ size_t git_fs_path_dirlen(const char *path);
  */
 GIT_INLINE(int) git_fs_path_is_root(const char *name)
 {
-#ifdef GIT_WIN32
-	if (((name[0] >= 'A' && name[0] <= 'Z') || (name[0] >= 'a' && name[0] <= 'z')) &&
-	      name[1] == ':' &&
-	     (name[2] == '/' || name[2] == '\\') &&
-	      name[3] == '\0')
-		return 1;
-#endif
 
 	return (name[0] == '/' && name[1] == '\0');
 }
@@ -119,33 +112,6 @@ GIT_INLINE(int) git_fs_path_is_dot_or_dotdot(const char *name)
 				(name[1] == '.' && name[2] == '\0')));
 }
 
-#ifdef GIT_WIN32
-GIT_INLINE(int) git_fs_path_is_dot_or_dotdotW(const wchar_t *name)
-{
-	return (name[0] == L'.' &&
-			  (name[1] == L'\0' ||
-				(name[1] == L'.' && name[2] == L'\0')));
-}
-
-#define git_fs_path_is_absolute(p) \
-	(git__isalpha((p)[0]) && (p)[1] == ':' && ((p)[2] == '\\' || (p)[2] == '/'))
-
-#define git_fs_path_is_dirsep(p) \
-	((p) == '/' || (p) == '\\')
-
-/**
- * Convert backslashes in path to forward slashes.
- */
-GIT_INLINE(void) git_fs_path_mkposix(char *path)
-{
-	while (*path) {
-		if (*path == '\\')
-			*path = '/';
-
-		path++;
-	}
-}
-#else
 #	define git_fs_path_mkposix(p) /* blank */
 
 #define git_fs_path_is_absolute(p) \
@@ -154,7 +120,6 @@ GIT_INLINE(void) git_fs_path_mkposix(char *path)
 #define git_fs_path_is_dirsep(p) \
 	((p) == '/')
 
-#endif
 
 /**
  * Check if string is a relative path (i.e. starts with "./" or "../")
@@ -486,27 +451,6 @@ extern bool git_fs_path_does_decompose_unicode(const char *root);
 
 typedef struct git_fs_path_diriter git_fs_path_diriter;
 
-#if defined(GIT_WIN32) && !defined(__MINGW32__)
-
-struct git_fs_path_diriter
-{
-	git_win32_path path;
-	size_t parent_len;
-
-	git_str path_utf8;
-	size_t parent_utf8_len;
-
-	HANDLE handle;
-
-	unsigned int flags;
-
-	WIN32_FIND_DATAW current;
-	unsigned int needs_next;
-};
-
-#define GIT_FS_PATH_DIRITER_INIT { {0}, 0, GIT_STR_INIT, 0, INVALID_HANDLE_VALUE }
-
-#else
 
 struct git_fs_path_diriter
 {
@@ -524,7 +468,6 @@ struct git_fs_path_diriter
 
 #define GIT_FS_PATH_DIRITER_INIT { GIT_STR_INIT }
 
-#endif
 
 /**
  * Initialize a directory iterator.
@@ -636,21 +579,9 @@ extern int git_fs_path_from_url_or_path(git_str *local_path_out, const char *url
  * Win32 "File Namespace" APIs ("\\?\") we need to protect from
  * paths that the normal Win32 APIs would not write.
  */
-#ifdef GIT_WIN32
-# define GIT_FS_PATH_REJECT_FILESYSTEM_DEFAULTS \
-	(GIT_FS_PATH_REJECT_EMPTY_COMPONENT | \
-	 GIT_FS_PATH_REJECT_TRAVERSAL | \
-	 GIT_FS_PATH_REJECT_BACKSLASH | \
-	 GIT_FS_PATH_REJECT_TRAILING_DOT | \
-	 GIT_FS_PATH_REJECT_TRAILING_SPACE | \
-	 GIT_FS_PATH_REJECT_TRAILING_COLON | \
-	 GIT_FS_PATH_REJECT_DOS_PATHS | \
-	 GIT_FS_PATH_REJECT_NT_CHARS)
-#else
 # define GIT_FS_PATH_REJECT_FILESYSTEM_DEFAULTS \
 	(GIT_FS_PATH_REJECT_EMPTY_COMPONENT | \
 	 GIT_FS_PATH_REJECT_TRAVERSAL)
-#endif
 
 /**
  * Validate a filesystem path; with custom callbacks per-character and
@@ -718,23 +649,10 @@ GIT_INLINE(int) git_fs_path_validate_filesystem_with_suffix(
 	size_t path_len,
 	size_t suffix_len)
 {
-#ifdef GIT_WIN32
-	size_t path_chars, total_chars;
-
-	path_chars = git_utf8_char_length(path, path_len);
-
-	if (GIT_ADD_SIZET_OVERFLOW(&total_chars, path_chars, suffix_len) ||
-	    total_chars > MAX_PATH) {
-		git_error_set(GIT_ERROR_FILESYSTEM, "path too long: '%s'", path);
-		return -1;
-	}
-	return 0;
-#else
 	GIT_UNUSED(path);
 	GIT_UNUSED(path_len);
 	GIT_UNUSED(suffix_len);
 	return 0;
-#endif
 }
 
 /**

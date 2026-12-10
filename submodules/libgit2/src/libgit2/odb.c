@@ -688,12 +688,6 @@ int git_odb__add_default_backends(
 
 	/* TODO: inodes are not really relevant on Win32, so we need to find
 	 * a cross-platform workaround for this */
-#ifdef GIT_WIN32
-	GIT_UNUSED(i);
-	GIT_UNUSED(&st);
-
-	inode = 0;
-#else
 	if (p_stat(objects_dir, &st) < 0) {
 		if (as_alternates)
 			/* this should warn */
@@ -717,7 +711,6 @@ int git_odb__add_default_backends(
 		}
 	}
 	git_mutex_unlock(&db->lock);
-#endif
 
 	if (db->do_fsync)
 		loose_opts.flags |= GIT_ODB_BACKEND_LOOSE_FSYNC;

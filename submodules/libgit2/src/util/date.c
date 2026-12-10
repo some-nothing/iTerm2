@@ -7,9 +7,7 @@
 
 #include "git2_util.h"
 
-#ifndef GIT_WIN32
 #include <sys/time.h>
-#endif
 
 #include "util.h"
 #include "posix.h"

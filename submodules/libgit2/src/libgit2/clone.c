@@ -464,12 +464,6 @@ cleanup:
 
 static bool can_link(const char *src, const char *dst, int link)
 {
-#ifdef GIT_WIN32
-	GIT_UNUSED(src);
-	GIT_UNUSED(dst);
-	GIT_UNUSED(link);
-	return false;
-#else
 
 	struct stat st_src, st_dst;
 
@@ -483,7 +477,6 @@ static bool can_link(const char *src, const char *dst, int link)
 		return false;
 
 	return st_src.st_dev == st_dst.st_dev;
-#endif
 }
 
 static int clone_local_into(

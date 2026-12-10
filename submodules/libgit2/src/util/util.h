@@ -12,9 +12,7 @@
 #include "strnlen.h"
 #include "thread.h"
 
-#ifndef GIT_WIN32
 # include <ctype.h>
-#endif
 
 #define ARRAY_SIZE(x) (sizeof(x)/sizeof(x[0]))
 #define bitsizeof(x) (CHAR_BIT * sizeof(x))
@@ -68,7 +66,6 @@ extern int git__strntol32(int32_t *n, const char *buff, size_t buff_len, const c
 extern int git__strntol64(int64_t *n, const char *buff, size_t buff_len, const char **end_buf, int base);
 
 
-extern void git__hexdump(const char *buffer, size_t n);
 extern uint32_t git__hash(const void *key, int len, uint32_t seed);
 
 /* 32-bit cross-platform rotl */
@@ -284,16 +281,7 @@ GIT_INLINE(void) git__memzero(void *data, size_t size)
 #endif
 }
 
-#ifdef GIT_WIN32
-
-GIT_INLINE(uint64_t) git_time_monotonic(void)
-{
-	/* GetTickCount64 returns the number of milliseconds that have
-	 * elapsed since the system was started. */
-	return GetTickCount64();
-}
-
-#elif __APPLE__
+#if __APPLE__
 
 #include <mach/mach_time.h>
 #include <sys/time.h>

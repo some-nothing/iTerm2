@@ -53,7 +53,7 @@ static int make_origin(git_blame__origin **out, git_commit *commit, const char *
 	o->commit = commit;
 	o->blob = (git_blob *) blob;
 	o->refcnt = 1;
-	strcpy(o->path, path);
+	memcpy(o->path, path, path_len + 1);
 
 	*out = o;
 

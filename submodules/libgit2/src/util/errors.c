@@ -181,9 +181,6 @@ void git_error_set(int error_class, const char *fmt, ...)
 
 void git_error_vset(int error_class, const char *fmt, va_list ap)
 {
-#ifdef GIT_WIN32
-	DWORD win32_error_code = (error_class == GIT_ERROR_OS) ? GetLastError() : 0;
-#endif
 
 	struct error_threadstate *threadstate = threadstate_get();
 	int error_code = (error_class == GIT_ERROR_OS) ? errno : 0;
@@ -203,16 +200,6 @@ void git_error_vset(int error_class, const char *fmt, va_list ap)
 	}
 
 	if (error_class == GIT_ERROR_OS) {
-#ifdef GIT_WIN32
-		char *win32_error = git_win32_get_error_message(win32_error_code);
-		if (win32_error) {
-			git_str_puts(buf, win32_error);
-			git__free(win32_error);
-
-			SetLastError(0);
-		}
-		else
-#endif
 		if (error_code)
 			git_str_puts(buf, strerror(error_code));
 
@@ -259,9 +246,6 @@ void git_error_clear(void)
 	}
 
 	errno = 0;
-#ifdef GIT_WIN32
-	SetLastError(0);
-#endif
 }
 
 bool git_error_exists(void)
@@ -357,20 +341,12 @@ void git_error_free(git_error *error)
 
 int git_error_system_last(void)
 {
-#ifdef GIT_WIN32
-	return GetLastError();
-#else
 	return errno;
-#endif
 }
 
 void git_error_system_set(int code)
 {
-#ifdef GIT_WIN32
-	SetLastError(code);
-#else
 	errno = code;
-#endif
 }
 
 /* Deprecated error values and functions */

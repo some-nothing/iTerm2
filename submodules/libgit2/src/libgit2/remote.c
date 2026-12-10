@@ -146,19 +146,6 @@ static int canonicalize_url(git_str *out, const char *in)
 		return GIT_EINVALIDSPEC;
 	}
 
-#ifdef GIT_WIN32
-	/* Given a UNC path like \\server\path, we need to convert this
-	 * to //server/path for compatibility with core git.
-	 */
-	if (in[0] == '\\' && in[1] == '\\' &&
-		(git__isalpha(in[2]) || git__isdigit(in[2]))) {
-		const char *c;
-		for (c = in; *c; c++)
-			git_str_putc(out, *c == '\\' ? '/' : *c);
-
-		return git_str_oom(out) ? -1 : 0;
-	}
-#endif
 
 	return git_str_puts(out, in);
 }

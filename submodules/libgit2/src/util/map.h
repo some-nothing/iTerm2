@@ -30,9 +30,6 @@
 typedef struct { /* memory mapped buffer	*/
 	void *data; /* data bytes			*/
 	size_t len; /* data length			*/
-#ifdef GIT_WIN32
-	HANDLE fmh; /* file mapping handle */
-#endif
 } git_map;
 
 #define GIT_MMAP_VALIDATE(out, len, prot, flags) do { \
